@@ -1,0 +1,213 @@
+import Foundation
+import Observation
+
+struct BusinessDocument: Codable {
+    var industryName: String
+    var targetMonthlyPay: Double
+    var ownerGuessPay: Double?
+    var revenue: Node
+    var cost: Node
+}
+
+@Observable
+final class BusinessStore {
+    var revenue: Node
+    var cost: Node
+    var industry: Industry
+    /// What the owner wants to take home each month.
+    var targetMonthlyPay: Double
+    /// What the owner *thinks* they take home, asked before any breakdown.
+    var ownerGuessPay: Double?
+
+    private static let fileURL: URL = {
+        let dir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        return dir.appendingPathComponent("business.json")
+    }()
+
+    init() {
+        if let data = try? Data(contentsOf: Self.fileURL),
+           let doc = try? JSONDecoder().decode(BusinessDocument.self, from: data) {
+            revenue = doc.revenue
+            cost = doc.cost
+            industry = Industry.all.first { $0.name == doc.industryName } ?? .default
+            targetMonthlyPay = doc.targetMonthlyPay
+            ownerGuessPay = doc.ownerGuessPay
+        } else {
+            industry = .default
+            targetMonthlyPay = 3_000_000
+            ownerGuessPay = nil
+            revenue = Node(name: "매출", kind: .revenue)
+            cost = Self.makeDefaultCostTree()
+        }
+    }
+
+    static func makeDefaultCostTree() -> Node {
+        var root = Node(name: "비용", kind: .cost)
+        root.children = Industry.costCategories.map { Node(name: $0, kind: .cost) }
+        if let i = root.children.firstIndex(where: { $0.name == "사람" }) {
+            root.children[i].children = [
+                Node(name: "알바·직원", kind: .cost),
+                Node(name: "사장님 본인", kind: .cost, isOwner: true),
+            ]
+        }
+        return root
+    }
+
+    func save() {
+        let doc = BusinessDocument(industryName: industry.name,
+                                   targetMonthlyPay: targetMonthlyPay,
+                                   ownerGuessPay: ownerGuessPay,
+                                   revenue: revenue,
+                                   cost: cost)
+        if let data = try? JSONEncoder().encode(doc) {
+            try? data.write(to: Self.fileURL, options: .atomic)
+        }
+    }
+
+    func reset() {
+        revenue = Node(name: "매출", kind: .revenue)
+        cost = Self.makeDefaultCostTree()
+        ownerGuessPay = nil
+        save()
+    }
+
+    // MARK: - Derived figures
+
+    var netProfit: Double { revenue.total - cost.total }
+
+    var ownerNode: Node? { cost.find(where: { $0.isOwner }) }
+
+    /// Owner's take-home = net profit + whatever was already booked as owner pay.
+    var ownerMonthlyPay: Double { netProfit + (ownerNode?.total ?? 0) }
+
+    var ownerMonthlyHours: Double { ownerNode?.monthlyOwnerHours ?? 0 }
+
+    var ownerHourlyWage: Double? {
+        ownerMonthlyHours > 0 ? ownerMonthlyPay / ownerMonthlyHours : nil
+    }
+
+    /// Statutory minimum wage reference (KRW/hour). Update yearly.
+    static let minimumWage: Double = 10_320
+
+    var estimatedCount: Int { revenue.estimatedLeafCount + cost.estimatedLeafCount }
+
+    /// Net-profit range when estimated nodes swing ±30%.
+    var netRange: ClosedRange<Double> {
+        let a = revenue.total(estimatedScale: 0.7) - cost.total(estimatedScale: 1.3)
+        let b = revenue.total(estimatedScale: 1.3) - cost.total(estimatedScale: 0.7)
+        return min(a, b)...max(a, b)
+    }
+
+    var ownerPayRange: ClosedRange<Double> {
+        let o = ownerNode?.total ?? 0
+        return (netRange.lowerBound + o)...(netRange.upperBound + o)
+    }
+
+    var deliveryRevenue: Double {
+        revenue.find(where: { $0.name == "배달" })?.total ?? 0
+    }
+
+    /// Share of the parent root (revenue or cost) a node accounts for.
+    func share(of node: Node) -> Double {
+        let root = node.kind == .revenue ? revenue : cost
+        guard root.total > 0 else { return 0 }
+        return node.total / root.total
+    }
+
+    // MARK: - Mutations
+
+    func node(_ id: UUID) -> Node? {
+        revenue.find(id) ?? cost.find(id)
+    }
+
+    func update(_ id: UUID, _ body: (inout Node) -> Void) {
+        if !revenue.update(id, body) { cost.update(id, body) }
+        save()
+    }
+
+    func setAmount(_ id: UUID, _ value: Double) {
+        update(id) { n in
+            n.amount = value
+            n.isEstimated = false
+            n.estimateRatio = nil
+        }
+    }
+
+    /// Fill a leaf from the industry default and mark it as estimated.
+    func markUnknown(_ id: UUID) {
+        guard let node = node(id) else { return }
+        let ratio = defaultRatio(for: node)
+        let base = node.name == "배달앱 중개" ? deliveryRevenue : revenue.total
+        update(id) { n in
+            n.isEstimated = true
+            n.estimateRatio = ratio
+            n.amount = base * ratio
+        }
+    }
+
+    /// Re-derive every estimated leaf after revenue changed.
+    func refreshEstimates() {
+        func walk(_ n: inout Node) {
+            if n.isLeaf, n.isEstimated, let r = n.estimateRatio {
+                let base = n.name == "배달앱 중개" ? deliveryRevenue : revenue.total
+                n.amount = base * r
+            }
+            for i in n.children.indices { walk(&n.children[i]) }
+        }
+        walk(&cost)
+        save()
+    }
+
+    private func defaultRatio(for node: Node) -> Double {
+        if node.kind == .revenue { return 0 }
+        if node.name == "배달앱 중개" { return industry.deliveryCommission }
+        // Climb to the top-level category to pick a ratio; split evenly among siblings.
+        if let top = cost.children.first(where: { $0.id == node.id || $0.find(node.id) != nil }) {
+            let catRatio = industry.costRatios[top.name] ?? 0.05
+            if top.id == node.id { return catRatio }
+            let leafCount = max(top.leafCount, 1)
+            return catRatio / Double(leafCount)
+        }
+        return 0.05
+    }
+
+    func addChild(to id: UUID, name: String) {
+        update(id) { n in
+            if n.isLeaf {
+                // First expansion: keep the typed amount as the owner's guess.
+                if n.amount > 0 { n.estimate = n.amount }
+                n.amount = 0
+                n.isEstimated = false
+            }
+            n.children.append(Node(name: name, kind: n.kind))
+        }
+    }
+
+    func removeNode(_ id: UUID) {
+        revenue.remove(id)
+        cost.remove(id)
+        // Collapse parents that lost all children back into leaves.
+        func collapse(_ n: inout Node) {
+            for i in n.children.indices { collapse(&n.children[i]) }
+            if n.isLeaf, let e = n.estimate { n.amount = e; n.estimate = nil }
+        }
+        collapse(&revenue); collapse(&cost)
+        save()
+    }
+
+    func rename(_ id: UUID, _ name: String) {
+        update(id) { $0.name = name }
+    }
+}
+
+extension Node {
+    func find(where pred: (Node) -> Bool) -> Node? {
+        if pred(self) { return self }
+        for c in children { if let f = c.find(where: pred) { return f } }
+        return nil
+    }
+
+    var leafCount: Int {
+        isLeaf ? 1 : children.reduce(0) { $0 + $1.leafCount }
+    }
+}
