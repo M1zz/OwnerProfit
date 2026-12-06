@@ -304,7 +304,7 @@ struct MoneyRow: View {
     }
 }
 
-/// Numeric field that accepts raw won.
+/// 원 단위 금액 입력란. 치는 동안 천 단위 쉼표를 찍어 보여 준다.
 struct MoneyField: View {
     @Binding var value: Double
     var onCommit: () -> Void = {}
@@ -318,14 +318,17 @@ struct MoneyField: View {
                 .multilineTextAlignment(.trailing)
                 .monospacedDigit()
                 .focused($focused)
-                .onAppear { text = value == 0 ? "" : String(Int(value)) }
+                .onAppear { text = KRW.grouped(value) }
                 .onChange(of: value) { _, v in
-                    if !focused { text = v == 0 ? "" : String(Int(v)) }
+                    if !focused { text = KRW.grouped(v) }
                 }
                 .onChange(of: text) { _, t in
-                    let digits = t.filter(\.isNumber)
-                    if digits != t { text = digits }
-                    value = Double(digits) ?? 0
+                    // 숫자만 남기고(최대 13자리) 천 단위 쉼표를 다시 찍는다.
+                    let digits = String(t.filter { $0.isASCII && $0.isNumber }.prefix(13))
+                    let number = Double(digits) ?? 0
+                    let formatted = KRW.grouped(number)
+                    if formatted != t { text = formatted }
+                    if number != value { value = number }
                 }
                 .onSubmit { onCommit() }
                 .onChange(of: focused) { _, f in if !f { onCommit() } }

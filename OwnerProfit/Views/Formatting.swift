@@ -21,6 +21,11 @@ enum KRW {
         return "\(sign)\(whole.string(from: NSNumber(value: a.rounded())) ?? "0")원"
     }
 
+    /// 입력란용: 단위 없이 천 단위 쉼표만. 0이면 빈 문자열(자리 표시자가 보이게).
+    static func grouped(_ v: Double) -> String {
+        v == 0 ? "" : (whole.string(from: NSNumber(value: v.rounded())) ?? "")
+    }
+
     static func full(_ v: Double) -> String {
         (whole.string(from: NSNumber(value: v.rounded())) ?? "0") + "원"
     }
