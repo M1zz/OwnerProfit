@@ -27,27 +27,24 @@ struct ContentView: View {
             Section {
                 SummaryRow()
                     .tag(Selection.summary)
+                    .listRowBackground(rowBackground(.summary))
             }
 
-            Section {
-                OutlineGroup(store.revenue, children: \.outlineChildren) { node in
-                    NodeRow(node: node)
-                        .tag(Selection.node(node.id))
+            // 맨 위 줄(매출·비용)이 합계를 색으로 보여 주므로 섹션 머리글은 따로 두지 않는다.
+            // 하위 항목이 있든 없든 모든 줄이 같은 모양(들여쓰기 + 오른쪽 화살표)이라
+            // 어느 줄이나 누를 수 있다는 게 똑같이 보인다.
+            ForEach([store.revenue, store.cost]) { root in
+                Section {
+                    ForEach(flattened(root), id: \.node.id) { item in
+                        NodeRow(node: item.node, depth: item.depth)
+                            .tag(Selection.node(item.node.id))
+                            .listRowBackground(rowBackground(.node(item.node.id)))
+                    }
                 }
-            } header: {
-                sectionHeader("매출", total: store.revenue.total, color: .green)
-            }
-
-            Section {
-                OutlineGroup(store.cost, children: \.outlineChildren) { node in
-                    NodeRow(node: node)
-                        .tag(Selection.node(node.id))
-                }
-            } header: {
-                sectionHeader("비용", total: store.cost.total, color: .orange)
             }
         }
         .listStyle(.sidebar)
+        .focusable(false)
         .navigationTitle("내 장사 점검")
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -68,14 +65,15 @@ struct ContentView: View {
         }
     }
 
-    private func sectionHeader(_ title: String, total: Double, color: Color) -> some View {
-        HStack {
-            Text(title)
-            Spacer()
-            Text(KRW.short(total))
-                .foregroundStyle(color)
-                .monospacedDigit()
-        }
+    /// 트리를 위에서 아래로 펼친 목록. depth 는 들여쓰기 단계.
+    private func flattened(_ node: Node, depth: Int = 0) -> [(node: Node, depth: Int)] {
+        [(node, depth)] + node.children.flatMap { flattened($0, depth: depth + 1) }
+    }
+
+    /// 선택된 줄은 옅은 강조색으로만 칠해서 회색 보조 글자도 그대로 읽히게 한다.
+    private func rowBackground(_ item: Selection) -> some View {
+        RoundedRectangle(cornerRadius: 12, style: .continuous)
+            .fill(selection == item ? Color.accentColor.opacity(0.16) : Color.clear)
     }
 
     // MARK: Detail
@@ -102,64 +100,94 @@ struct SummaryRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("사장님 월급")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            Text("한 달 사장님 월급")
+                .foregroundStyle(Color.secondary)
             Text(KRW.short(store.ownerMonthlyPay))
-                .font(.title2.weight(.semibold))
-                .foregroundStyle(store.ownerMonthlyPay >= 0 ? .primary : Color.red)
+                .font(.title.weight(.bold))
+                .foregroundStyle(store.ownerMonthlyPay >= 0 ? Color.primary : Color.red)
                 .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
             if let w = store.ownerHourlyWage {
                 Text("시급 \(KRW.full(w))")
-                    .font(.caption)
-                    .foregroundStyle(w < BusinessStore.minimumWage ? .red : .secondary)
+                    .foregroundStyle(w < BusinessStore.minimumWage ? Color.red : Color.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
         }
-        .padding(.vertical, 4)
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .overlay(alignment: .trailing) { RowChevron() }
+    }
+}
+
+/// 누르면 들어간다는 표시. 사이드바의 모든 줄에 똑같이 붙인다.
+struct RowChevron: View {
+    var body: some View {
+        Image(systemName: "chevron.right")
+            .imageScale(.small)
+            .fontWeight(.semibold)
+            .foregroundStyle(Color(.tertiaryLabel))
     }
 }
 
 struct NodeRow: View {
     @Environment(BusinessStore.self) private var store
     let node: Node
+    var depth = 0
+
+    private var isRoot: Bool { node.id == store.revenue.id || node.id == store.cost.id }
+
+    private var amountColor: Color {
+        if isRoot { return node.kind == .revenue ? .green : .orange }
+        return node.isEstimated ? .secondary : .primary
+    }
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 4) {
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    // 긴 이름은 자르지 않고 줄바꿈한다.
                     Text(node.name)
+                        .fontWeight(isRoot ? .semibold : .regular)
+                        .fixedSize(horizontal: false, vertical: true)
                     if node.isOwner {
                         Image(systemName: "person.fill")
-                            .font(.caption2)
+                            .imageScale(.small)
                             .foregroundStyle(.secondary)
                     }
                 }
                 if !node.isLeaf, node.unclassified > 0 {
-                    Text("미분류 \(KRW.short(node.unclassified))")
-                        .font(.caption2)
+                    Text("모름 \(KRW.short(node.unclassified))")
                         .foregroundStyle(.orange)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
-            Spacer()
+            Spacer(minLength: 8)
             VStack(alignment: .trailing, spacing: 2) {
-                Text(KRW.short(node.total))
-                    .monospacedDigit()
-                    .foregroundStyle(node.isEstimated ? .secondary : .primary)
-                    .italic(node.isEstimated)
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Text(KRW.short(node.total))
+                        .monospacedDigit()
+                        .fontWeight(isRoot ? .semibold : .regular)
+                        .foregroundStyle(amountColor)
+                        .italic(node.isEstimated)
+                    if node.isEstimated {
+                        Image(systemName: "questionmark.circle")
+                            .imageScale(.small)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 let s = store.share(of: node)
-                if s > 0, node.name != "매출", node.name != "비용" {
+                if s > 0, !isRoot {
                     Text(KRW.percent(s))
-                        .font(.caption2)
                         .foregroundStyle(.secondary)
                 }
             }
-            if node.isEstimated {
-                Image(systemName: "questionmark.circle")
-                    .foregroundStyle(.secondary)
-                    .font(.caption)
-            } else if node.isLeaf && node.amount == 0 && node.estimate == nil {
-                Circle().fill(.quaternary).frame(width: 6, height: 6)
-            }
+            .lineLimit(1)
+            .fixedSize()
+            RowChevron()
         }
+        .padding(.leading, CGFloat(depth) * 16)
+        .padding(.vertical, 2)
     }
 }

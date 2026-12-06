@@ -133,6 +133,25 @@ final class BusinessStore {
         }
     }
 
+    /// 맨 위에서 먼저 적는 전체 금액. 하위 항목이 없으면 그 값이 곧 금액이고,
+    /// 하위 항목이 있으면 '감으로 적은 전체'가 되어 남는 만큼이 모르는 금액(미분류)으로 잡힌다.
+    func topAmount(_ id: UUID) -> Double {
+        guard let n = node(id) else { return 0 }
+        return n.isLeaf ? n.amount : (n.estimate ?? 0)
+    }
+
+    func setTopAmount(_ id: UUID, _ value: Double) {
+        update(id) { n in
+            if n.isLeaf {
+                n.amount = value
+                n.isEstimated = false
+                n.estimateRatio = nil
+            } else {
+                n.estimate = value == 0 ? nil : value
+            }
+        }
+    }
+
     /// Fill a leaf from the industry default and mark it as estimated.
     func markUnknown(_ id: UUID) {
         guard let node = node(id) else { return }

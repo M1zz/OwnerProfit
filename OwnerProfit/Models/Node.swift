@@ -85,7 +85,4 @@ struct Node: Identifiable, Codable, Hashable {
         for c in children { if let p = c.parent(of: id) { return p } }
         return nil
     }
-
-    /// Children for OutlineGroup: nil when a leaf so no disclosure arrow is drawn.
-    var outlineChildren: [Node]? { children.isEmpty ? nil : children }
 }

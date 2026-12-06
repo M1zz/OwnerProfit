@@ -6,50 +6,58 @@ struct NodeDetailView: View {
     @Binding var selection: Selection?
 
     @State private var newChildName = ""
-    @State private var showCustomAdd = false
 
     private var node: Node { store.node(nodeID) ?? Node(name: "", kind: .cost) }
-    private var isRoot: Bool { node.name == "매출" || node.name == "비용" }
+    private var isRoot: Bool { nodeID == store.revenue.id || nodeID == store.cost.id }
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 24) {
-                titleBlock
-                if node.isLeaf { leafCard } else { childrenCard }
-                if node.isOwner { ownerCard }
-                if node.name == "수수료" || node.name == "배달앱 중개" { deliveryHint }
-                addChildCard
-                if !isRoot && !node.isOwner { deleteButton }
+        List {
+            titleSection
+            if node.isLeaf {
+                leafSection
+            } else {
+                totalSection
+                childrenSection
             }
-            .padding(24)
-            .frame(maxWidth: 720, alignment: .leading)
+            if node.isOwner { ownerSection }
+            if node.name == "수수료" || node.name == "배달앱 중개" { deliverySection }
+            addChildSection
+            if !isRoot && !node.isOwner { deleteSection }
         }
-        .navigationTitle(node.name)
+        .listStyle(.insetGrouped)
+        .scrollDismissesKeyboard(.interactively)
+        // 긴 이름이 내비게이션 바에서 잘리지 않도록 이름은 본문 맨 위에만 둔다.
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
     }
 
-    // MARK: Blocks
+    // MARK: Sections
 
-    private var titleBlock: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            if let p = parentName {
-                Text(p).font(.caption).foregroundStyle(.secondary)
-            }
-            HStack(alignment: .firstTextBaseline) {
-                Text(node.name).font(.largeTitle.weight(.bold))
-                Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text(KRW.short(node.total))
-                        .font(.title.weight(.semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(node.kind == .revenue ? .green : .orange)
-                    if !isRoot {
-                        Text("\(node.kind == .revenue ? "매출" : "비용")의 \(KRW.percent(store.share(of: node)))")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+    private var titleSection: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 4) {
+                if let p = parentName {
+                    Text(p).foregroundStyle(.secondary)
+                }
+                // 이름과 금액을 위아래로 둬서 긴 이름도 잘리지 않게.
+                Text(node.name)
+                    .font(.title2.weight(.bold))
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(KRW.short(node.total))
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(node.kind == .revenue ? .green : .orange)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+                if !isRoot {
+                    Text("한 달 기준 · \(node.kind == .revenue ? "매출" : "비용")의 \(KRW.percent(store.share(of: node)))")
+                        .foregroundStyle(.secondary)
+                } else {
+                    Text("한 달 기준")
+                        .foregroundStyle(.secondary)
                 }
             }
+            .padding(.vertical, 8)
         }
     }
 
@@ -57,84 +65,105 @@ struct NodeDetailView: View {
         (store.revenue.parent(of: nodeID) ?? store.cost.parent(of: nodeID))?.name
     }
 
-    private var leafCard: some View {
-        Card(title: "한 달 금액") {
-            MoneyField(value: Binding(
+    private var leafSection: some View {
+        Section {
+            MoneyRow(title: "한 달 금액", value: Binding(
                 get: { node.amount },
                 set: { store.setAmount(nodeID, $0) }
             )) {
                 if node.kind == .revenue { store.refreshEstimates() }
             }
-            if node.isEstimated {
-                Label("업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요.", systemImage: "questionmark.circle")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } else if node.kind == .cost {
+            if !node.isEstimated, node.kind == .cost {
                 Button {
                     store.markUnknown(nodeID)
                 } label: {
-                    Label("모르겠어요 — 업종 평균으로", systemImage: "wand.and.stars")
+                    Label("모르겠어요, 업종 평균으로", systemImage: "wand.and.stars")
                 }
-                .buttonStyle(.bordered)
             }
-            if node.name == "매출" {
-                Text("카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 홀·배달로 쪼개면 배달 수수료가 자동으로 제안됩니다.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+        } footer: {
+            if node.isEstimated {
+                FooterText("업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요.")
+            } else if node.name == "매출" {
+                FooterText("카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 홀·배달로 쪼개면 배달 수수료가 자동으로 제안됩니다.")
             }
         }
     }
 
-    private var childrenCard: some View {
-        Card(title: "안에 들어 있는 것") {
+    private var childrenSection: some View {
+        Section {
             ForEach(node.children) { child in
                 Button {
                     selection = .node(child.id)
                 } label: {
-                    HStack {
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
                         Text(child.name)
+                            .foregroundStyle(Color.primary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
                         if child.isEstimated {
-                            Image(systemName: "questionmark.circle").font(.caption).foregroundStyle(.secondary)
+                            Image(systemName: "questionmark.circle").foregroundStyle(Color.secondary)
                         }
-                        Spacer()
+                        Spacer(minLength: 12)
                         Text(KRW.short(child.total))
                             .monospacedDigit()
-                            .foregroundStyle(.secondary)
-                        Image(systemName: "chevron.right").font(.caption).foregroundStyle(.tertiary)
+                            .foregroundStyle(Color.secondary)
+                            .lineLimit(1)
+                            .fixedSize()
+                        Image(systemName: "chevron.right")
+                            .imageScale(.small)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(Color(.tertiaryLabel))
                     }
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
-                Divider()
-            }
-            if node.unclassified > 0 {
-                HStack {
-                    Label("미분류", systemImage: "questionmark.square.dashed")
-                        .foregroundStyle(.orange)
-                    Spacer()
-                    Text(KRW.short(node.unclassified))
-                        .monospacedDigit()
-                        .foregroundStyle(.orange)
+                .swipeActions(edge: .trailing) {
+                    if !child.isOwner {
+                        Button("지우기", systemImage: "trash", role: .destructive) {
+                            store.removeNode(child.id)
+                        }
+                    }
                 }
-                Text("처음에 적은 \(KRW.short(node.estimate ?? 0)) 중 아직 설명되지 않은 금액입니다. 항목을 더 추가해서 줄여 보세요.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("아는 금액: 안에 들어 있는 것")
+        }
+    }
+
+    /// 전체를 먼저 적고, 그 안을 아는 금액과 모르는 금액으로 나눠 보여 준다.
+    private var totalSection: some View {
+        let known = node.childrenSum
+        let unknown = node.unclassified
+        return Section {
+            MoneyRow(title: "한 달 전체 금액", value: Binding(
+                get: { store.topAmount(nodeID) },
+                set: { store.setTopAmount(nodeID, $0) }
+            )) {
+                if node.kind == .revenue { store.refreshEstimates() }
             }
             if let e = node.estimate {
-                HStack {
-                    Text("처음 감으로 적은 금액").font(.caption).foregroundStyle(.secondary)
-                    Spacer()
-                    MoneyField(value: Binding(
-                        get: { e },
-                        set: { v in store.update(nodeID) { $0.estimate = v == 0 ? nil : v } }
-                    ))
+                ProgressView(value: min(known / max(e, 1), 1))
+                    .tint(unknown > 0 ? .orange : .green)
+                    .padding(.vertical, 6)
+                ValueRow("아는 금액", KRW.short(known))
+                ValueRow("모르는 금액", KRW.short(unknown), tint: unknown > 0 ? .orange : .secondary)
+            }
+        } footer: {
+            if let e = node.estimate {
+                if known > e {
+                    FooterText("안의 항목 합이 전체로 적은 \(KRW.short(e))보다 큽니다. 합계는 항목 합 \(KRW.short(known))으로 계산됩니다.")
+                } else if unknown > 0 {
+                    FooterText("전체 \(KRW.short(e)) 중 \(KRW.short(unknown))이 아직 어디에 쓰였는지 모르는 금액입니다. 아래 항목을 채울수록 줄어듭니다.")
+                } else {
+                    FooterText("전체 금액이 모두 설명됐습니다.")
                 }
+            } else {
+                FooterText("정확히 몰라도 전체를 먼저 감으로 적어 보세요. 아래 항목을 채우면 아는 금액과 모르는 금액으로 나뉩니다.")
             }
         }
     }
 
-    private var ownerCard: some View {
-        Card(title: "사장님 근무시간") {
+    private var ownerSection: some View {
+        Section {
             Stepper(value: Binding(
                 get: { node.hoursPerDay },
                 set: { v in store.update(nodeID) { $0.hoursPerDay = v } }
@@ -147,56 +176,64 @@ struct NodeDetailView: View {
             ), in: 1...7) {
                 LabeledContent("일주일", value: "\(Int(node.daysPerWeek))일")
             }
-            Text("한 달 약 \(Int(node.monthlyOwnerHours))시간. 위 금액은 사장님이 이미 비용으로 잡아둔 본인 월급이고, 0이어도 시급은 순이익으로 계산됩니다.")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+        } header: {
+            Text("사장님 근무시간")
+        } footer: {
+            FooterText("한 달 약 \(Int(node.monthlyOwnerHours))시간. 위 금액은 사장님이 이미 비용으로 잡아둔 본인 월급이고, 0이어도 시급은 순이익으로 계산됩니다.")
         }
     }
 
-    private var deliveryHint: some View {
+    private var deliverySection: some View {
         let d = store.deliveryRevenue
         let suggested = d * store.industry.deliveryCommission
-        return Card(title: "배달 수수료") {
+        return Section {
             if d > 0 {
-                Text("배달 매출 \(KRW.short(d)) × 약 \(KRW.percent(store.industry.deliveryCommission)) ≈ \(KRW.short(suggested))")
-                    .monospacedDigit()
+                ValueRow("배달 매출", KRW.short(d))
+                ValueRow("수수료율", "약 \(KRW.percent(store.industry.deliveryCommission))")
+                ValueRow("예상 수수료", KRW.short(suggested), tint: .orange)
                 if node.isLeaf {
                     Button("이 금액으로 채우기") { store.setAmount(nodeID, suggested) }
-                        .buttonStyle(.borderedProminent)
                 }
-            } else {
-                Text("매출을 홀·배달로 쪼개면 배달 매출 기준으로 수수료를 제안해 드립니다.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("배달 수수료")
+        } footer: {
+            if d <= 0 {
+                FooterText("매출을 홀·배달로 쪼개면 배달 매출 기준으로 수수료를 제안해 드립니다.")
             }
         }
     }
 
-    private var addChildCard: some View {
+    private var addChildSection: some View {
         let suggestions = Industry.suggestedChildren(for: node.name)
             .filter { s in !node.children.contains { $0.name == s } }
-        return Card(title: node.isLeaf ? "더 쪼개기" : "항목 추가") {
-            if node.isLeaf && node.amount > 0 {
-                Text("쪼개면 지금 적은 \(KRW.short(node.amount))은 '감으로 적은 금액'으로 남고, 합계는 안의 항목 합으로 바뀝니다.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-            if !suggestions.isEmpty {
-                FlowLayout(spacing: 8) {
-                    ForEach(suggestions, id: \.self) { s in
-                        Button(s) {
-                            store.addChild(to: nodeID, name: s)
-                        }
-                        .buttonStyle(.bordered)
+        return Section {
+            ForEach(suggestions, id: \.self) { s in
+                Button {
+                    withAnimation { store.addChild(to: nodeID, name: s) }
+                } label: {
+                    Label {
+                        Text(s).foregroundStyle(Color.primary)
+                    } icon: {
+                        Image(systemName: "plus.circle.fill").foregroundStyle(Color.green)
                     }
                 }
             }
-            HStack {
+            HStack(spacing: 12) {
                 TextField("직접 입력", text: $newChildName)
-                    .textFieldStyle(.roundedBorder)
+                    .submitLabel(.done)
                     .onSubmit(addCustom)
-                Button("추가", action: addCustom)
-                    .disabled(newChildName.trimmingCharacters(in: .whitespaces).isEmpty)
+                if !newChildName.trimmingCharacters(in: .whitespaces).isEmpty {
+                    Button("추가", action: addCustom)
+                        .buttonStyle(.borderless)
+                        .fontWeight(.semibold)
+                }
+            }
+        } header: {
+            Text(node.isLeaf ? "더 쪼개기" : "항목 추가")
+        } footer: {
+            if node.isLeaf && node.amount > 0 {
+                FooterText("쪼개면 지금 적은 \(KRW.short(node.amount))은 '한 달 전체 금액'으로 남고, 안의 항목을 채우는 만큼 아는 금액으로 바뀝니다.")
             }
         }
     }
@@ -208,13 +245,16 @@ struct NodeDetailView: View {
         newChildName = ""
     }
 
-    private var deleteButton: some View {
-        Button(role: .destructive) {
-            let parent = parentID
-            store.removeNode(nodeID)
-            selection = parent.map { .node($0) } ?? .summary
-        } label: {
-            Label("이 항목 지우기", systemImage: "trash")
+    private var deleteSection: some View {
+        Section {
+            Button(role: .destructive) {
+                let parent = parentID
+                store.removeNode(nodeID)
+                selection = parent.map { .node($0) } ?? .summary
+            } label: {
+                Label("이 항목 지우기", systemImage: "trash")
+                    .foregroundStyle(Color.red)
+            }
         }
     }
 
@@ -224,33 +264,5 @@ struct NodeDetailView: View {
 
     private func formatHours(_ h: Double) -> String {
         h.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(h)) : String(format: "%.1f", h)
-    }
-}
-
-/// Minimal wrapping layout for suggestion chips.
-struct FlowLayout: Layout {
-    var spacing: CGFloat = 8
-
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? 0
-        var x: CGFloat = 0, y: CGFloat = 0, rowH: CGFloat = 0
-        for s in subviews {
-            let sz = s.sizeThatFits(.unspecified)
-            if x + sz.width > width, x > 0 { x = 0; y += rowH + spacing; rowH = 0 }
-            x += sz.width + spacing
-            rowH = max(rowH, sz.height)
-        }
-        return CGSize(width: width, height: y + rowH)
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        var x = bounds.minX, y = bounds.minY, rowH: CGFloat = 0
-        for s in subviews {
-            let sz = s.sizeThatFits(.unspecified)
-            if x + sz.width > bounds.maxX, x > bounds.minX { x = bounds.minX; y += rowH + spacing; rowH = 0 }
-            s.place(at: CGPoint(x: x, y: y), proposal: .unspecified)
-            x += sz.width + spacing
-            rowH = max(rowH, sz.height)
-        }
     }
 }
