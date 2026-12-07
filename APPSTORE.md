@@ -80,6 +80,22 @@ No account or sign-in is required. The app works fully offline and stores everyt
 The app is in Korean. To try it: on the result screen, enter a monthly revenue and a monthly cost, then open any row in the list to break the amount into smaller items.
 The figures are rough self-check estimates for small business owners, not tax or accounting advice.
 
+Information requested under Guideline 2.1:
+
+1. Screen recording: attached to our reply in App Store Connect. It was captured on a physical iPhone, starts from launching the app and shows the whole flow.
+
+2. Purpose and audience: The app is for owners of small shops in Korea, such as restaurants, cafes, convenience stores, hair salons and private academies. Many owners know their sales but not what they actually take home. The app lets them enter one month of revenue and costs, break each amount into smaller items, and see the money the owner really keeps and the owner's hourly pay next to the legal minimum wage. It is a once a month self check, not a bookkeeping tool.
+
+3. How to use the main features: No login, no setup and no sample files are needed. Launch the app, pick a business type, enter a monthly revenue and a monthly cost on the result screen, then tap any row to split that amount into smaller items. Items can be added, renamed or deleted. Amounts the owner does not know can be left as unknown and the app fills a rough estimate. The result at the top updates right away.
+
+4. External services: None. The app uses no server, no data provider, no authentication, no payment processor, no analytics, no advertising and no AI service. All calculation happens on the device and the data is saved only in the app's own folder on the device.
+
+5. Regional differences: None. The app works the same in every region. The interface is in Korean and amounts are shown in Korean won.
+
+6. Regulated industry or third party material: Not applicable. The app gives no tax, accounting, legal or financial advice and contains no third party content. The cost ratios used for estimates are rough defaults written by the developer.
+
+7. In-App Purchase: None. The app is free and has no purchases, subscriptions or paid content.
+
 ## 연령 등급
 
 <!-- 내용 문항이 전부 '해당 없음' 인 앱이면 아래 줄의 주석을 풀어라.
