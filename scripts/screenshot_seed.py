@@ -16,7 +16,7 @@ def c(name, amount=0, children=(), **e): return node(name, "cost", amount, child
 
 revenue = r("매출", estimate=2600 * MAN, children=[r("홀", 1000), r("배달", 1300), r("포장", 300)])
 cost = c("비용", estimate=2400 * MAN, children=[
-    c("재료", children=[c("육류·생선", 620), c("채소·과일", 110), c("소스·양념", 90), c("음료", 70), c("포장재", 90)]),
+    c("재료", children=[c("육류·생선", 620), c("채소·과일", 110), c("소스·양념", 90), c("음료·주류", 70), c("포장재", 90)]),
     c("사람", children=[c("알바·직원", 380), c("사장님 본인", isOwner=True, hoursPerDay=11, daysPerWeek=6)]),
     c("자리", children=[c("임대료", 220), c("관리비", 25), c("전기·가스·수도", 95)]),
     c("수수료", children=[c("배달앱 중개", 390, isEstimated=True, estimateRatio=0.30), c("카드 결제", 35)]),
