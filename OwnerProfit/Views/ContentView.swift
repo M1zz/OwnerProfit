@@ -18,7 +18,23 @@ struct ContentView: View {
             detail
         }
         .navigationSplitViewStyle(.balanced)
+        #if DEBUG
+        .onAppear(perform: applyScreenshotScene)
+        #endif
     }
+
+    #if DEBUG
+    /// 스크린샷용 실행 인자 `-ScreenshotScene 목록` 또는 `-ScreenshotScene <항목 이름>` 으로 처음 화면을 고른다.
+    private func applyScreenshotScene() {
+        guard let scene = UserDefaults.standard.string(forKey: "ScreenshotScene") else { return }
+        if scene == "목록" {
+            selection = nil
+        } else if let node = store.revenue.find(where: { $0.name == scene })
+                    ?? store.cost.find(where: { $0.name == scene }) {
+            selection = .node(node.id)
+        }
+    }
+    #endif
 
     // MARK: Sidebar
 
