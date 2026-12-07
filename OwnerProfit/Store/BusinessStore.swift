@@ -13,7 +13,9 @@ struct BusinessDocument: Codable {
 final class BusinessStore {
     var revenue: Node
     var cost: Node
-    var industry: Industry
+    var industry: Industry {
+        didSet { if oldValue != industry { relabel(from: oldValue) } }
+    }
     /// What the owner wants to take home each month.
     var targetMonthlyPay: Double
     /// What the owner *thinks* they take home, asked before any breakdown.
@@ -36,21 +38,37 @@ final class BusinessStore {
             industry = .default
             targetMonthlyPay = 3_000_000
             ownerGuessPay = nil
-            revenue = Node(name: "매출", kind: .revenue)
-            cost = Self.makeDefaultCostTree()
+            revenue = Node(name: "매출", kind: .revenue, key: "매출")
+            cost = Self.makeDefaultCostTree(for: .default)
         }
     }
 
-    static func makeDefaultCostTree() -> Node {
-        var root = Node(name: "비용", kind: .cost)
-        root.children = Industry.costCategories.map { Node(name: $0, kind: .cost) }
-        if let i = root.children.firstIndex(where: { $0.name == "사람" }) {
+    static func makeDefaultCostTree(for industry: Industry) -> Node {
+        var root = Node(name: "비용", kind: .cost, key: "비용")
+        root.children = Industry.costCategories.map {
+            Node(name: industry.label(for: $0), kind: .cost, key: $0)
+        }
+        if let i = root.children.firstIndex(where: { $0.key == "사람" }) {
             root.children[i].children = [
-                Node(name: "알바·직원", kind: .cost),
+                Node(name: industry.label(for: Industry.staffKey), kind: .cost, key: Industry.staffKey),
                 Node(name: "사장님 본인", kind: .cost, isOwner: true),
             ]
         }
         return root
+    }
+
+    /// 업종을 바꾸면, 사장님이 손대지 않은 기본 항목의 이름표만 새 업종 것으로 바꾼다.
+    /// 직접 이름을 바꾼 항목과 적어 둔 금액은 건드리지 않는다.
+    private func relabel(from old: Industry) {
+        func walk(_ n: inout Node) {
+            let role = n.role
+            if n.name == old.label(for: role), n.name != industry.label(for: role) {
+                n.key = role
+                n.name = industry.label(for: role)
+            }
+            for i in n.children.indices { walk(&n.children[i]) }
+        }
+        walk(&cost)
     }
 
     func save() {
@@ -65,8 +83,8 @@ final class BusinessStore {
     }
 
     func reset() {
-        revenue = Node(name: "매출", kind: .revenue)
-        cost = Self.makeDefaultCostTree()
+        revenue = Node(name: "매출", kind: .revenue, key: "매출")
+        cost = Self.makeDefaultCostTree(for: industry)
         ownerGuessPay = nil
         save()
     }
@@ -86,6 +104,20 @@ final class BusinessStore {
         ownerMonthlyHours > 0 ? ownerMonthlyPay / ownerMonthlyHours : nil
     }
 
+    /// 사장님이 일한 시간을 최저임금으로 친 금액. 남을 썼다면 최소한 나갔을 돈.
+    var ownerLaborAtMinimumWage: Double { (ownerMonthlyHours * Self.minimumWage).rounded() }
+
+    /// 사장님이 본인 월급을 비용으로 직접 적어 뒀는지.
+    var ownerLaborIsBooked: Bool { (ownerNode?.total ?? 0) > 0 }
+
+    /// 사장님 인건비: 직접 적은 금액이 있으면 그 금액, 없으면 최저임금 기준.
+    var ownerLaborCost: Double {
+        ownerLaborIsBooked ? (ownerNode?.total ?? 0) : ownerLaborAtMinimumWage
+    }
+
+    /// 사장님 인건비까지 빼고 가게에 남는 돈.
+    var profitAfterOwnerLabor: Double { ownerMonthlyPay - ownerLaborCost }
+
     /// Statutory minimum wage reference (KRW/hour). Update yearly.
     static let minimumWage: Double = 10_320
 
@@ -104,7 +136,7 @@ final class BusinessStore {
     }
 
     var deliveryRevenue: Double {
-        revenue.find(where: { $0.name == "배달" })?.total ?? 0
+        revenue.find(where: { $0.role == "배달" })?.total ?? 0
     }
 
     /// Share of the parent root (revenue or cost) a node accounts for.
@@ -156,7 +188,7 @@ final class BusinessStore {
     func markUnknown(_ id: UUID) {
         guard let node = node(id) else { return }
         let ratio = defaultRatio(for: node)
-        let base = node.name == "배달앱 중개" ? deliveryRevenue : revenue.total
+        let base = node.role == "배달앱 중개" ? deliveryRevenue : revenue.total
         update(id) { n in
             n.isEstimated = true
             n.estimateRatio = ratio
@@ -168,7 +200,7 @@ final class BusinessStore {
     func refreshEstimates() {
         func walk(_ n: inout Node) {
             if n.isLeaf, n.isEstimated, let r = n.estimateRatio {
-                let base = n.name == "배달앱 중개" ? deliveryRevenue : revenue.total
+                let base = n.role == "배달앱 중개" ? deliveryRevenue : revenue.total
                 n.amount = base * r
             }
             for i in n.children.indices { walk(&n.children[i]) }
@@ -179,10 +211,10 @@ final class BusinessStore {
 
     private func defaultRatio(for node: Node) -> Double {
         if node.kind == .revenue { return 0 }
-        if node.name == "배달앱 중개" { return industry.deliveryCommission }
+        if node.role == "배달앱 중개" { return industry.deliveryCommission }
         // Climb to the top-level category to pick a ratio; split evenly among siblings.
         if let top = cost.children.first(where: { $0.id == node.id || $0.find(node.id) != nil }) {
-            let catRatio = industry.costRatios[top.name] ?? 0.05
+            let catRatio = industry.costRatios[top.role] ?? 0.05
             if top.id == node.id { return catRatio }
             let leafCount = max(top.leafCount, 1)
             return catRatio / Double(leafCount)
@@ -190,7 +222,8 @@ final class BusinessStore {
         return 0.05
     }
 
-    func addChild(to id: UUID, name: String) {
+    /// `suggested` 가 참이면 제안 목록에서 고른 항목이라 이름을 역할 키로도 남긴다.
+    func addChild(to id: UUID, name: String, suggested: Bool = false) {
         update(id) { n in
             if n.isLeaf {
                 // First expansion: keep the typed amount as the owner's guess.
@@ -198,7 +231,7 @@ final class BusinessStore {
                 n.amount = 0
                 n.isEstimated = false
             }
-            n.children.append(Node(name: name, kind: n.kind))
+            n.children.append(Node(name: name, kind: n.kind, key: suggested ? name : nil))
         }
     }
 
@@ -215,7 +248,13 @@ final class BusinessStore {
     }
 
     func rename(_ id: UUID, _ name: String) {
-        update(id) { $0.name = name }
+        let name = name.trimmingCharacters(in: .whitespaces)
+        guard !name.isEmpty, node(id)?.name != name else { return }
+        // 이름을 바꿔도 역할(제안·계산 기준)은 그대로 남도록 키를 굳혀 둔다.
+        update(id) { n in
+            if n.key == nil { n.key = n.name }
+            n.name = name
+        }
     }
 }
 

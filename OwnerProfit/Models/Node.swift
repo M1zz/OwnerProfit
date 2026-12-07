@@ -12,6 +12,8 @@ struct Node: Identifiable, Codable, Hashable {
     var id: UUID = UUID()
     var name: String
     var kind: NodeKind
+    /// 이름을 바꿔도 변하지 않는 역할 키 (예: "재료", "배달"). 직접 만든 항목은 nil.
+    var key: String? = nil
     /// Amount typed directly. Meaningful only while there are no children.
     var amount: Double = 0
     /// The owner's rough guess, kept after the node is expanded into children.
@@ -27,6 +29,9 @@ struct Node: Identifiable, Codable, Hashable {
     var children: [Node] = []
 
     var isLeaf: Bool { children.isEmpty }
+
+    /// 계산과 제안에 쓰는 역할. 키가 없던 예전 데이터는 이름으로 판단한다.
+    var role: String { key ?? name }
 
     var childrenSum: Double { children.reduce(0) { $0 + $1.total } }
 

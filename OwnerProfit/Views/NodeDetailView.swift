@@ -6,6 +6,8 @@ struct NodeDetailView: View {
     @Binding var selection: Selection?
 
     @State private var newChildName = ""
+    @State private var editedName = ""
+    @FocusState private var nameFocused: Bool
 
     private var node: Node { store.node(nodeID) ?? Node(name: "", kind: .cost) }
     private var isRoot: Bool { nodeID == store.revenue.id || nodeID == store.cost.id }
@@ -20,10 +22,15 @@ struct NodeDetailView: View {
                 childrenSection
             }
             if node.isOwner { ownerSection }
-            if node.name == "수수료" || node.name == "배달앱 중개" { deliverySection }
+            if store.industry.hasDelivery || store.deliveryRevenue > 0,
+               node.role == "수수료" || node.role == "배달앱 중개" { deliverySection }
             addChildSection
-            if !isRoot && !node.isOwner { deleteSection }
+            if !isRoot && !node.isOwner { manageSection }
         }
+        .onAppear { editedName = node.name }
+        .onChange(of: nodeID) { _, _ in editedName = node.name }
+        .onChange(of: node.name) { _, n in if !nameFocused { editedName = n } }
+        .onChange(of: nameFocused) { _, f in if !f { commitName() } }
         .listStyle(.insetGrouped)
         .scrollDismissesKeyboard(.interactively)
         // 긴 이름이 내비게이션 바에서 잘리지 않도록 이름은 본문 맨 위에만 둔다.
@@ -83,8 +90,10 @@ struct NodeDetailView: View {
         } footer: {
             if node.isEstimated {
                 FooterText("업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요.")
-            } else if node.name == "매출" {
-                FooterText("카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 홀·배달로 쪼개면 배달 수수료가 자동으로 제안됩니다.")
+            } else if node.role == "매출" {
+                FooterText(store.industry.hasDelivery
+                    ? "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다."
+                    : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요.")
             }
         }
     }
@@ -176,6 +185,12 @@ struct NodeDetailView: View {
             ), in: 1...7) {
                 LabeledContent("일주일", value: "\(Int(node.daysPerWeek))일")
             }
+            ValueRow("최저임금으로 친 내 인건비", KRW.short(store.ownerLaborAtMinimumWage), tint: .orange)
+            if node.isLeaf, node.amount != store.ownerLaborAtMinimumWage {
+                Button("이 금액을 내 인건비로 넣기") {
+                    store.setAmount(nodeID, store.ownerLaborAtMinimumWage)
+                }
+            }
         } header: {
             Text("사장님 근무시간")
         } footer: {
@@ -199,18 +214,18 @@ struct NodeDetailView: View {
             Text("배달 수수료")
         } footer: {
             if d <= 0 {
-                FooterText("매출을 홀·배달로 쪼개면 배달 매출 기준으로 수수료를 제안해 드립니다.")
+                FooterText("매출 안에 배달을 따로 쪼개면 배달 매출 기준으로 수수료를 제안해 드립니다.")
             }
         }
     }
 
     private var addChildSection: some View {
-        let suggestions = Industry.suggestedChildren(for: node.name)
+        let suggestions = store.industry.suggestedChildren(for: node.role)
             .filter { s in !node.children.contains { $0.name == s } }
         return Section {
             ForEach(suggestions, id: \.self) { s in
                 Button {
-                    withAnimation { store.addChild(to: nodeID, name: s) }
+                    withAnimation { store.addChild(to: nodeID, name: s, suggested: true) }
                 } label: {
                     Label {
                         Text(s).foregroundStyle(Color.primary)
@@ -220,7 +235,10 @@ struct NodeDetailView: View {
                 }
             }
             HStack(spacing: 12) {
-                TextField("직접 입력", text: $newChildName)
+                Image(systemName: "pencil.circle.fill")
+                    .imageScale(.large)
+                    .foregroundStyle(Color.accentColor)
+                TextField("원하는 항목 이름 직접 입력", text: $newChildName)
                     .submitLabel(.done)
                     .onSubmit(addCustom)
                 if !newChildName.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -233,7 +251,9 @@ struct NodeDetailView: View {
             Text(node.isLeaf ? "더 쪼개기" : "항목 추가")
         } footer: {
             if node.isLeaf && node.amount > 0 {
-                FooterText("쪼개면 지금 적은 \(KRW.short(node.amount))은 '한 달 전체 금액'으로 남고, 안의 항목을 채우는 만큼 아는 금액으로 바뀝니다.")
+                FooterText("제안은 \(store.industry.name) 업종 기준입니다. 없는 항목은 직접 입력해 추가하세요. 쪼개면 지금 적은 \(KRW.short(node.amount))은 '한 달 전체 금액'으로 남고, 안의 항목을 채우는 만큼 아는 금액으로 바뀝니다.")
+            } else {
+                FooterText("제안은 \(store.industry.name) 업종 기준입니다. 맞지 않으면 무시하고, 없는 항목은 직접 입력해 추가하세요.")
             }
         }
     }
@@ -245,8 +265,21 @@ struct NodeDetailView: View {
         newChildName = ""
     }
 
-    private var deleteSection: some View {
+    private func commitName() {
+        store.rename(nodeID, editedName)
+        editedName = node.name
+    }
+
+    private var manageSection: some View {
         Section {
+            HStack(spacing: 12) {
+                Text("이름")
+                TextField("항목 이름", text: $editedName)
+                    .multilineTextAlignment(.trailing)
+                    .submitLabel(.done)
+                    .focused($nameFocused)
+                    .onSubmit(commitName)
+            }
             Button(role: .destructive) {
                 let parent = parentID
                 store.removeNode(nodeID)
@@ -255,6 +288,10 @@ struct NodeDetailView: View {
                 Label("이 항목 지우기", systemImage: "trash")
                     .foregroundStyle(Color.red)
             }
+        } header: {
+            Text("항목 고치기")
+        } footer: {
+            FooterText("이름은 우리 가게에서 부르는 대로 바꿔도 됩니다. 필요 없는 항목은 지우세요.")
         }
     }
 

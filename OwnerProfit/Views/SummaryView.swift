@@ -91,6 +91,10 @@ struct SummaryView: View {
             ValueRow("비용", KRW.short(store.cost.total), tint: .orange)
             ValueRow("순이익", KRW.short(store.netProfit), tint: store.netProfit < 0 ? .red : nil)
             if let w = store.ownerHourlyWage {
+                ValueRow(store.ownerLaborIsBooked ? "사장님 인건비 (직접 적은 금액)" : "사장님 인건비 (최저임금 기준)",
+                         KRW.short(store.ownerLaborCost), tint: .orange)
+                ValueRow("인건비 빼고 남는 돈", KRW.short(store.profitAfterOwnerLabor),
+                         tint: store.profitAfterOwnerLabor < 0 ? .red : .green)
                 ValueRow("사장님 시급", KRW.full(w), tint: w < BusinessStore.minimumWage ? .red : nil)
                 ValueRow("최저임금", KRW.full(BusinessStore.minimumWage), tint: .secondary)
             }
@@ -98,7 +102,9 @@ struct SummaryView: View {
             Text("이번 달")
         } footer: {
             if store.ownerHourlyWage != nil {
-                FooterText("월 \(Int(store.ownerMonthlyHours))시간 기준. 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요.")
+                FooterText(store.ownerLaborIsBooked
+                    ? "월 \(Int(store.ownerMonthlyHours))시간 기준. 인건비와 근무시간은 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요."
+                    : "사장님이 월 \(Int(store.ownerMonthlyHours))시간 일한 것을 최저임금으로만 쳐도 \(KRW.short(store.ownerLaborAtMinimumWage))입니다. 남는 돈이 이보다 적으면 사장님 노동이 공짜로 들어가고 있는 것입니다. 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요.")
             } else {
                 FooterText("사장님 근무시간이 비어 있어 시급을 계산하지 못했어요.")
             }
@@ -112,6 +118,8 @@ struct SummaryView: View {
                 ForEach(Industry.all) { Text($0.name).tag($0) }
             }
             .onChange(of: store.industry) { _, _ in store.refreshEstimates() }
+            FooterText("업종에 따라 매출과 비용 안에 제안되는 항목이 달라집니다. 맞지 않는 제안은 무시하고 직접 추가하거나, 항목 이름을 바꾸거나 지워도 됩니다.")
+                .foregroundStyle(.secondary)
 
             MoneyRow(title: "원하는 월급", value: $store.targetMonthlyPay) { store.save() }
 
@@ -166,19 +174,19 @@ struct SummaryView: View {
         var out: [String] = []
         if store.revenue.total == 0 { out.append("매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요.") }
         if let o = store.ownerNode, o.total == 0 {
-            out.append("사장님 인건비가 0원입니다. 알바를 쓰면 비용인데 본인이 하면 공짜로 계산되고 있어요.")
+            out.append("사장님 인건비가 0원으로 잡혀 있습니다. 같은 시간을 알바가 했다면 최저임금으로만 쳐도 한 달 \(KRW.short(store.ownerLaborAtMinimumWage))입니다.")
         }
-        if let m = store.cost.children.first(where: { $0.name == "재료" }), m.total == 0 {
-            out.append("재료비를 모르고 계십니다. 월급을 가장 크게 흔드는 숫자예요. 모르면 '모름'을 눌러 업종 평균으로 시작하세요.")
+        if let m = store.cost.children.first(where: { $0.role == "재료" }), m.total == 0 {
+            out.append("\(m.name) 비용을 모르고 계십니다. 월급을 가장 크게 흔드는 숫자예요. 모르면 '모름'을 눌러 업종 평균으로 시작하세요.")
         }
-        if let t = store.cost.children.first(where: { $0.name == "세금" }), t.total == 0, store.revenue.total > 0 {
+        if let t = store.cost.children.first(where: { $0.role == "세금" }), t.total == 0, store.revenue.total > 0 {
             out.append("세금 적립이 0원입니다. 부가세 10%는 사장님 돈이 아니라 맡아둔 돈입니다.")
         }
         if store.cost.unclassified > 0 || store.cost.children.contains(where: { $0.unclassified > 0 }) {
             out.append("모르는 비용이 남아 있습니다. 설명 안 되는 지출이 곧 새는 곳입니다.")
         }
         if store.deliveryRevenue > 0,
-           let fee = store.cost.find(where: { $0.name == "수수료" }), fee.total == 0 {
+           let fee = store.cost.find(where: { $0.role == "수수료" }), fee.total == 0 {
             out.append("배달 매출은 있는데 수수료가 0원입니다. 배달 한 건당 대략 25~35%가 빠져나갑니다.")
         }
         return out
@@ -186,13 +194,14 @@ struct SummaryView: View {
 
     private var whatIfSection: some View {
         let rev = store.revenue.total * (1 + revenueDelta / 100)
-        let material = store.cost.children.first(where: { $0.name == "재료" })?.total ?? 0
+        let materialNode = store.cost.children.first(where: { $0.role == "재료" })
+        let material = materialNode?.total ?? 0
         let newCost = store.cost.total - material + material * (1 + materialDelta / 100) + laborDelta
         let pay = rev - newCost + (store.ownerNode?.total ?? 0)
         let hourly = store.ownerMonthlyHours > 0 ? pay / store.ownerMonthlyHours : nil
         return Section {
             SliderRow(title: "단가·매출", value: $revenueDelta, range: -20...30, unit: "%")
-            SliderRow(title: "재료비", value: $materialDelta, range: -30...30, unit: "%")
+            SliderRow(title: materialNode?.name ?? "재료", value: $materialDelta, range: -30...30, unit: "%")
             SliderRow(title: "인건비", value: $laborDelta, range: -2_000_000...2_000_000, step: 100_000, unit: "원", money: true)
             ValueRow("사장님 월급", KRW.short(pay), tint: pay >= store.targetMonthlyPay ? .green : nil)
             if let h = hourly {
