@@ -17,8 +17,6 @@ struct SummaryView: View {
             whatIfSection
         }
         .listStyle(.insetGrouped)
-        .listSectionSpacing(.compact)
-        .contentMargins(.top, 4, for: .scrollContent)
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("점검 결과")
         .navigationBarTitleDisplayMode(.inline)

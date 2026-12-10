@@ -43,23 +43,23 @@ struct ContentView: View {
             // 맨 위 줄(매출·비용)이 합계를 색으로 보여 주므로 머리글은 따로 두지 않는다.
             // 하위 항목이 있든 없든 모든 줄이 같은 모양(들여쓰기 + 오른쪽 화살표)이라
             // 어느 줄이나 누를 수 있다는 게 똑같이 보인다.
-            // 월급·매출·비용을 한 덩어리로 붙여 섹션 사이 빈 공간을 없앤다.
+            // 월급 · 매출 · 비용을 섹션으로 나눠 덩어리 사이에 숨 쉴 틈을 둔다.
             Section {
                 SummaryRow()
                     .tag(Selection.summary)
                     .listRowBackground(rowBackground(.summary))
-                ForEach(flattened(store.revenue) + flattened(store.cost), id: \.node.id) { item in
-                    NodeRow(node: item.node, depth: item.depth)
-                        .tag(Selection.node(item.node.id))
-                        .listRowBackground(rowBackground(.node(item.node.id)))
-                        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
+            }
+            ForEach([store.revenue, store.cost]) { root in
+                Section {
+                    ForEach(flattened(root), id: \.node.id) { item in
+                        NodeRow(node: item.node, depth: item.depth)
+                            .tag(Selection.node(item.node.id))
+                            .listRowBackground(rowBackground(.node(item.node.id)))
+                    }
                 }
             }
         }
         .listStyle(.sidebar)
-        .listSectionSpacing(.compact)
-        .environment(\.defaultMinListRowHeight, 36)
-        .contentMargins(.top, 4, for: .scrollContent)
         .focusable(false)
         .navigationTitle("내 장사 점검")
         .navigationBarTitleDisplayMode(.inline)
@@ -132,7 +132,7 @@ struct SummaryRow: View {
                     .minimumScaleFactor(0.7)
             }
         }
-        .padding(.vertical, 2)
+        .padding(.vertical, 6)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .trailing) { RowChevron() }
     }
@@ -175,7 +175,7 @@ struct NodeRow: View {
             Image(systemName: node.fillState.symbol)
                 .foregroundStyle(stateColor)
                 .accessibilityLabel(node.fillState.label)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 4) {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     // 긴 이름은 자르지 않고 줄바꿈한다.
                     Text(node.name)
@@ -193,7 +193,7 @@ struct NodeRow: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 if isRoot, !node.children.isEmpty {
-                    let done = node.children.filter { $0.fillState != .empty && $0.fillState != .partial }.count
+                    let done = node.children.filter { [.filled, .estimated].contains($0.fillState) }.count
                     Text("\(done)/\(node.children.count) 채움")
                         .foregroundStyle(.secondary)
                 }
@@ -219,8 +219,8 @@ struct NodeRow: View {
             .fixedSize()
             RowChevron()
         }
+        // 단계 구분은 들여쓰기로만 한다. 이름을 옅게 하면 세부 항목이 잘 안 읽힌다.
         .padding(.leading, CGFloat(depth) * 14)
-        // 하위 단계로 갈수록 이름을 옅게 해서 큰 분류와 세부 항목이 구분되게 한다.
-        .foregroundStyle(depth >= 2 ? Color.secondary : Color.primary)
+        .padding(.vertical, 6)
     }
 }

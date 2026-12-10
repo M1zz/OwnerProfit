@@ -38,8 +38,6 @@ struct NodeDetailView: View {
         .onChange(of: node.name) { _, n in if !nameFocused { editedName = n } }
         .onChange(of: nameFocused) { _, f in if !f { commitName() } }
         .listStyle(.insetGrouped)
-        .listSectionSpacing(.compact)
-        .contentMargins(.top, 4, for: .scrollContent)
         .scrollDismissesKeyboard(.interactively)
         // 긴 이름이 내비게이션 바에서 잘리지 않도록 이름은 본문 맨 위에만 둔다.
         .navigationTitle("")
@@ -187,7 +185,7 @@ struct NodeDetailView: View {
         }
     }
 
-    /// 하위 항목이 없는 항목은 들어가지 않고 이 줄에서 바로 금액을 적는다.
+    /// 비율 막대에서 이 항목의 색. 금액이 없으면 회색.
     private func legendDot(_ child: Node) -> some View {
         let i = node.children.firstIndex(where: { $0.id == child.id }) ?? 0
         return Circle()
@@ -196,9 +194,10 @@ struct NodeDetailView: View {
             .accessibilityHidden(true)
     }
 
+    /// 하위 항목이 없는 항목은 들어가지 않고 이 줄에서 바로 금액을 적는다.
     private func inlineAmountRow(_ child: Node) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        legendDot(child)
+            legendDot(child)
             Button {
                 selection = .node(child.id)
             } label: {
@@ -230,31 +229,31 @@ struct NodeDetailView: View {
     }
 
     private func navigationRow(_ child: Node) -> some View {
-                Button {
-                    selection = .node(child.id)
-                } label: {
-                    HStack(alignment: .firstTextBaseline, spacing: 8) {
-                        legendDot(child)
-                        Text(child.name)
-                            .foregroundStyle(Color.primary)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                        if child.isEstimated {
-                            Image(systemName: "questionmark.circle").foregroundStyle(Color.secondary)
-                        }
-                        Spacer(minLength: 12)
-                        Text(KRW.short(child.total))
-                            .monospacedDigit()
-                            .foregroundStyle(Color.secondary)
-                            .lineLimit(1)
-                            .fixedSize()
-                        Image(systemName: "chevron.right")
-                            .imageScale(.small)
-                            .fontWeight(.semibold)
-                            .foregroundStyle(Color(.tertiaryLabel))
-                    }
-                    .contentShape(Rectangle())
+        Button {
+            selection = .node(child.id)
+        } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                legendDot(child)
+                Text(child.name)
+                    .foregroundStyle(Color.primary)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                if child.isEstimated {
+                    Image(systemName: "questionmark.circle").foregroundStyle(Color.secondary)
                 }
+                Spacer(minLength: 12)
+                Text(KRW.short(child.total))
+                    .monospacedDigit()
+                    .foregroundStyle(Color.secondary)
+                    .lineLimit(1)
+                    .fixedSize()
+                Image(systemName: "chevron.right")
+                    .imageScale(.small)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(Color(.tertiaryLabel))
+            }
+            .contentShape(Rectangle())
+        }
     }
 
     /// 전체를 먼저 적고, 그 안을 아는 금액과 모르는 금액으로 나눠 보여 준다.
@@ -338,11 +337,40 @@ struct NodeDetailView: View {
         }
     }
 
+    private var customChildField: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "pencil.circle.fill")
+                .imageScale(.large)
+                .foregroundStyle(Color.accentColor)
+            TextField("원하는 항목 이름 직접 입력", text: $newChildName)
+                .submitLabel(.done)
+                .onSubmit(addCustom)
+            if !newChildName.trimmingCharacters(in: .whitespaces).isEmpty {
+                Button("추가", action: addCustom)
+                    .buttonStyle(.borderless)
+                    .fontWeight(.semibold)
+            }
+        }
+    }
+
     private var addChildSection: some View {
         let suggestions = store.industry.suggestedChildren(for: node.role)
             .filter { s in !node.children.contains { $0.name == s } }
         return Section {
-            if !showSplit {
+            if showSplit {
+                ForEach(suggestions, id: \.self) { s in
+                    Button {
+                        withAnimation { store.addChild(to: nodeID, name: s, suggested: true) }
+                    } label: {
+                        Label {
+                            Text(s).foregroundStyle(Color.primary)
+                        } icon: {
+                            Image(systemName: "plus.circle.fill").foregroundStyle(Color.green)
+                        }
+                    }
+                }
+                customChildField
+            } else {
                 Button {
                     withAnimation { showSplit = true }
                 } label: {
@@ -352,31 +380,6 @@ struct NodeDetailView: View {
                         Image(systemName: "square.split.2x1").foregroundStyle(Color.accentColor)
                     }
                 }
-            } else {
-            ForEach(suggestions, id: \.self) { s in
-                Button {
-                    withAnimation { store.addChild(to: nodeID, name: s, suggested: true) }
-                } label: {
-                    Label {
-                        Text(s).foregroundStyle(Color.primary)
-                    } icon: {
-                        Image(systemName: "plus.circle.fill").foregroundStyle(Color.green)
-                    }
-                }
-            }
-            HStack(spacing: 12) {
-                Image(systemName: "pencil.circle.fill")
-                    .imageScale(.large)
-                    .foregroundStyle(Color.accentColor)
-                TextField("원하는 항목 이름 직접 입력", text: $newChildName)
-                    .submitLabel(.done)
-                    .onSubmit(addCustom)
-                if !newChildName.trimmingCharacters(in: .whitespaces).isEmpty {
-                    Button("추가", action: addCustom)
-                        .buttonStyle(.borderless)
-                        .fontWeight(.semibold)
-                }
-            }
             }
         } header: {
             Text(node.isLeaf ? "더 쪼개기" : "항목 추가")
