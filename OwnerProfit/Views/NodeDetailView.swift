@@ -8,6 +8,11 @@ struct NodeDetailView: View {
     @State private var newChildName = ""
     @State private var editedName = ""
     @FocusState private var nameFocused: Bool
+    /// 쪼개기 제안 목록을 펼쳤는지. 다 적은 항목에서는 접어 둬서 끝없이 입력하는 느낌을 줄인다.
+    @State private var showSplit = false
+
+    /// 하위 항목 막대 색. 매출 초록·비용 주황·모름 주황과 겹치지 않는 색만 쓴다.
+    static let palette: [Color] = [.blue, .teal, .purple, .pink, .indigo, .mint, .brown, .cyan]
 
     private var node: Node { store.node(nodeID) ?? Node(name: "", kind: .cost) }
     private var isRoot: Bool { nodeID == store.revenue.id || nodeID == store.cost.id }
@@ -21,17 +26,20 @@ struct NodeDetailView: View {
                 totalSection
                 childrenSection
             }
+            nextSection
             if node.isOwner { ownerSection }
             if store.industry.hasDelivery || store.deliveryRevenue > 0,
                node.role == "수수료" || node.role == "배달앱 중개" { deliverySection }
             addChildSection
             if !isRoot && !node.isOwner { manageSection }
         }
-        .onAppear { editedName = node.name }
-        .onChange(of: nodeID) { _, _ in editedName = node.name }
+        .onAppear { editedName = node.name; showSplit = defaultShowSplit }
+        .onChange(of: nodeID) { _, _ in editedName = node.name; showSplit = defaultShowSplit }
         .onChange(of: node.name) { _, n in if !nameFocused { editedName = n } }
         .onChange(of: nameFocused) { _, f in if !f { commitName() } }
         .listStyle(.insetGrouped)
+        .listSectionSpacing(.compact)
+        .contentMargins(.top, 4, for: .scrollContent)
         .scrollDismissesKeyboard(.interactively)
         // 긴 이름이 내비게이션 바에서 잘리지 않도록 이름은 본문 맨 위에만 둔다.
         .navigationTitle("")
@@ -43,8 +51,11 @@ struct NodeDetailView: View {
     private var titleSection: some View {
         Section {
             VStack(alignment: .leading, spacing: 4) {
-                if let p = parentName {
-                    Text(p).foregroundStyle(.secondary)
+                if breadcrumb.count > 1 {
+                    // 지금 몇 단계 안쪽을 쪼개고 있는지 보여 준다.
+                    Text(breadcrumb.dropLast().map(\.name).joined(separator: "  ›  "))
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 // 이름과 금액을 위아래로 둬서 긴 이름도 잘리지 않게.
                 Text(node.name)
@@ -68,8 +79,59 @@ struct NodeDetailView: View {
         }
     }
 
-    private var parentName: String? {
-        (store.revenue.parent(of: nodeID) ?? store.cost.parent(of: nodeID))?.name
+    private var breadcrumb: [Node] {
+        store.revenue.path(to: nodeID) ?? store.cost.path(to: nodeID) ?? []
+    }
+
+    private var defaultShowSplit: Bool {
+        guard let n = store.node(nodeID) else { return false }
+        return !n.isLeaf && n.fillState != .filled
+    }
+
+    private func color(at index: Int) -> Color { Self.palette[index % Self.palette.count] }
+
+    /// 전체를 하위 항목 비율대로 나눈 막대. 쪼갤수록 칸이 늘고, 모르는 금액은 주황 칸으로 남는다.
+    private var splitBar: some View {
+        let total = max(node.total, 1)
+        return GeometryReader { geo in
+            HStack(spacing: 2) {
+                ForEach(Array(node.children.enumerated()), id: \.element.id) { i, c in
+                    if c.total > 0 {
+                        Rectangle().fill(color(at: i))
+                            .frame(width: max(geo.size.width * c.total / total - 2, 2))
+                    }
+                }
+                if node.unclassified > 0 {
+                    Rectangle().fill(Color.orange.opacity(0.35))
+                        .overlay(Rectangle().strokeBorder(Color.orange, style: StrokeStyle(lineWidth: 1, dash: [4, 3])))
+                }
+                Spacer(minLength: 0)
+            }
+        }
+        .frame(height: 18)
+        .clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous))
+        .background(RoundedRectangle(cornerRadius: 5, style: .continuous).fill(Color(.systemFill)))
+        .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var nextSection: some View {
+        if let next = store.nextEmpty(after: nodeID) {
+            Section {
+                Button {
+                    selection = .node(next.id)
+                } label: {
+                    HStack {
+                        Text("다음 빈 항목").foregroundStyle(Color.secondary)
+                        Spacer()
+                        Text(next.name).foregroundStyle(Color.primary).fontWeight(.semibold)
+                        Image(systemName: "arrow.right.circle.fill")
+                            .imageScale(.large)
+                            .foregroundStyle(Color.accentColor)
+                    }
+                }
+            }
+        }
     }
 
     private var leafSection: some View {
@@ -93,7 +155,7 @@ struct NodeDetailView: View {
             } else if node.role == "매출" {
                 FooterText(store.industry.hasDelivery
                     ? "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다."
-                    : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요.")
+                    : store.industry.vatExempt ? "카드단말기·포스에 찍힌 숫자 그대로 넣으세요." : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요.")
             }
         }
     }
@@ -101,10 +163,78 @@ struct NodeDetailView: View {
     private var childrenSection: some View {
         Section {
             ForEach(node.children) { child in
+                Group {
+                    if child.isLeaf && !child.isOwner {
+                        inlineAmountRow(child)
+                    } else {
+                        navigationRow(child)
+                    }
+                }
+                .swipeActions(edge: .trailing) {
+                    if !child.isOwner {
+                        Button("지우기", systemImage: "trash", role: .destructive) {
+                            store.removeNode(child.id)
+                        }
+                    }
+                }
+            }
+        } header: {
+            Text("아는 금액: 안에 들어 있는 것")
+        } footer: {
+            if node.children.contains(where: { $0.isLeaf && !$0.isOwner }) {
+                FooterText("금액은 여기서 바로 적으면 됩니다. 더 쪼개거나 이름을 바꾸려면 항목 이름을 누르세요.")
+            }
+        }
+    }
+
+    /// 하위 항목이 없는 항목은 들어가지 않고 이 줄에서 바로 금액을 적는다.
+    private func legendDot(_ child: Node) -> some View {
+        let i = node.children.firstIndex(where: { $0.id == child.id }) ?? 0
+        return Circle()
+            .fill(child.total > 0 ? color(at: i) : Color(.tertiaryLabel))
+            .frame(width: 12, height: 12)
+            .accessibilityHidden(true)
+    }
+
+    private func inlineAmountRow(_ child: Node) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        legendDot(child)
+            Button {
+                selection = .node(child.id)
+            } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(child.name)
+                        .foregroundStyle(Color.primary)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    if child.isEstimated {
+                        Image(systemName: "questionmark.circle").foregroundStyle(Color.secondary)
+                    }
+                    Image(systemName: "chevron.right")
+                        .imageScale(.small)
+                        .fontWeight(.semibold)
+                        .foregroundStyle(Color(.tertiaryLabel))
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            Spacer(minLength: 12)
+            MoneyField(value: Binding(
+                get: { child.amount },
+                set: { store.setAmount(child.id, $0) }
+            )) {
+                if child.kind == .revenue { store.refreshEstimates() }
+            }
+            .frame(width: 150)
+        }
+    }
+
+    private func navigationRow(_ child: Node) -> some View {
                 Button {
                     selection = .node(child.id)
                 } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        legendDot(child)
                         Text(child.name)
                             .foregroundStyle(Color.primary)
                             .multilineTextAlignment(.leading)
@@ -125,17 +255,6 @@ struct NodeDetailView: View {
                     }
                     .contentShape(Rectangle())
                 }
-                .swipeActions(edge: .trailing) {
-                    if !child.isOwner {
-                        Button("지우기", systemImage: "trash", role: .destructive) {
-                            store.removeNode(child.id)
-                        }
-                    }
-                }
-            }
-        } header: {
-            Text("아는 금액: 안에 들어 있는 것")
-        }
     }
 
     /// 전체를 먼저 적고, 그 안을 아는 금액과 모르는 금액으로 나눠 보여 준다.
@@ -149,10 +268,10 @@ struct NodeDetailView: View {
             )) {
                 if node.kind == .revenue { store.refreshEstimates() }
             }
-            if let e = node.estimate {
-                ProgressView(value: min(known / max(e, 1), 1))
-                    .tint(unknown > 0 ? .orange : .green)
-                    .padding(.vertical, 6)
+            if node.childrenSum > 0 || node.estimate != nil {
+                splitBar.padding(.vertical, 6)
+            }
+            if node.estimate != nil {
                 ValueRow("아는 금액", KRW.short(known))
                 ValueRow("모르는 금액", KRW.short(unknown), tint: unknown > 0 ? .orange : .secondary)
             }
@@ -223,6 +342,17 @@ struct NodeDetailView: View {
         let suggestions = store.industry.suggestedChildren(for: node.role)
             .filter { s in !node.children.contains { $0.name == s } }
         return Section {
+            if !showSplit {
+                Button {
+                    withAnimation { showSplit = true }
+                } label: {
+                    Label {
+                        Text(node.isLeaf ? "이 금액을 더 쪼개기" : "항목 더 추가하기").foregroundStyle(Color.primary)
+                    } icon: {
+                        Image(systemName: "square.split.2x1").foregroundStyle(Color.accentColor)
+                    }
+                }
+            } else {
             ForEach(suggestions, id: \.self) { s in
                 Button {
                     withAnimation { store.addChild(to: nodeID, name: s, suggested: true) }
@@ -247,11 +377,16 @@ struct NodeDetailView: View {
                         .fontWeight(.semibold)
                 }
             }
+            }
         } header: {
             Text(node.isLeaf ? "더 쪼개기" : "항목 추가")
         } footer: {
-            if node.isLeaf && node.amount > 0 {
-                FooterText("제안은 \(store.industry.name) 업종 기준입니다. 없는 항목은 직접 입력해 추가하세요. 쪼개면 지금 적은 \(KRW.short(node.amount))은 '한 달 전체 금액'으로 남고, 안의 항목을 채우는 만큼 아는 금액으로 바뀝니다.")
+            if !showSplit {
+                FooterText(node.isLeaf
+                    ? "선택 사항입니다. 이 금액 안에 무엇이 들어 있는지 나눠 적으면 새는 곳이 보입니다."
+                    : "필요할 때만 더 추가하세요.")
+            } else if node.isLeaf && node.amount > 0 {
+                FooterText("쪼개면 지금 적은 \(KRW.short(node.amount))은 '한 달 전체 금액'으로 남고, 안의 항목을 채우는 만큼 아는 금액으로 바뀝니다.")
             } else {
                 FooterText("제안은 \(store.industry.name) 업종 기준입니다. 맞지 않으면 무시하고, 없는 항목은 직접 입력해 추가하세요.")
             }

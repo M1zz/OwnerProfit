@@ -223,6 +223,14 @@ final class BusinessStore {
     }
 
     /// `suggested` 가 참이면 제안 목록에서 고른 항목이라 이름을 역할 키로도 남긴다.
+    /// 목록 순서대로 이 항목 다음에 오는, 아직 비어 있는 항목.
+    func nextEmpty(after id: UUID) -> Node? {
+        func flat(_ n: Node) -> [Node] { [n] + n.children.flatMap(flat) }
+        let all = flat(revenue) + flat(cost)
+        guard let i = all.firstIndex(where: { $0.id == id }) else { return all.first(where: \.needsInput) }
+        return (all[(i + 1)...] + all[..<i]).first(where: \.needsInput)
+    }
+
     func addChild(to id: UUID, name: String, suggested: Bool = false) {
         update(id) { n in
             if n.isLeaf {

@@ -17,6 +17,8 @@ struct SummaryView: View {
             whatIfSection
         }
         .listStyle(.insetGrouped)
+        .listSectionSpacing(.compact)
+        .contentMargins(.top, 4, for: .scrollContent)
         .scrollDismissesKeyboard(.interactively)
         .navigationTitle("점검 결과")
         .navigationBarTitleDisplayMode(.inline)
@@ -172,7 +174,7 @@ struct SummaryView: View {
 
     private var warnings: [String] {
         var out: [String] = []
-        if store.revenue.total == 0 { out.append("매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요.") }
+        if store.revenue.total == 0 { out.append(store.industry.vatExempt ? "매출이 비어 있습니다. 카드단말기 숫자 그대로 넣으세요." : "매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요.") }
         if let o = store.ownerNode, o.total == 0 {
             out.append("사장님 인건비가 0원으로 잡혀 있습니다. 같은 시간을 알바가 했다면 최저임금으로만 쳐도 한 달 \(KRW.short(store.ownerLaborAtMinimumWage))입니다.")
         }
@@ -180,7 +182,9 @@ struct SummaryView: View {
             out.append("\(m.name) 비용을 모르고 계십니다. 월급을 가장 크게 흔드는 숫자예요. 모르면 '모름'을 눌러 업종 평균으로 시작하세요.")
         }
         if let t = store.cost.children.first(where: { $0.role == "세금" }), t.total == 0, store.revenue.total > 0 {
-            out.append("세금 적립이 0원입니다. 부가세 10%는 사장님 돈이 아니라 맡아둔 돈입니다.")
+            out.append(store.industry.vatExempt
+                ? "세금 적립이 0원입니다. 종합소득세는 1년에 한 번 몰아서 나가니 매달 조금씩 떼어 두세요."
+                : "세금 적립이 0원입니다. 부가세 10%는 사장님 돈이 아니라 맡아둔 돈입니다.")
         }
         if store.cost.unclassified > 0 || store.cost.children.contains(where: { $0.unclassified > 0 }) {
             out.append("모르는 비용이 남아 있습니다. 설명 안 되는 지출이 곧 새는 곳입니다.")

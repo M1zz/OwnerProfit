@@ -90,4 +90,53 @@ struct Node: Identifiable, Codable, Hashable {
         for c in children { if let p = c.parent(of: id) { return p } }
         return nil
     }
+
+    func path(to id: UUID) -> [Node]? {
+        if self.id == id { return [self] }
+        for c in children { if let p = c.path(to: id) { return [self] + p } }
+        return nil
+    }
 }
+
+/// 항목을 얼마나 채웠는지. 목록과 상세 화면에서 진행 표시로 쓴다.
+enum FillState {
+    case empty, estimated, filled, partial
+
+    var symbol: String {
+        switch self {
+        case .empty: "circle"
+        case .estimated: "questionmark.circle.fill"
+        case .filled: "checkmark.circle.fill"
+        case .partial: "circle.lefthalf.filled"
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .empty: "아직 비어 있음"
+        case .estimated: "업종 평균으로 추정"
+        case .filled: "채움"
+        case .partial: "일부만 채움"
+        }
+    }
+}
+
+extension Node {
+    var fillState: FillState {
+        if isLeaf {
+            if isOwner { return .filled }      // 사장님 본인은 근무시간이 입력이라 0원이어도 채운 것으로 본다.
+            if isEstimated { return .estimated }
+            return amount > 0 ? .filled : .empty
+        }
+        if unclassified > 0 { return .partial }
+        let states = children.map(\.fillState)
+        if states.allSatisfy({ $0 == .empty }) { return estimate == nil ? .empty : .partial }
+        if states.contains(where: { $0 == .empty || $0 == .partial }) { return .partial }
+        if states.contains(.estimated) { return .estimated }
+        return .filled
+    }
+
+    /// 아직 금액을 적어야 하는 맨 끝 항목인지.
+    var needsInput: Bool { isLeaf && fillState == .empty }
+}
+

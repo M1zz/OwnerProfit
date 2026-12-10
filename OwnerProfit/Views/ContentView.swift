@@ -40,28 +40,29 @@ struct ContentView: View {
 
     private var sidebar: some View {
         List(selection: $selection) {
+            // 맨 위 줄(매출·비용)이 합계를 색으로 보여 주므로 머리글은 따로 두지 않는다.
+            // 하위 항목이 있든 없든 모든 줄이 같은 모양(들여쓰기 + 오른쪽 화살표)이라
+            // 어느 줄이나 누를 수 있다는 게 똑같이 보인다.
+            // 월급·매출·비용을 한 덩어리로 붙여 섹션 사이 빈 공간을 없앤다.
             Section {
                 SummaryRow()
                     .tag(Selection.summary)
                     .listRowBackground(rowBackground(.summary))
-            }
-
-            // 맨 위 줄(매출·비용)이 합계를 색으로 보여 주므로 섹션 머리글은 따로 두지 않는다.
-            // 하위 항목이 있든 없든 모든 줄이 같은 모양(들여쓰기 + 오른쪽 화살표)이라
-            // 어느 줄이나 누를 수 있다는 게 똑같이 보인다.
-            ForEach([store.revenue, store.cost]) { root in
-                Section {
-                    ForEach(flattened(root), id: \.node.id) { item in
-                        NodeRow(node: item.node, depth: item.depth)
-                            .tag(Selection.node(item.node.id))
-                            .listRowBackground(rowBackground(.node(item.node.id)))
-                    }
+                ForEach(flattened(store.revenue) + flattened(store.cost), id: \.node.id) { item in
+                    NodeRow(node: item.node, depth: item.depth)
+                        .tag(Selection.node(item.node.id))
+                        .listRowBackground(rowBackground(.node(item.node.id)))
+                        .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
                 }
             }
         }
         .listStyle(.sidebar)
+        .listSectionSpacing(.compact)
+        .environment(\.defaultMinListRowHeight, 36)
+        .contentMargins(.top, 4, for: .scrollContent)
         .focusable(false)
         .navigationTitle("내 장사 점검")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -131,7 +132,7 @@ struct SummaryRow: View {
                     .minimumScaleFactor(0.7)
             }
         }
-        .padding(.vertical, 6)
+        .padding(.vertical, 2)
         .frame(maxWidth: .infinity, alignment: .leading)
         .overlay(alignment: .trailing) { RowChevron() }
     }
@@ -154,6 +155,15 @@ struct NodeRow: View {
 
     private var isRoot: Bool { node.id == store.revenue.id || node.id == store.cost.id }
 
+    private var stateColor: Color {
+        switch node.fillState {
+        case .empty: Color(.tertiaryLabel)
+        case .estimated: .secondary
+        case .filled: .green
+        case .partial: .orange
+        }
+    }
+
     private var amountColor: Color {
         if isRoot { return node.kind == .revenue ? .green : .orange }
         return node.isEstimated ? .secondary : .primary
@@ -161,6 +171,10 @@ struct NodeRow: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
+            // 채움 상태: 빈 동그라미 → 반쯤 → 체크. 어디까지 적었는지 한눈에 보인다.
+            Image(systemName: node.fillState.symbol)
+                .foregroundStyle(stateColor)
+                .accessibilityLabel(node.fillState.label)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     // 긴 이름은 자르지 않고 줄바꿈한다.
@@ -178,32 +192,35 @@ struct NodeRow: View {
                         .foregroundStyle(.orange)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                if isRoot, !node.children.isEmpty {
+                    let done = node.children.filter { $0.fillState != .empty && $0.fillState != .partial }.count
+                    Text("\(done)/\(node.children.count) 채움")
+                        .foregroundStyle(.secondary)
+                }
             }
             Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
+            // 비율과 금액을 한 줄에 둬서 줄 높이를 줄인다.
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                // 비율은 큰 분류에만 붙여서, 좁은 사이드바에서도 하위 항목 이름이 줄바꿈되지 않게 한다.
+                let s = store.share(of: node)
+                if s > 0, depth == 1 {
+                    Text(KRW.percent(s))
+                        .foregroundStyle(.secondary)
+                }
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text(KRW.short(node.total))
                         .monospacedDigit()
                         .fontWeight(isRoot ? .semibold : .regular)
                         .foregroundStyle(amountColor)
                         .italic(node.isEstimated)
-                    if node.isEstimated {
-                        Image(systemName: "questionmark.circle")
-                            .imageScale(.small)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                let s = store.share(of: node)
-                if s > 0, !isRoot {
-                    Text(KRW.percent(s))
-                        .foregroundStyle(.secondary)
                 }
             }
             .lineLimit(1)
             .fixedSize()
             RowChevron()
         }
-        .padding(.leading, CGFloat(depth) * 16)
-        .padding(.vertical, 2)
+        .padding(.leading, CGFloat(depth) * 14)
+        // 하위 단계로 갈수록 이름을 옅게 해서 큰 분류와 세부 항목이 구분되게 한다.
+        .foregroundStyle(depth >= 2 ? Color.secondary : Color.primary)
     }
 }
