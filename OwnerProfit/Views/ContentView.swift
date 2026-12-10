@@ -43,20 +43,25 @@ struct ContentView: View {
             // 맨 위 줄(매출·비용)이 합계를 색으로 보여 주므로 머리글은 따로 두지 않는다.
             // 하위 항목이 있든 없든 모든 줄이 같은 모양(들여쓰기 + 오른쪽 화살표)이라
             // 어느 줄이나 누를 수 있다는 게 똑같이 보인다.
-            // 월급·매출·비용을 한 섹션에 둔다. 사이드바 스타일은 머리글 없는 섹션 사이에
-            // 큰 빈칸을 만들어서, 여유는 섹션이 아니라 줄 안쪽 간격으로 준다.
+            // 월급 · 매출 · 비용을 각각 카드 한 장으로 나눠 칸이 구분되게 한다.
+            // 사이드바 스타일은 섹션 사이 빈칸이 지나치게 커서 카드형 목록에 간격을 정해 쓴다.
             Section {
                 SummaryRow()
                     .tag(Selection.summary)
                     .listRowBackground(rowBackground(.summary))
-                ForEach(flattened(store.revenue) + flattened(store.cost), id: \.node.id) { item in
-                    NodeRow(node: item.node, depth: item.depth)
-                        .tag(Selection.node(item.node.id))
-                        .listRowBackground(rowBackground(.node(item.node.id)))
+            }
+            ForEach([store.revenue, store.cost]) { root in
+                Section {
+                    ForEach(flattened(root), id: \.node.id) { item in
+                        NodeRow(node: item.node, depth: item.depth)
+                            .tag(Selection.node(item.node.id))
+                            .listRowBackground(rowBackground(.node(item.node.id)))
+                    }
                 }
             }
         }
-        .listStyle(.sidebar)
+        .listStyle(.insetGrouped)
+        .listSectionSpacing(16)
         .contentMargins(.top, 8, for: .scrollContent)
         .focusable(false)
         .navigationTitle("내 장사 점검")
@@ -87,8 +92,9 @@ struct ContentView: View {
 
     /// 선택된 줄은 옅은 강조색으로만 칠해서 회색 보조 글자도 그대로 읽히게 한다.
     private func rowBackground(_ item: Selection) -> some View {
-        RoundedRectangle(cornerRadius: 12, style: .continuous)
-            .fill(selection == item ? Color.accentColor.opacity(0.16) : Color.clear)
+        // 카드 바탕 위에 고른 줄만 옅게 칠한다. 모서리는 카드가 둥글게 잘라 준다.
+        Color(.secondarySystemGroupedBackground)
+            .overlay(selection == item ? Color.accentColor.opacity(0.16) : Color.clear)
     }
 
     // MARK: Detail
