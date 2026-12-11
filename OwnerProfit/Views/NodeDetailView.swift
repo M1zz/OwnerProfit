@@ -134,11 +134,31 @@ struct NodeDetailView: View {
 
     private var leafSection: some View {
         Section {
-            MoneyRow(title: "한 달 금액", value: Binding(
-                get: { node.amount },
-                set: { store.setAmount(nodeID, $0) }
-            )) {
+            // 사장님 본인은 근무시간으로 계산하므로 단위를 고르지 않는다.
+            if !node.isOwner {
+                Picker("적는 단위", selection: Binding(
+                    get: { node.effectivePeriod },
+                    set: { store.setPeriod(nodeID, $0) }
+                )) {
+                    ForEach(AmountPeriod.allCases) { Text($0.label).tag($0) }
+                }
+            }
+            MoneyRow(title: node.effectivePeriod.inputTitle, value: Binding(
+                get: { node.displayInput },
+                set: { store.setInput(nodeID, $0) }
+            ), unit: node.effectivePeriod.unit) {
                 if node.kind == .revenue { store.refreshEstimates() }
+            }
+            if node.effectivePeriod == .oneTime {
+                Stepper(value: Binding(
+                    get: { node.spreadYears ?? AmountPeriod.defaultSpreadYears },
+                    set: { store.setSpreadYears(nodeID, $0) }
+                ), in: 1...20) {
+                    LabeledContent("몇 년에 나눌까", value: "\(node.spreadYears ?? AmountPeriod.defaultSpreadYears)년")
+                }
+            }
+            if node.effectivePeriod != .monthly {
+                ValueRow("한 달로 치면", KRW.short(node.amount), tint: node.kind == .revenue ? .green : .orange)
             }
             if !node.isEstimated, node.kind == .cost {
                 Button {
@@ -148,13 +168,33 @@ struct NodeDetailView: View {
                 }
             }
         } footer: {
-            if node.isEstimated {
-                FooterText("업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요.")
-            } else if node.role == "매출" {
-                FooterText(store.industry.revenueHint ?? (store.industry.hasDelivery
-                    ? "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다."
-                    : store.industry.vatExempt ? "카드단말기·포스에 찍힌 숫자 그대로 넣으세요." : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요."))
+            VStack(alignment: .leading, spacing: 8) {
+                if let hint = periodHint { FooterText(hint) }
+                if node.isEstimated {
+                    FooterText("업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요.")
+                } else if node.role == "매출" {
+                    FooterText(store.industry.revenueHint ?? (store.industry.hasDelivery
+                        ? "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다."
+                        : store.industry.vatExempt ? "카드단말기·포스에 찍힌 숫자 그대로 넣으세요." : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요."))
+                }
             }
+        }
+    }
+
+    /// 고른 단위를 한 달로 어떻게 바꿨는지.
+    private var periodHint: String? {
+        switch node.effectivePeriod {
+        case .monthly:
+            return node.isOwner ? nil : "하루 매출이나 1년에 한 번 내는 돈처럼 아는 단위가 따로 있으면 '적는 단위'를 바꾸세요. 한 달로 바꿔 계산해 드립니다."
+        case .daily:
+            let days = Int(store.businessDaysPerMonth.rounded())
+            let week = Int(store.ownerNode?.daysPerWeek ?? 6)
+            return "하루 금액 × 한 달 영업일 \(days)일로 계산합니다. 영업일은 사장님 근무일(주 \(week)일) 기준이고, 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요."
+        case .yearly:
+            return "1년 금액을 12로 나눠 매달 떼어 둘 돈으로 잡습니다."
+        case .oneTime:
+            let y = node.spreadYears ?? AmountPeriod.defaultSpreadYears
+            return "인테리어·장비처럼 한 번에 낸 돈을 \(y)년(\(y * 12)개월)에 나눠 한 달 비용으로 잡습니다. 보증금은 돌려받는 돈이라 넣지 마세요. 보증금을 대출로 냈다면 이자만 기타 › 대출 이자에 적으세요."
         }
     }
 
@@ -201,30 +241,39 @@ struct NodeDetailView: View {
             Button {
                 selection = .node(child.id)
             } label: {
-                HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(child.name)
-                        .foregroundStyle(Color.primary)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if child.isEstimated {
-                        Image(systemName: "questionmark.circle").foregroundStyle(Color.secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(child.name)
+                            .foregroundStyle(Color.primary)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if child.isEstimated {
+                            Image(systemName: "questionmark.circle").foregroundStyle(Color.secondary)
+                        }
+                        Image(systemName: "chevron.right")
+                            .imageScale(.small)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(Color(.tertiaryLabel))
                     }
-                    Image(systemName: "chevron.right")
-                        .imageScale(.small)
-                        .fontWeight(.semibold)
-                        .foregroundStyle(Color(.tertiaryLabel))
+                    // 하루·1년·목돈으로 적은 항목은 한 달로 얼마인지 바로 아래에 보여 준다.
+                    if child.effectivePeriod != .monthly {
+                        Text("한 달 \(KRW.short(child.amount))")
+                            .foregroundStyle(Color.secondary)
+                            .monospacedDigit()
+                    }
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)
             Spacer(minLength: 12)
+            // 하위 항목도 그 항목의 단위 그대로 적는다. 단위는 항목 이름을 눌러 들어가서 바꾼다.
             MoneyField(value: Binding(
-                get: { child.amount },
-                set: { store.setAmount(child.id, $0) }
-            )) {
+                get: { child.displayInput },
+                set: { store.setInput(child.id, $0) }
+            ), unit: child.effectivePeriod.unit) {
                 if child.kind == .revenue { store.refreshEstimates() }
             }
-            .frame(width: 150)
+            .frame(width: child.effectivePeriod == .monthly ? 150 : 190)
         }
     }
 

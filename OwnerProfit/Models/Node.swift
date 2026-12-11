@@ -27,8 +27,21 @@ struct Node: Identifiable, Codable, Hashable {
     var hoursPerDay: Double = 10
     var daysPerWeek: Double = 6
     var children: [Node] = []
+    /// 사장님이 금액을 적은 단위. nil 이면 한 달. 예전 저장 파일에는 없으므로 옵셔널로 둔다.
+    var period: AmountPeriod? = nil
+    /// 그 단위로 적은 원래 숫자 (하루 금액, 1년 금액, 한 번에 낸 총액). `amount` 는 늘 한 달로 바꾼 값이다.
+    var periodInput: Double? = nil
+    /// 한 번에 낸 돈을 몇 년에 나눠 잡을지.
+    var spreadYears: Int? = nil
 
     var isLeaf: Bool { children.isEmpty }
+
+    var effectivePeriod: AmountPeriod { period ?? .monthly }
+
+    /// 입력칸에 보여 줄 숫자: 사장님이 고른 단위 그대로.
+    var displayInput: Double {
+        effectivePeriod == .monthly ? amount : (periodInput ?? 0)
+    }
 
     /// 계산과 제안에 쓰는 역할. 키가 없던 예전 데이터는 이름으로 판단한다.
     var role: String { key ?? name }
@@ -94,6 +107,55 @@ struct Node: Identifiable, Codable, Hashable {
     func path(to id: UUID) -> [Node]? {
         if self.id == id { return [self] }
         for c in children { if let p = c.path(to: id) { return [self] + p } }
+        return nil
+    }
+}
+
+/// 금액을 어떤 단위로 적었는지. 계산은 모두 한 달로 바꿔서 한다.
+enum AmountPeriod: String, Codable, CaseIterable, Identifiable {
+    case daily, monthly, yearly, oneTime
+
+    var id: Self { self }
+
+    var label: String {
+        switch self {
+        case .daily: "하루"
+        case .monthly: "한 달"
+        case .yearly: "1년"
+        case .oneTime: "한 번에"
+        }
+    }
+
+    var inputTitle: String {
+        switch self {
+        case .daily: "하루 금액"
+        case .monthly: "한 달 금액"
+        case .yearly: "1년 금액"
+        case .oneTime: "한 번에 낸 총액"
+        }
+    }
+
+    /// 입력칸 뒤에 붙는 단위.
+    var unit: String {
+        switch self {
+        case .daily: "원/일"
+        case .monthly: "원"
+        case .yearly: "원/년"
+        case .oneTime: "원 목돈"
+        }
+    }
+
+    static let defaultSpreadYears = 3
+
+    /// 제안 목록에서 고른 항목에 미리 정해 두는 단위. 사장님이 언제든 바꿀 수 있다.
+    static func suggested(for name: String) -> (period: AmountPeriod, years: Int?)? {
+        if name.contains("감가상각") {
+            let long = name.contains("인테리어") || name.contains("건물")
+            return (.oneTime, long ? 5 : defaultSpreadYears)
+        }
+        if name == "보험" || name.hasSuffix("연회비") || name == "종합소득세 적립" {
+            return (.yearly, nil)
+        }
         return nil
     }
 }

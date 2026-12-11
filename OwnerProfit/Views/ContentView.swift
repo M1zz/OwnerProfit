@@ -190,6 +190,13 @@ struct NodeRow: View {
                             .imageScale(.small)
                             .foregroundStyle(.secondary)
                     }
+                    // 하루·1년·목돈으로 적은 항목. 옆의 금액은 한 달로 바꾼 값이다.
+                    if node.isLeaf, node.effectivePeriod != .monthly {
+                        Image(systemName: "calendar")
+                            .imageScale(.small)
+                            .foregroundStyle(.secondary)
+                            .accessibilityLabel("\(node.effectivePeriod.label) 단위로 적음")
+                    }
                 }
                 if !node.isLeaf, node.unclassified > 0 {
                     Text("모름 \(KRW.short(node.unclassified))")

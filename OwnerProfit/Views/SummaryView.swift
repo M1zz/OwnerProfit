@@ -296,6 +296,7 @@ struct SliderRow: View {
 struct MoneyRow: View {
     let title: String
     @Binding var value: Double
+    var unit: String = "원"
     var onCommit: () -> Void = {}
 
     var body: some View {
@@ -311,8 +312,8 @@ struct MoneyRow: View {
                 }
             }
             Spacer(minLength: 0)
-            MoneyField(value: $value, onCommit: onCommit)
-                .frame(width: 150)
+            MoneyField(value: $value, unit: unit, onCommit: onCommit)
+                .frame(width: unit == "원" ? 150 : 190)
         }
     }
 }
@@ -320,6 +321,8 @@ struct MoneyRow: View {
 /// 원 단위 금액 입력란. 치는 동안 천 단위 쉼표를 찍어 보여 준다.
 struct MoneyField: View {
     @Binding var value: Double
+    /// 숫자 뒤에 붙는 단위. 하루·1년·목돈으로 적는 항목은 단위가 달라진다.
+    var unit: String = "원"
     var onCommit: () -> Void = {}
     @State private var text = ""
     @FocusState private var focused: Bool
@@ -345,7 +348,7 @@ struct MoneyField: View {
                 }
                 .onSubmit { onCommit() }
                 .onChange(of: focused) { _, f in if !f { onCommit() } }
-            Text("원").foregroundStyle(.secondary)
+            Text(unit).foregroundStyle(.secondary).fixedSize()
         }
     }
 }

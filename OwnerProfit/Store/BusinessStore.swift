@@ -154,15 +154,85 @@ final class BusinessStore {
 
     func update(_ id: UUID, _ body: (inout Node) -> Void) {
         if !revenue.update(id, body) { cost.update(id, body) }
+        // 영업일이 바뀌었을 수도 있으니 단위로 적은 금액은 매번 한 달로 다시 바꾼다.
+        applyPeriods()
         save()
     }
 
+    /// 한 달 영업일. 사장님 본인의 일주일 근무일로 센다.
+    var businessDaysPerMonth: Double {
+        (ownerNode?.daysPerWeek ?? 6) * 52 / 12
+    }
+
+    /// 단위로 적은 숫자를 한 달 금액으로.
+    func monthlyAmount(_ input: Double, _ period: AmountPeriod, spreadYears: Int?) -> Double {
+        switch period {
+        case .daily: (input * businessDaysPerMonth).rounded()
+        case .monthly: input
+        case .yearly: (input / 12).rounded()
+        case .oneTime: (input / Double(max(spreadYears ?? AmountPeriod.defaultSpreadYears, 1) * 12)).rounded()
+        }
+    }
+
+    private func applyPeriods() {
+        func walk(_ n: inout Node) {
+            if n.isLeaf, let p = n.period, p != .monthly, let input = n.periodInput {
+                n.amount = monthlyAmount(input, p, spreadYears: n.spreadYears)
+            }
+            for i in n.children.indices { walk(&n.children[i]) }
+        }
+        walk(&revenue)
+        walk(&cost)
+    }
+
+    /// 한 달 금액을 바로 넣는다 (자동 계산값 채우기 등). 적던 단위는 한 달로 돌아간다.
     func setAmount(_ id: UUID, _ value: Double) {
         update(id) { n in
             n.amount = value
+            n.period = nil
+            n.periodInput = nil
             n.isEstimated = false
             n.estimateRatio = nil
         }
+    }
+
+    /// 사장님이 고른 단위로 적은 숫자.
+    func setInput(_ id: UUID, _ value: Double) {
+        update(id) { n in
+            if n.effectivePeriod == .monthly {
+                n.amount = value
+            } else {
+                n.periodInput = value
+            }
+            n.isEstimated = false
+            n.estimateRatio = nil
+        }
+    }
+
+    /// 단위를 바꾼다. 적어 둔 숫자는 그대로 두고 새 단위로 읽는다
+    /// (한 달 칸에 하루 매출을 적었다가 '하루'로 고치는 경우가 많아서).
+    func setPeriod(_ id: UUID, _ period: AmountPeriod) {
+        update(id) { n in
+            guard n.effectivePeriod != period else { return }
+            let typed = n.isEstimated ? 0 : n.displayInput
+            n.isEstimated = false
+            n.estimateRatio = nil
+            if period == .monthly {
+                n.period = nil
+                n.periodInput = nil
+                n.amount = typed
+            } else {
+                n.period = period
+                n.periodInput = typed
+                if period == .oneTime, n.spreadYears == nil {
+                    n.spreadYears = AmountPeriod.suggested(for: n.name)?.years ?? AmountPeriod.defaultSpreadYears
+                }
+            }
+        }
+    }
+
+    func setSpreadYears(_ id: UUID, _ years: Int) {
+        update(id) { $0.spreadYears = years }
     }
 
     /// 맨 위에서 먼저 적는 전체 금액. 하위 항목이 없으면 그 값이 곧 금액이고,
@@ -175,7 +245,10 @@ final class BusinessStore {
     func setTopAmount(_ id: UUID, _ value: Double) {
         update(id) { n in
             if n.isLeaf {
+                // 결과 화면의 '한 달 매출·비용' 칸에서 적은 값이라 단위는 한 달로 돌린다.
                 n.amount = value
+                n.period = nil
+                n.periodInput = nil
                 n.isEstimated = false
                 n.estimateRatio = nil
             } else {
@@ -190,6 +263,8 @@ final class BusinessStore {
         let ratio = defaultRatio(for: node)
         let base = node.role == "배달앱 중개" ? deliveryRevenue : revenue.total
         update(id) { n in
+            n.period = nil
+            n.periodInput = nil
             n.isEstimated = true
             n.estimateRatio = ratio
             n.amount = base * ratio
@@ -235,11 +310,19 @@ final class BusinessStore {
         update(id) { n in
             if n.isLeaf {
                 // First expansion: keep the typed amount as the owner's guess.
+                // 한 달로 바꾼 금액이 감으로 적은 전체가 된다.
                 if n.amount > 0 { n.estimate = n.amount }
                 n.amount = 0
+                n.period = nil
+                n.periodInput = nil
                 n.isEstimated = false
             }
-            n.children.append(Node(name: name, kind: n.kind, key: suggested ? name : nil))
+            var child = Node(name: name, kind: n.kind, key: suggested ? name : nil)
+            if let s = AmountPeriod.suggested(for: name) {
+                child.period = s.period
+                child.spreadYears = s.years
+            }
+            n.children.append(child)
         }
     }
 
