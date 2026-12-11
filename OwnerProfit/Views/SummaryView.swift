@@ -172,7 +172,9 @@ struct SummaryView: View {
 
     private var warnings: [String] {
         var out: [String] = []
-        if store.revenue.total == 0 { out.append(store.industry.vatExempt ? "매출이 비어 있습니다. 카드단말기 숫자 그대로 넣으세요." : "매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요.") }
+        if store.revenue.total == 0, let hint = store.industry.revenueHint {
+            out.append("매출이 비어 있습니다. \(hint)")
+        } else if store.revenue.total == 0 { out.append(store.industry.vatExempt ? "매출이 비어 있습니다. 카드단말기 숫자 그대로 넣으세요." : "매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요.") }
         if let o = store.ownerNode, o.total == 0 {
             out.append("사장님 인건비가 0원으로 잡혀 있습니다. 같은 시간을 알바가 했다면 최저임금으로만 쳐도 한 달 \(KRW.short(store.ownerLaborAtMinimumWage))입니다.")
         }

@@ -151,9 +151,9 @@ struct NodeDetailView: View {
             if node.isEstimated {
                 FooterText("업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요.")
             } else if node.role == "매출" {
-                FooterText(store.industry.hasDelivery
+                FooterText(store.industry.revenueHint ?? (store.industry.hasDelivery
                     ? "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다."
-                    : store.industry.vatExempt ? "카드단말기·포스에 찍힌 숫자 그대로 넣으세요." : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요.")
+                    : store.industry.vatExempt ? "카드단말기·포스에 찍힌 숫자 그대로 넣으세요." : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요."))
             }
         }
     }
