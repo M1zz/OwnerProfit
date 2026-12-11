@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift */; };
 		121F84C43E4E53460DDAD6CE /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9EBD3CB6A358436B5EAD8D /* SummaryView.swift */; };
 		2A24808AF0F98AD687D79474 /* BusinessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB598995A799BFBF1F05D543 /* BusinessStore.swift */; };
 		4A7B2DC29694D0476E6268B4 /* Node.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF3A80788D83A7E14953BFE /* Node.swift */; };
@@ -19,6 +20,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		C1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusinessIntents.swift; sourceTree = "<group>"; };
 		59DAA59D477A91E75E0468AF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		65C5E3560250B72D07F48F62 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
 		68ABBBA3718C0BB762BCA03D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -85,6 +87,7 @@
 			isa = PBXGroup;
 			children = (
 				EB598995A799BFBF1F05D543 /* BusinessStore.swift */,
+				C1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift */,
 			);
 			path = Store;
 			sourceTree = "<group>";
@@ -172,6 +175,7 @@
 				4A7B2DC29694D0476E6268B4 /* Node.swift in Sources */,
 				E1DCA4251CEDF18B489F5AB4 /* Industry.swift in Sources */,
 				2A24808AF0F98AD687D79474 /* BusinessStore.swift in Sources */,
+				B1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift in Sources */,
 				CF5CFAD1B738AD036D6936C4 /* Formatting.swift in Sources */,
 				77593201FDD40F7C40B6B030 /* ContentView.swift in Sources */,
 				121F84C43E4E53460DDAD6CE /* SummaryView.swift in Sources */,

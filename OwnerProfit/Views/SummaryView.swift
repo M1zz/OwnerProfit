@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 
 struct SummaryView: View {
@@ -15,6 +16,7 @@ struct SummaryView: View {
             if store.ownerGuessPay != nil { gapSection }
             warningsSection
             whatIfSection
+            shortcutsSection
         }
         .listStyle(.insetGrouped)
         .scrollDismissesKeyboard(.interactively)
@@ -23,6 +25,17 @@ struct SummaryView: View {
     }
 
     // MARK: Sections
+
+    private var shortcutsSection: some View {
+        Section {
+            ShortcutsLink()
+                .frame(maxWidth: .infinity)
+        } header: {
+            Text("Siri와 단축어")
+        } footer: {
+            FooterText("“내 장사 점검 이번 달 내 시급” 하고 Siri에게 물어보세요. 매출과 비용도 말로 적을 수 있어요.")
+        }
+    }
 
     private var heroSection: some View {
         let pay = store.ownerMonthlyPay

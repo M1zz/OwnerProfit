@@ -11,6 +11,9 @@ struct BusinessDocument: Codable {
 
 @Observable
 final class BusinessStore {
+    /// 앱 화면과 Siri · 단축어가 같은 장부를 보도록 하나만 둔다.
+    static let shared = BusinessStore()
+
     var revenue: Node
     var cost: Node
     var industry: Industry {
