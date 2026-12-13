@@ -232,13 +232,20 @@ struct Industry: Identifiable, Hashable {
         "기타": ["대출 이자", "감가상각(인테리어·장비)", "소모품", "보험"],
     ]
 
-    /// 이 업종에서 해당 키의 항목에 붙이는 이름.
+    /// 화면에 보이는 업종 이름. `name` 은 저장 파일에 남는 키라 바꾸지 않는다.
+    var title: String { L(name) }
+
+    /// 화면 언어로 옮긴 매출 안내.
+    var localizedRevenueHint: String? { revenueHint.map(L) }
+
+    /// 이 업종에서 해당 키의 항목에 붙이는 이름(화면 언어).
     func label(for key: String) -> String {
-        if let l = labels[key] { return l }
-        return key == Self.staffKey ? "알바·직원" : key
+        if let l = labels[key] { return L(l) }
+        return L(key == Self.staffKey ? "알바·직원" : key)
     }
 
     /// Suggested sub-items when the owner expands an item with the given key.
+    /// 돌려주는 것은 키(한국어)다. 화면에는 `L(_:)` 로 옮겨 보인다.
     func suggestedChildren(for key: String) -> [String] {
         suggestions[key] ?? Self.commonSuggestions[key] ?? []
     }

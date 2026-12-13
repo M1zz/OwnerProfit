@@ -66,7 +66,8 @@ struct NodeDetailView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                 if !isRoot {
-                    Text("한 달 기준 · \(node.kind == .revenue ? "매출" : "비용")의 \(KRW.percent(store.share(of: node)))")
+                    let share = KRW.percent(store.share(of: node))
+                    Text(node.kind == .revenue ? String(localized: "한 달 기준 · 매출의 \(share)") : String(localized: "한 달 기준 · 비용의 \(share)"))
                         .foregroundStyle(.secondary)
                 } else {
                     Text("한 달 기준")
@@ -154,11 +155,11 @@ struct NodeDetailView: View {
                     get: { node.spreadYears ?? AmountPeriod.defaultSpreadYears },
                     set: { store.setSpreadYears(nodeID, $0) }
                 ), in: 1...20) {
-                    LabeledContent("몇 년에 나눌까", value: "\(node.spreadYears ?? AmountPeriod.defaultSpreadYears)년")
+                    LabeledContent("몇 년에 나눌까", value: String(localized: "\(node.spreadYears ?? AmountPeriod.defaultSpreadYears)년"))
                 }
             }
             if node.effectivePeriod != .monthly {
-                ValueRow("한 달로 치면", KRW.short(node.amount), tint: node.kind == .revenue ? .green : .orange)
+                ValueRow(String(localized: "한 달로 치면"), KRW.short(node.amount), tint: node.kind == .revenue ? .green : .orange)
             }
             if !node.isEstimated, node.kind == .cost {
                 Button {
@@ -173,9 +174,9 @@ struct NodeDetailView: View {
                 if node.isEstimated {
                     FooterText("업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요.")
                 } else if node.role == "매출" {
-                    FooterText(store.industry.revenueHint ?? (store.industry.hasDelivery
-                        ? "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다."
-                        : store.industry.vatExempt ? "카드단말기·포스에 찍힌 숫자 그대로 넣으세요." : "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요."))
+                    FooterText(store.industry.localizedRevenueHint ?? (store.industry.hasDelivery
+                        ? String(localized: "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다.")
+                        : store.industry.vatExempt ? String(localized: "카드단말기·포스에 찍힌 숫자 그대로 넣으세요.") : String(localized: "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요.")))
                 }
             }
         }
@@ -185,16 +186,16 @@ struct NodeDetailView: View {
     private var periodHint: String? {
         switch node.effectivePeriod {
         case .monthly:
-            return node.isOwner ? nil : "하루 매출이나 1년에 한 번 내는 돈처럼 아는 단위가 따로 있으면 '적는 단위'를 바꾸세요. 한 달로 바꿔 계산해 드립니다."
+            return node.isOwner ? nil : String(localized: "하루 매출이나 1년에 한 번 내는 돈처럼 아는 단위가 따로 있으면 '적는 단위'를 바꾸세요. 한 달로 바꿔 계산해 드립니다.")
         case .daily:
             let days = Int(store.businessDaysPerMonth.rounded())
             let week = Int(store.ownerNode?.daysPerWeek ?? 6)
-            return "하루 금액 × 한 달 영업일 \(days)일로 계산합니다. 영업일은 사장님 근무일(주 \(week)일) 기준이고, 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요."
+            return String(localized: "하루 금액 × 한 달 영업일 \(days)일로 계산합니다. 영업일은 사장님 근무일(주 \(week)일) 기준이고, 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요.")
         case .yearly:
-            return "1년 금액을 12로 나눠 매달 떼어 둘 돈으로 잡습니다."
+            return String(localized: "1년 금액을 12로 나눠 매달 떼어 둘 돈으로 잡습니다.")
         case .oneTime:
             let y = node.spreadYears ?? AmountPeriod.defaultSpreadYears
-            return "인테리어·장비처럼 한 번에 낸 돈을 \(y)년(\(y * 12)개월)에 나눠 한 달 비용으로 잡습니다. 보증금은 돌려받는 돈이라 넣지 마세요. 보증금을 대출로 냈다면 이자만 기타 › 대출 이자에 적으세요."
+            return String(localized: "인테리어·장비처럼 한 번에 낸 돈을 \(y)년(\(y * 12)개월)에 나눠 한 달 비용으로 잡습니다. 보증금은 돌려받는 돈이라 넣지 마세요. 보증금을 대출로 냈다면 이자만 기타 › 대출 이자에 적으세요.")
         }
     }
 
@@ -310,7 +311,7 @@ struct NodeDetailView: View {
         let known = node.childrenSum
         let unknown = node.unclassified
         return Section {
-            MoneyRow(title: "한 달 전체 금액", value: Binding(
+            MoneyRow(title: String(localized: "한 달 전체 금액"), value: Binding(
                 get: { store.topAmount(nodeID) },
                 set: { store.setTopAmount(nodeID, $0) }
             )) {
@@ -320,8 +321,8 @@ struct NodeDetailView: View {
                 splitBar.padding(.vertical, 6)
             }
             if node.estimate != nil {
-                ValueRow("아는 금액", KRW.short(known))
-                ValueRow("모르는 금액", KRW.short(unknown), tint: unknown > 0 ? .orange : .secondary)
+                ValueRow(String(localized: "아는 금액"), KRW.short(known))
+                ValueRow(String(localized: "모르는 금액"), KRW.short(unknown), tint: unknown > 0 ? .orange : .secondary)
             }
         } footer: {
             if let e = node.estimate {
@@ -344,15 +345,15 @@ struct NodeDetailView: View {
                 get: { node.hoursPerDay },
                 set: { v in store.update(nodeID) { $0.hoursPerDay = v } }
             ), in: 1...18, step: 0.5) {
-                LabeledContent("하루", value: "\(formatHours(node.hoursPerDay))시간")
+                LabeledContent("하루", value: String(localized: "\(formatHours(node.hoursPerDay))시간"))
             }
             Stepper(value: Binding(
                 get: { node.daysPerWeek },
                 set: { v in store.update(nodeID) { $0.daysPerWeek = v } }
             ), in: 1...7) {
-                LabeledContent("일주일", value: "\(Int(node.daysPerWeek))일")
+                LabeledContent("일주일", value: String(localized: "\(Int(node.daysPerWeek))일"))
             }
-            ValueRow("최저임금으로 친 내 인건비", KRW.short(store.ownerLaborAtMinimumWage), tint: .orange)
+            ValueRow(String(localized: "최저임금으로 친 내 인건비"), KRW.short(store.ownerLaborAtMinimumWage), tint: .orange)
             if node.isLeaf, node.amount != store.ownerLaborAtMinimumWage {
                 Button("이 금액을 내 인건비로 넣기") {
                     store.setAmount(nodeID, store.ownerLaborAtMinimumWage)
@@ -370,9 +371,9 @@ struct NodeDetailView: View {
         let suggested = d * store.industry.deliveryCommission
         return Section {
             if d > 0 {
-                ValueRow("배달 매출", KRW.short(d))
-                ValueRow("수수료율", "약 \(KRW.percent(store.industry.deliveryCommission))")
-                ValueRow("예상 수수료", KRW.short(suggested), tint: .orange)
+                ValueRow(String(localized: "배달 매출"), KRW.short(d))
+                ValueRow(String(localized: "수수료율"), String(localized: "약 \(KRW.percent(store.industry.deliveryCommission))"))
+                ValueRow(String(localized: "예상 수수료"), KRW.short(suggested), tint: .orange)
                 if node.isLeaf {
                     Button("이 금액으로 채우기") { store.setAmount(nodeID, suggested) }
                 }
@@ -404,7 +405,7 @@ struct NodeDetailView: View {
 
     private var addChildSection: some View {
         let suggestions = store.industry.suggestedChildren(for: node.role)
-            .filter { s in !node.children.contains { $0.name == s } }
+            .filter { s in !node.children.contains { $0.role == s } }
         return Section {
             if showSplit {
                 ForEach(suggestions, id: \.self) { s in
@@ -412,7 +413,7 @@ struct NodeDetailView: View {
                         withAnimation { store.addChild(to: nodeID, name: s, suggested: true) }
                     } label: {
                         Label {
-                            Text(s).foregroundStyle(Color.primary)
+                            Text(L(s)).foregroundStyle(Color.primary)
                         } icon: {
                             Image(systemName: "plus.circle.fill").foregroundStyle(Color.green)
                         }
@@ -424,23 +425,23 @@ struct NodeDetailView: View {
                     withAnimation { showSplit = true }
                 } label: {
                     Label {
-                        Text(node.isLeaf ? "이 금액을 더 쪼개기" : "항목 더 추가하기").foregroundStyle(Color.primary)
+                        Text(node.isLeaf ? String(localized: "이 금액을 더 쪼개기") : String(localized: "항목 더 추가하기")).foregroundStyle(Color.primary)
                     } icon: {
                         Image(systemName: "square.split.2x1").foregroundStyle(Color.accentColor)
                     }
                 }
             }
         } header: {
-            Text(node.isLeaf ? "더 쪼개기" : "항목 추가")
+            Text(node.isLeaf ? String(localized: "더 쪼개기") : String(localized: "항목 추가"))
         } footer: {
             if !showSplit {
                 FooterText(node.isLeaf
-                    ? "선택 사항입니다. 이 금액 안에 무엇이 들어 있는지 나눠 적으면 새는 곳이 보입니다."
-                    : "필요할 때만 더 추가하세요.")
+                    ? String(localized: "선택 사항입니다. 이 금액 안에 무엇이 들어 있는지 나눠 적으면 새는 곳이 보입니다.")
+                    : String(localized: "필요할 때만 더 추가하세요."))
             } else if node.isLeaf && node.amount > 0 {
                 FooterText("쪼개면 지금 적은 \(KRW.short(node.amount))은 '한 달 전체 금액'으로 남고, 안의 항목을 채우는 만큼 아는 금액으로 바뀝니다.")
             } else {
-                FooterText("제안은 \(store.industry.name) 업종 기준입니다. 맞지 않으면 무시하고, 없는 항목은 직접 입력해 추가하세요.")
+                FooterText("제안은 \(store.industry.title) 업종 기준입니다. 맞지 않으면 무시하고, 없는 항목은 직접 입력해 추가하세요.")
             }
         }
     }

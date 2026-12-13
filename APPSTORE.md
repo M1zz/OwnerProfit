@@ -86,7 +86,7 @@ See real profit and hourly pay
 
 ### 키워드
 
-small business,margin,cost,restaurant,cafe,store,expense,break even,salary,wage,income,net,boss
+small business,margin,cost,restaurant,cafe,calculator,expense,break even,salary,wage,income,net
 
 ### 프로모션 텍스트
 
@@ -104,13 +104,13 @@ Start with rough totals
 Enter a month of sales and a month of costs first. Worry about accuracy later.
 
 Tap to see inside
-Sales split into dine-in, delivery and takeout. Costs split into ingredients, staff, rent, fees, taxes and other. Tap any item to break it down further. Suggested items match your type of business, and you can rename them or add your own.
+Sales split into dine-in, delivery and takeout. Costs split into food costs, staff, rent and utilities, fees, taxes and other. Tap any item to break it down further. Suggested items match your type of business, and you can rename them or add your own.
 
 Known and unknown money
 Any part of a total you have not explained yet shows up separately as unknown. Unexplained spending is where money leaks.
 
 Start without knowing everything
-Not sure about ingredient costs or fees? Fill them with averages for your business type: food service, cafes and desserts, retail and convenience stores, beauty and nails, or tutoring and education. Average-based items are marked with a question mark, and results show a range.
+Not sure about food costs or fees? Fill them with averages for your business type: food service, cafes and desserts, retail and convenience stores, beauty and nails, or tutoring and education. Average-based items are marked with a question mark, and results show a range.
 
 Your pay and hourly wage
 See how much you take home each month from net profit, and your hourly wage based on the hours and days you work, shown next to the minimum wage. It also shows what your own hours would cost at minimum wage, and what is left for the business after that.
@@ -122,7 +122,7 @@ Things to double check
 Get a nudge when your own labor is zero, nothing is set aside for taxes, or delivery sales have no fees.
 
 What if
-Raise prices, cut ingredient costs or change staffing and see your pay and hourly wage move right away.
+Raise prices, cut food costs or change staffing and see your pay and hourly wage move right away.
 
 Delivery fee suggestions
 Split sales into dine-in and delivery to get suggested fees based on delivery sales.
@@ -132,24 +132,24 @@ No account, no sign-in. Everything you enter stays on the device and is never se
 
 Works on iPhone and iPad. On iPad, the list and results sit side by side.
 
-The app is in Korean, and averages and the minimum wage follow Korean standards. Business averages are rough starting points, and the calculations are not tax or accounting advice.
+Amounts are in Korean won, and business averages and the minimum wage follow Korean standards. Averages are rough starting points, and the calculations are not tax or accounting advice.
 
 ### 지원 URL
 
-https://m1zz.github.io/OwnerProfit/support.html
+https://m1zz.github.io/OwnerProfit/en/support.html
 
 ### 개인정보처리방침 URL
 
-https://m1zz.github.io/OwnerProfit/privacy.html
+https://m1zz.github.io/OwnerProfit/en/privacy.html
 
 ### 마케팅 URL
 
-https://m1zz.github.io/OwnerProfit/
+https://m1zz.github.io/OwnerProfit/en/
 
 ## 심사 메모
 
 No account or sign-in is required. The app works fully offline and stores everything on the device only.
-The app is in Korean. To try it: on the result screen, enter a monthly revenue and a monthly cost, then open any row in the list to break the amount into smaller items.
+The app is available in Korean and English. To try it: on the result screen, enter a monthly revenue and a monthly cost, then open any row in the list to break the amount into smaller items.
 The figures are rough self-check estimates for small business owners, not tax or accounting advice.
 
 Information requested under Guideline 2.1:
@@ -162,7 +162,7 @@ Information requested under Guideline 2.1:
 
 4. External services: None. The app uses no server, no data provider, no authentication, no payment processor, no analytics, no advertising and no AI service. All calculation happens on the device and the data is saved only in the app's own folder on the device.
 
-5. Regional differences: None. The app works the same in every region. The interface is in Korean and amounts are shown in Korean won.
+5. Regional differences: None. The app works the same in every region. The interface is available in Korean and English, and amounts are shown in Korean won.
 
 6. Regulated industry or third party material: Not applicable. The app gives no tax, accounting, legal or financial advice and contains no third party content. The cost ratios used for estimates are rough defaults written by the developer.
 

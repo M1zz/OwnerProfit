@@ -1,0 +1,4139 @@
+{
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "" : {
+      "shouldTranslate" : false
+    },
+    "%@ 단위로 적음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entered per %@"
+          }
+        }
+      }
+    },
+    "%@ 비용을 모르고 계십니다. 월급을 가장 크게 흔드는 숫자예요. 모르면 '모름'을 눌러 업종 평균으로 시작하세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is still empty. It's the number that moves your pay the most. If you're not sure, start with your business type's average."
+          }
+        }
+      }
+    },
+    "%@시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hr"
+          }
+        }
+      }
+    },
+    "%lld/%lld 채움" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld filled"
+          }
+        }
+      }
+    },
+    "%lld년" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld year"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld years"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld일" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "0" : {
+      "shouldTranslate" : false
+    },
+    "1년" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Year"
+          }
+        }
+      }
+    },
+    "1년 금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yearly amount"
+          }
+        }
+      }
+    },
+    "1년 금액을 12로 나눠 매달 떼어 둘 돈으로 잡습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The yearly amount is divided by 12 and counted as money to set aside each month."
+          }
+        }
+      }
+    },
+    "4대보험" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payroll insurance"
+          }
+        }
+      }
+    },
+    "CCTV·보안" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CCTV & security"
+          }
+        }
+      }
+    },
+    "PT·개인 레슨" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personal training"
+          }
+        }
+      }
+    },
+    "Siri와 단축어" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siri & Shortcuts"
+          }
+        }
+      }
+    },
+    "“내 장사 점검 이번 달 내 시급” 하고 Siri에게 물어보세요. 매출과 비용도 말로 적을 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask Siri, “What's my hourly pay this month in Shop Check?” You can also enter sales and costs by voice."
+          }
+        }
+      }
+    },
+    "가맹 로열티" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Franchise royalty"
+          }
+        }
+      }
+    },
+    "가맹 수수료(본사)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Franchise fee (head office)"
+          }
+        }
+      }
+    },
+    "감 vs 계산" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gut feeling vs. math"
+          }
+        }
+      }
+    },
+    "감가상각(건물·인테리어)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depreciation (building, interior)"
+          }
+        }
+      }
+    },
+    "감가상각(냉동고·인테리어)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depreciation (freezers, interior)"
+          }
+        }
+      }
+    },
+    "감가상각(인테리어·가구)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depreciation (interior, furniture)"
+          }
+        }
+      }
+    },
+    "감가상각(인테리어·장비)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Depreciation (interior, equipment)"
+          }
+        }
+      }
+    },
+    "감으로는" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your guess"
+          }
+        }
+      }
+    },
+    "강사" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instructors"
+          }
+        }
+      }
+    },
+    "강사료(프리랜서 3.3%)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freelance instructor pay (3.3% withheld)"
+          }
+        }
+      }
+    },
+    "강의·원고" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lectures & writing"
+          }
+        }
+      }
+    },
+    "개발 도구·AI 구독" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dev tools & AI subscriptions"
+          }
+        }
+      }
+    },
+    "개발자 계정 연회비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Developer account annual fee"
+          }
+        }
+      }
+    },
+    "객실 소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Room supplies"
+          }
+        }
+      }
+    },
+    "거의 맞게 알고 계시네요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your guess is about right."
+          }
+        }
+      }
+    },
+    "건물·시설" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Building & facilities"
+          }
+        }
+      }
+    },
+    "검색·마켓 광고" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search & marketplace ads"
+          }
+        }
+      }
+    },
+    "견적 플랫폼" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quote platforms"
+          }
+        }
+      }
+    },
+    "결제 대행(PG)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payment processor"
+          }
+        }
+      }
+    },
+    "결제 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payment fees"
+          }
+        }
+      }
+    },
+    "결제·송금 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Payment & transfer fees"
+          }
+        }
+      }
+    },
+    "계산하면" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculated"
+          }
+        }
+      }
+    },
+    "공구·소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tools & supplies"
+          }
+        }
+      }
+    },
+    "공유 오피스" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coworking space"
+          }
+        }
+      }
+    },
+    "관리비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Building maintenance fee"
+          }
+        }
+      }
+    },
+    "광고" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advertising"
+          }
+        }
+      }
+    },
+    "광고 수익" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ad revenue"
+          }
+        }
+      }
+    },
+    "광고·마케팅" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ads & marketing"
+          }
+        }
+      }
+    },
+    "광고·전단" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ads & flyers"
+          }
+        }
+      }
+    },
+    "광고·체험권 플랫폼" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ads & trial pass platforms"
+          }
+        }
+      }
+    },
+    "교구·기자재" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teaching tools & equipment"
+          }
+        }
+      }
+    },
+    "교재" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textbooks"
+          }
+        }
+      }
+    },
+    "교재·교구" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Books & teaching tools"
+          }
+        }
+      }
+    },
+    "교재비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textbook sales"
+          }
+        }
+      }
+    },
+    "구글 플레이" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Play"
+          }
+        }
+      }
+    },
+    "구글 플레이 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google Play fee"
+          }
+        }
+      }
+    },
+    "그룹 수업" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group classes"
+          }
+        }
+      }
+    },
+    "금액은 여기서 바로 적으면 됩니다. 더 쪼개거나 이름을 바꾸려면 항목 이름을 누르세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter amounts right here. To break an item down further or rename it, tap its name."
+          }
+        }
+      }
+    },
+    "기구 감가상각" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment depreciation"
+          }
+        }
+      }
+    },
+    "기구 렌탈·리스" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment rental & lease"
+          }
+        }
+      }
+    },
+    "기본 설정" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basics"
+          }
+        }
+      }
+    },
+    "기술자·인부" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tradespeople & crew"
+          }
+        }
+      }
+    },
+    "기술자·인부 일당" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily pay for tradespeople"
+          }
+        }
+      }
+    },
+    "기타" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other"
+          }
+        }
+      }
+    },
+    "기타 오픈마켓" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other marketplaces"
+          }
+        }
+      }
+    },
+    "내 장사 점검" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shop Check"
+          }
+        }
+      }
+    },
+    "다음 빈 항목" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next empty item"
+          }
+        }
+      }
+    },
+    "단가·매출" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prices & sales"
+          }
+        }
+      }
+    },
+    "단체·대관" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groups & private hire"
+          }
+        }
+      }
+    },
+    "당신의 장사, 지금 괜찮은가요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Is your business really doing okay?"
+          }
+        }
+      }
+    },
+    "대출 이자" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loan interest"
+          }
+        }
+      }
+    },
+    "더 쪼개기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Break it down"
+          }
+        }
+      }
+    },
+    "데스크·직원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Front desk & staff"
+          }
+        }
+      }
+    },
+    "도구·구독" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tools & subscriptions"
+          }
+        }
+      }
+    },
+    "도메인" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Domain"
+          }
+        }
+      }
+    },
+    "디자이너·직원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stylists & staff"
+          }
+        }
+      }
+    },
+    "디자인·폰트 에셋" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design & font assets"
+          }
+        }
+      }
+    },
+    "마켓 판매 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marketplace sales fee"
+          }
+        }
+      }
+    },
+    "매장" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In store"
+          }
+        }
+      }
+    },
+    "매장 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In-store sales"
+          }
+        }
+      }
+    },
+    "매출" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sales"
+          }
+        }
+      }
+    },
+    "매출 안에 배달을 따로 쪼개면 배달 매출 기준으로 수수료를 제안해 드립니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Split delivery out of your sales and we'll suggest fees based on delivery sales."
+          }
+        }
+      }
+    },
+    "매출이 비어 있습니다. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sales are empty. %@"
+          }
+        }
+      }
+    },
+    "매출이 비어 있습니다. 카드단말기 숫자 그대로 넣으세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sales are empty. Enter the number from your card terminal as is."
+          }
+        }
+      }
+    },
+    "매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sales are empty. Enter the number from your card terminal as is, including VAT."
+          }
+        }
+      }
+    },
+    "먼저 전체 금액부터" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with the totals"
+          }
+        }
+      }
+    },
+    "몇 년에 나눌까" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spread over"
+          }
+        }
+      }
+    },
+    "모두 지우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase All"
+          }
+        }
+      }
+    },
+    "모든 금액은 한 달 기준입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All amounts are per month."
+          }
+        }
+      }
+    },
+    "모든 숫자는 이 기기 안에만 저장됩니다. 서버로 보내지 않습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every number stays on this device. Nothing is sent to a server."
+          }
+        }
+      }
+    },
+    "모르겠어요, 업종 평균으로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not sure, use the average"
+          }
+        }
+      }
+    },
+    "모르는 금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        }
+      }
+    },
+    "모르는 비용" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown costs"
+          }
+        }
+      }
+    },
+    "모르는 비용이 남아 있습니다. 설명 안 되는 지출이 곧 새는 곳입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some costs are still unknown. Spending you can't explain is where money leaks."
+          }
+        }
+      }
+    },
+    "모름 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown %@"
+          }
+        }
+      }
+    },
+    "무인 판매점(아이스크림·밀키트 등)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unstaffed shop (ice cream, meal kits)"
+          }
+        }
+      }
+    },
+    "물류 대행(풀필먼트)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fulfillment service"
+          }
+        }
+      }
+    },
+    "미용" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grooming"
+          }
+        }
+      }
+    },
+    "미용 장비 감가상각" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grooming equipment depreciation"
+          }
+        }
+      }
+    },
+    "미용·네일·서비스" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hair, nails & services"
+          }
+        }
+      }
+    },
+    "미용사·직원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Groomers & staff"
+          }
+        }
+      }
+    },
+    "반려동물(미용·호텔·용품)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pets (grooming, boarding, supplies)"
+          }
+        }
+      }
+    },
+    "반품·불량 손실" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Returns & defects"
+          }
+        }
+      }
+    },
+    "배달" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery"
+          }
+        }
+      }
+    },
+    "배달 매출" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery sales"
+          }
+        }
+      }
+    },
+    "배달 매출은 있는데 수수료가 0원입니다. 배달 한 건당 대략 25~35%가 빠져나갑니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have delivery sales but zero fees. Roughly 25 to 35% of each delivery order goes to fees."
+          }
+        }
+      }
+    },
+    "배달 수수료" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery fees"
+          }
+        }
+      }
+    },
+    "배달·포장" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery & takeout"
+          }
+        }
+      }
+    },
+    "배달대행" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery courier"
+          }
+        }
+      }
+    },
+    "배달앱 중개" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delivery app commission"
+          }
+        }
+      }
+    },
+    "배달의민족" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Baemin"
+          }
+        }
+      }
+    },
+    "배변패드·소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pee pads & supplies"
+          }
+        }
+      }
+    },
+    "범위 %@ · 추정 항목 %lld개" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Range %@ · %lld estimated item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Range %@ · %lld estimated items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "베이커리·디저트 재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bakery & dessert ingredients"
+          }
+        }
+      }
+    },
+    "보험" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance"
+          }
+        }
+      }
+    },
+    "보험 수리" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insurance repairs"
+          }
+        }
+      }
+    },
+    "본사 물류(가맹점)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Head office supplies (franchise)"
+          }
+        }
+      }
+    },
+    "봉투·소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bags & supplies"
+          }
+        }
+      }
+    },
+    "부가세 적립" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VAT set-aside"
+          }
+        }
+      }
+    },
+    "부대시설(바비큐 등)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extras (barbecue etc.)"
+          }
+        }
+      }
+    },
+    "부분 수리" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Small repairs"
+          }
+        }
+      }
+    },
+    "부품·약품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parts & chemicals"
+          }
+        }
+      }
+    },
+    "부품·타이어 매입" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parts & tire purchases"
+          }
+        }
+      }
+    },
+    "부품·타이어 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parts & tire sales"
+          }
+        }
+      }
+    },
+    "비용" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Costs"
+          }
+        }
+      }
+    },
+    "사람" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staff"
+          }
+        }
+      }
+    },
+    "사무실·창고 임대료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Office & storage rent"
+          }
+        }
+      }
+    },
+    "사물함·스터디룸" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lockers & study rooms"
+          }
+        }
+      }
+    },
+    "사장님 근무시간" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your working hours"
+          }
+        }
+      }
+    },
+    "사장님 근무시간이 비어 있어 시급을 계산하지 못했어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your working hours are empty, so your hourly pay can't be calculated."
+          }
+        }
+      }
+    },
+    "사장님 본인" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Me (owner)"
+          }
+        }
+      }
+    },
+    "사장님 시급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hourly pay"
+          }
+        }
+      }
+    },
+    "사장님 월급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your pay"
+          }
+        }
+      }
+    },
+    "사장님 인건비 (직접 적은 금액)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your labor cost (entered)"
+          }
+        }
+      }
+    },
+    "사장님 인건비 (최저임금 기준)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your labor cost (at minimum wage)"
+          }
+        }
+      }
+    },
+    "사장님 인건비가 0원으로 잡혀 있습니다. 같은 시간을 알바가 했다면 최저임금으로만 쳐도 한 달 %@입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your own labor is set to zero. If you paid someone for the same hours, even at minimum wage it would be %@ a month."
+          }
+        }
+      }
+    },
+    "사장님이 월 %lld시간 일한 것을 최저임금으로만 쳐도 %@입니다. 남는 돈이 이보다 적으면 사장님 노동이 공짜로 들어가고 있는 것입니다. 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %1$lld hours a month are worth %2$@ even at minimum wage. If what's left is less than that, you're working for free. You can change this under Costs › Staff › Me (owner)."
+          }
+        }
+      }
+    },
+    "상품 매입" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inventory purchases"
+          }
+        }
+      }
+    },
+    "상품 매입·제작" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product sourcing & making"
+          }
+        }
+      }
+    },
+    "상품·배송" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Products & shipping"
+          }
+        }
+      }
+    },
+    "생각보다 %@ 더 남습니다. 빠뜨린 비용이 없는지 확인해 보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You keep %@ more than you thought. Check that you haven't missed any costs."
+          }
+        }
+      }
+    },
+    "생각보다 %@ 적게 남습니다. 어디서 새는지 비용을 더 쪼개 보세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You keep %@ less than you thought. Break your costs down further to find the leak."
+          }
+        }
+      }
+    },
+    "샴푸·미용 재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shampoo & grooming supplies"
+          }
+        }
+      }
+    },
+    "서버·도구" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servers & tools"
+          }
+        }
+      }
+    },
+    "서버·호스팅" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servers & hosting"
+          }
+        }
+      }
+    },
+    "선택 사항입니다. 이 금액 안에 무엇이 들어 있는지 나눠 적으면 새는 곳이 보입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Splitting this amount into what's inside it shows you where money leaks."
+          }
+        }
+      }
+    },
+    "세금" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Taxes"
+          }
+        }
+      }
+    },
+    "세금 적립이 0원입니다. 부가세 10%는 사장님 돈이 아니라 맡아둔 돈입니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is set aside for taxes. The 10% VAT isn't your money; you're only holding it."
+          }
+        }
+      }
+    },
+    "세금 적립이 0원입니다. 종합소득세는 1년에 한 번 몰아서 나가니 매달 조금씩 떼어 두세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing is set aside for taxes. Income tax is paid once a year, so set a little aside every month."
+          }
+        }
+      }
+    },
+    "세무 기장료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bookkeeping fee"
+          }
+        }
+      }
+    },
+    "세차 약품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Car wash chemicals"
+          }
+        }
+      }
+    },
+    "세차·광택" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wash & polish"
+          }
+        }
+      }
+    },
+    "세탁" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laundry"
+          }
+        }
+      }
+    },
+    "소매·편의점" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retail & convenience store"
+          }
+        }
+      }
+    },
+    "소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supplies"
+          }
+        }
+      }
+    },
+    "소스·양념" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sauces & seasonings"
+          }
+        }
+      }
+    },
+    "소프트웨어·AI 구독" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Software & AI subscriptions"
+          }
+        }
+      }
+    },
+    "쇼핑몰 솔루션 구독" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Store platform subscription"
+          }
+        }
+      }
+    },
+    "수강료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tuition"
+          }
+        }
+      }
+    },
+    "수건·운동복 세탁" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Towel & gym wear laundry"
+          }
+        }
+      }
+    },
+    "수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fees"
+          }
+        }
+      }
+    },
+    "수수료율" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fee rate"
+          }
+        }
+      }
+    },
+    "숙박(펜션·게스트하우스)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lodging (guesthouse, B&B)"
+          }
+        }
+      }
+    },
+    "숙박앱 예약" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booking app reservations"
+          }
+        }
+      }
+    },
+    "숙박앱 정산서와 직접 받은 예약금을 합친 금액(앱 수수료 빼기 전)을 넣으세요. 앱 수수료는 비용 › 수수료에 따로 적으세요." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter booking app payouts plus direct booking payments, before app fees. Enter app fees separately under Costs › Fees."
+          }
+        }
+      }
+    },
+    "숙박앱 중개" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booking app commission"
+          }
+        }
+      }
+    },
+    "순이익" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Net profit"
+          }
+        }
+      }
+    },
+    "스마트스토어" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naver Smart Store"
+          }
+        }
+      }
+    },
+    "스터디카페·독서실" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Study cafe"
+          }
+        }
+      }
+    },
+    "시간권" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hourly passes"
+          }
+        }
+      }
+    },
+    "시공 공사" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Construction jobs"
+          }
+        }
+      }
+    },
+    "시급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hourly pay"
+          }
+        }
+      }
+    },
+    "시급 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ per hour"
+          }
+        }
+      }
+    },
+    "시급으로는 %@, 최저임금보다 낮아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's %@ an hour, below minimum wage."
+          }
+        }
+      }
+    },
+    "시급으로는 %@, 최저임금보다 높아요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That's %@ an hour, above minimum wage."
+          }
+        }
+      }
+    },
+    "시설 수리" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facility repairs"
+          }
+        }
+      }
+    },
+    "시술" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Services"
+          }
+        }
+      }
+    },
+    "아는 금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known"
+          }
+        }
+      }
+    },
+    "아는 금액: 안에 들어 있는 것" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known amounts: what's inside"
+          }
+        }
+      }
+    },
+    "아는 비용" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Known costs"
+          }
+        }
+      }
+    },
+    "아직 매출과 비용이 비어 있어요. 한 달 매출부터 적어 주세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sales and costs are still empty. Start by entering a month of sales."
+          }
+        }
+      }
+    },
+    "아직 비어 있음" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty"
+          }
+        }
+      }
+    },
+    "안의 항목 합이 전체로 적은 %@보다 큽니다. 합계는 항목 합 %@으로 계산됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The items inside add up to more than the %1$@ total you entered. The total is counted as the sum of items, %2$@."
+          }
+        }
+      }
+    },
+    "안주 재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar food ingredients"
+          }
+        }
+      }
+    },
+    "알바·직원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Employees & part-timers"
+          }
+        }
+      }
+    },
+    "앱스토어 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store fee"
+          }
+        }
+      }
+    },
+    "앱스토어 커넥트·구글 플레이 콘솔에 나오는 판매액(수수료 빼기 전) 그대로 넣으세요. 스토어 수수료는 비용 › 수수료에 따로 적으세요." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter sales as shown in App Store Connect or Google Play Console, before store fees. Enter store fees separately under Costs › Fees."
+          }
+        }
+      }
+    },
+    "앱스토어(애플)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store (Apple)"
+          }
+        }
+      }
+    },
+    "약 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About %@"
+          }
+        }
+      }
+    },
+    "약제·시술 재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Treatment products"
+          }
+        }
+      }
+    },
+    "어메니티·소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amenities & supplies"
+          }
+        }
+      }
+    },
+    "업종" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Business type"
+          }
+        }
+      }
+    },
+    "업종 평균으로 채운 추정치입니다. 실제 숫자를 알게 되면 덮어쓰세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is an estimate from your business type's average. Replace it once you know the real number."
+          }
+        }
+      }
+    },
+    "업종 평균으로 추정" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated from average"
+          }
+        }
+      }
+    },
+    "업종에 따라 매출과 비용 안에 제안되는 항목이 달라집니다. 맞지 않는 제안은 무시하고 직접 추가하거나, 항목 이름을 바꾸거나 지워도 됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested sales and cost items depend on your business type. Ignore any that don't fit, and add, rename or delete items as you like."
+          }
+        }
+      }
+    },
+    "에어비앤비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Airbnb"
+          }
+        }
+      }
+    },
+    "예상 수수료" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Estimated fees"
+          }
+        }
+      }
+    },
+    "예약 플랫폼" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booking platform"
+          }
+        }
+      }
+    },
+    "오일·소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oil & supplies"
+          }
+        }
+      }
+    },
+    "온라인" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online"
+          }
+        }
+      }
+    },
+    "온라인 쇼핑몰(스마트스토어·쿠팡 등)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online store (marketplaces, own site)"
+          }
+        }
+      }
+    },
+    "온라인 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online sales"
+          }
+        }
+      }
+    },
+    "온라인·앱 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online & app sales"
+          }
+        }
+      }
+    },
+    "온라인몰 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online store fees"
+          }
+        }
+      }
+    },
+    "외식(식당·치킨·분식)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restaurant (dine-in, fried chicken, snacks)"
+          }
+        }
+      }
+    },
+    "외주 개발" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outsourced development"
+          }
+        }
+      }
+    },
+    "외주 공정" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subcontracted work"
+          }
+        }
+      }
+    },
+    "외주 디자인" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outsourced design"
+          }
+        }
+      }
+    },
+    "외주 촬영·디자인" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Outsourced photos & design"
+          }
+        }
+      }
+    },
+    "외주 협력" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contractors"
+          }
+        }
+      }
+    },
+    "외주·직원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contractors & staff"
+          }
+        }
+      }
+    },
+    "요기요" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Yogiyo"
+          }
+        }
+      }
+    },
+    "용품·사료 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supplies & food sales"
+          }
+        }
+      }
+    },
+    "용품·음료 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gear & drink sales"
+          }
+        }
+      }
+    },
+    "용품·재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supplies & materials"
+          }
+        }
+      }
+    },
+    "우유·시럽" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Milk & syrups"
+          }
+        }
+      }
+    },
+    "운동 소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gym supplies"
+          }
+        }
+      }
+    },
+    "운반·폐기물 처리" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hauling & waste disposal"
+          }
+        }
+      }
+    },
+    "원" : {
+      "comment" : "Currency unit shown after an amount field",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KRW"
+          }
+        }
+      }
+    },
+    "원 목돈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KRW total"
+          }
+        }
+      }
+    },
+    "원/년" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KRW/yr"
+          }
+        }
+      }
+    },
+    "원/일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KRW/day"
+          }
+        }
+      }
+    },
+    "원두" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffee beans"
+          }
+        }
+      }
+    },
+    "원래대로" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reset"
+          }
+        }
+      }
+    },
+    "원하는 월급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pay you want"
+          }
+        }
+      }
+    },
+    "원하는 월급의 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of the pay you want"
+          }
+        }
+      }
+    },
+    "원하는 항목 이름 직접 입력" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type your own item name"
+          }
+        }
+      }
+    },
+    "월 %lld시간 기준. 인건비와 근무시간은 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Based on %lld hours a month. Change your labor cost and hours under Costs › Staff › Me (owner)."
+          }
+        }
+      }
+    },
+    "웹 결제" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Web payments"
+          }
+        }
+      }
+    },
+    "육류·생선" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meat & fish"
+          }
+        }
+      }
+    },
+    "음료·간식" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drinks & snacks"
+          }
+        }
+      }
+    },
+    "음료·소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drinks & supplies"
+          }
+        }
+      }
+    },
+    "음료·얼음" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drinks & ice"
+          }
+        }
+      }
+    },
+    "음료·주류" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drinks & alcohol"
+          }
+        }
+      }
+    },
+    "음향·조명 장비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound & lighting gear"
+          }
+        }
+      }
+    },
+    "이 금액으로 채우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this amount"
+          }
+        }
+      }
+    },
+    "이 금액을 내 인건비로 넣기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use this as my labor cost"
+          }
+        }
+      }
+    },
+    "이 금액을 더 쪼개기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Break this amount down"
+          }
+        }
+      }
+    },
+    "이 항목 지우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete This Item"
+          }
+        }
+      }
+    },
+    "이러면 어떻게 될까" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What if"
+          }
+        }
+      }
+    },
+    "이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "이름은 우리 가게에서 부르는 대로 바꿔도 됩니다. 필요 없는 항목은 지우세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename items to whatever you call them at your shop. Delete any you don't need."
+          }
+        }
+      }
+    },
+    "이번 달" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This month"
+          }
+        }
+      }
+    },
+    "이번 달 사장님 월급과 시급을 알려 줍니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tells you your pay and hourly pay for this month."
+          }
+        }
+      }
+    },
+    "이번 달 사장님 월급은 %@이에요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your pay this month is %@."
+          }
+        }
+      }
+    },
+    "이번 달 점검 결과" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Month's Check"
+          }
+        }
+      }
+    },
+    "인건비" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Labor cost"
+          }
+        }
+      }
+    },
+    "인건비 빼고 남는 돈" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Left after your labor"
+          }
+        }
+      }
+    },
+    "인센티브" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incentives"
+          }
+        }
+      }
+    },
+    "인쇄·복사" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Printing & copying"
+          }
+        }
+      }
+    },
+    "인터넷·통신" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Internet & phone"
+          }
+        }
+      }
+    },
+    "인테리어·시공" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Interior & construction"
+          }
+        }
+      }
+    },
+    "인테리어·장비처럼 한 번에 낸 돈을 %lld년(%lld개월)에 나눠 한 달 비용으로 잡습니다. 보증금은 돌려받는 돈이라 넣지 마세요. 보증금을 대출로 냈다면 이자만 기타 › 대출 이자에 적으세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time spending like interior work or equipment is spread over %1$lld yr (%2$lld months) as a monthly cost. Leave out deposits, since you get them back. If you borrowed for a deposit, enter only the interest under Other › Loan interest."
+          }
+        }
+      }
+    },
+    "일부만 채움" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partly filled"
+          }
+        }
+      }
+    },
+    "일주일" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Week"
+          }
+        }
+      }
+    },
+    "일회용품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disposables"
+          }
+        }
+      }
+    },
+    "임대료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rent"
+          }
+        }
+      }
+    },
+    "입력한 숫자를 모두 지울까요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase all the numbers you entered?"
+          }
+        }
+      }
+    },
+    "자동차 정비·세차" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auto repair & car wash"
+          }
+        }
+      }
+    },
+    "자료·도서" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Research & books"
+          }
+        }
+      }
+    },
+    "자리" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rent & utilities"
+          }
+        }
+      }
+    },
+    "자사몰" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Own online store"
+          }
+        }
+      }
+    },
+    "자재" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Materials"
+          }
+        }
+      }
+    },
+    "자재 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Material sales"
+          }
+        }
+      }
+    },
+    "작업 공간" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workspace"
+          }
+        }
+      }
+    },
+    "작업 공간·창고" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workspace & storage"
+          }
+        }
+      }
+    },
+    "장비 감가상각(리프트 등)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment depreciation (lifts etc.)"
+          }
+        }
+      }
+    },
+    "장비 감가상각(맥·폰)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment depreciation (Mac, phones)"
+          }
+        }
+      }
+    },
+    "장비 감가상각(컴퓨터 등)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Equipment depreciation (computers etc.)"
+          }
+        }
+      }
+    },
+    "재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Food costs"
+          }
+        }
+      }
+    },
+    "재료·매입" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Materials & stock"
+          }
+        }
+      }
+    },
+    "재료·제품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supplies & products"
+          }
+        }
+      }
+    },
+    "적는 단위" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter as"
+          }
+        }
+      }
+    },
+    "전기" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Electricity"
+          }
+        }
+      }
+    },
+    "전기(냉난방)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Electricity (heating & cooling)"
+          }
+        }
+      }
+    },
+    "전기(냉동고)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Electricity (freezers)"
+          }
+        }
+      }
+    },
+    "전기·가스·수도" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Electricity, gas & water"
+          }
+        }
+      }
+    },
+    "전체 %@ 중 %@이 아직 어디에 쓰였는지 모르는 금액입니다. 아래 항목을 채울수록 줄어듭니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Of the %1$@ total, %2$@ is still unaccounted for. It shrinks as you fill in the items below."
+          }
+        }
+      }
+    },
+    "전체 금액이 모두 설명됐습니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The whole total is accounted for."
+          }
+        }
+      }
+    },
+    "전체에서 아직 설명되지 않은 금액이 '모르는 금액'입니다. 목록에서 매출과 비용을 눌러 안을 채우면 줄어듭니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown is the part of a total you haven't explained yet. Tap Sales or Costs in the list and fill in the items to shrink it."
+          }
+        }
+      }
+    },
+    "점검 결과" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Results"
+          }
+        }
+      }
+    },
+    "정기 계약" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retainer contracts"
+          }
+        }
+      }
+    },
+    "정기권" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly passes"
+          }
+        }
+      }
+    },
+    "정비·수리" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Maintenance & repair"
+          }
+        }
+      }
+    },
+    "정비사·직원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mechanics & staff"
+          }
+        }
+      }
+    },
+    "정확히 몰라도 감으로 먼저 적으세요. 그다음 목록에서 매출과 비용을 눌러 안을 쪼갭니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rough numbers are fine to start. Then tap Sales or Costs in the list to break them down."
+          }
+        }
+      }
+    },
+    "정확히 몰라도 전체를 먼저 감으로 적어 보세요. 아래 항목을 채우면 아는 금액과 모르는 금액으로 나뉩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with a rough total, even if you're not sure. As you fill in the items below, it splits into known and unknown."
+          }
+        }
+      }
+    },
+    "제안은 %@ 업종 기준입니다. 맞지 않으면 무시하고, 없는 항목은 직접 입력해 추가하세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggestions are for %@. Ignore any that don't fit, and type in anything that's missing."
+          }
+        }
+      }
+    },
+    "제품 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Product sales"
+          }
+        }
+      }
+    },
+    "조식 재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breakfast ingredients"
+          }
+        }
+      }
+    },
+    "종합소득세 적립" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Income tax set-aside"
+          }
+        }
+      }
+    },
+    "주류" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alcohol"
+          }
+        }
+      }
+    },
+    "주류·안주 재료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drinks & bar food"
+          }
+        }
+      }
+    },
+    "주점·술집" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bar & pub"
+          }
+        }
+      }
+    },
+    "중개 플랫폼(크몽 등)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freelance platforms (Kmong etc.)"
+          }
+        }
+      }
+    },
+    "지금 가져가는 것 같은 금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What you think you take home"
+          }
+        }
+      }
+    },
+    "지우기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "직원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Staff"
+          }
+        }
+      }
+    },
+    "직접 예약" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direct bookings"
+          }
+        }
+      }
+    },
+    "짚고 넘어갈 것" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Worth a second look"
+          }
+        }
+      }
+    },
+    "쪼개기 전에 먼저 감으로 적어두세요. 나중에 계산값과 비교합니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write down your gut feeling before breaking things down. We'll compare it with the math."
+          }
+        }
+      }
+    },
+    "쪼개면 지금 적은 %@은 '한 달 전체 금액'으로 남고, 안의 항목을 채우는 만큼 아는 금액으로 바뀝니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once you split it, the %@ you entered stays as the monthly total, and becomes known as you fill in the items inside."
+          }
+        }
+      }
+    },
+    "차량 운행" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shuttle vehicles"
+          }
+        }
+      }
+    },
+    "차량 유지비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vehicle costs"
+          }
+        }
+      }
+    },
+    "차이" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Difference"
+          }
+        }
+      }
+    },
+    "창고 임대료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Storage rent"
+          }
+        }
+      }
+    },
+    "채소·과일" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vegetables & fruit"
+          }
+        }
+      }
+    },
+    "채움" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filled"
+          }
+        }
+      }
+    },
+    "처음부터 다시" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Over"
+          }
+        }
+      }
+    },
+    "청소·관리 알바" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cleaning & part-time help"
+          }
+        }
+      }
+    },
+    "촬영 장비 감가상각" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Camera gear depreciation"
+          }
+        }
+      }
+    },
+    "최저임금" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minimum wage"
+          }
+        }
+      }
+    },
+    "최저임금으로 친 내 인건비" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My labor at minimum wage"
+          }
+        }
+      }
+    },
+    "추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        }
+      }
+    },
+    "침구 세탁" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedding laundry"
+          }
+        }
+      }
+    },
+    "카드 결제" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Card payments"
+          }
+        }
+      }
+    },
+    "카드단말기·포스에 찍힌 숫자 그대로 넣으세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the number from your card terminal or POS as is."
+          }
+        }
+      }
+    },
+    "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the number from your card terminal or POS as is, including VAT."
+          }
+        }
+      }
+    },
+    "카드단말기·포스에 찍힌 숫자 그대로(부가세 포함) 넣으세요. 배달 매출을 따로 쪼개면 배달 수수료가 자동으로 제안됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the number from your card terminal or POS as is, including VAT. Split out delivery sales and delivery fees are suggested automatically."
+          }
+        }
+      }
+    },
+    "카페·디저트" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cafe & dessert"
+          }
+        }
+      }
+    },
+    "커피머신 렌탈" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coffee machine rental"
+          }
+        }
+      }
+    },
+    "컵·포장재" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cups & packaging"
+          }
+        }
+      }
+    },
+    "쿠팡" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coupang"
+          }
+        }
+      }
+    },
+    "쿠팡이츠" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coupang Eats"
+          }
+        }
+      }
+    },
+    "키오스크 렌탈" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiosk rental"
+          }
+        }
+      }
+    },
+    "키오스크 판매" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiosk sales"
+          }
+        }
+      }
+    },
+    "키오스크·무인 결제 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kiosk payment fees"
+          }
+        }
+      }
+    },
+    "택배비" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shipping"
+          }
+        }
+      }
+    },
+    "테스트 기기" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Test devices"
+          }
+        }
+      }
+    },
+    "통장에 들어온 금액이 아니라 받기로 한 금액(3.3% 떼기 전, 세금계산서를 끊었다면 부가세 포함)을 넣으세요. 떼인 3.3%는 비용 › 세금에 적으면 됩니다." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter the amount you billed, not what reached your bank: before the 3.3% withholding, and including VAT if you issued a tax invoice. Enter the 3.3% withheld under Costs › Taxes."
+          }
+        }
+      }
+    },
+    "퇴직금 적립" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Severance set-aside"
+          }
+        }
+      }
+    },
+    "트레이너·강사" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trainers & instructors"
+          }
+        }
+      }
+    },
+    "특강" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Special lectures"
+          }
+        }
+      }
+    },
+    "판매 플랫폼 정산 화면의 판매금액(수수료·배송비 빼기 전)을 넣으세요. 마켓 수수료는 비용 › 수수료에 따로 적으세요." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter gross sales from your marketplace payout screen, before fees and shipping. Enter marketplace fees separately under Costs › Fees."
+          }
+        }
+      }
+    },
+    "판매용 사료·용품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Food & supplies for sale"
+          }
+        }
+      }
+    },
+    "판매용 용품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gear for sale"
+          }
+        }
+      }
+    },
+    "판매용 제품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Products for sale"
+          }
+        }
+      }
+    },
+    "폐기·도난 손실" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spoilage & theft"
+          }
+        }
+      }
+    },
+    "폐기·손실" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spoilage & loss"
+          }
+        }
+      }
+    },
+    "폐유·폐기물 처리" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waste oil & disposal"
+          }
+        }
+      }
+    },
+    "포장" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Takeout"
+          }
+        }
+      }
+    },
+    "포장·발송 알바" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packing & shipping help"
+          }
+        }
+      }
+    },
+    "포장재" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packaging"
+          }
+        }
+      }
+    },
+    "폰트·에셋" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonts & assets"
+          }
+        }
+      }
+    },
+    "프로젝트 외주" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Project work"
+          }
+        }
+      }
+    },
+    "프리랜서·1인 사무실(디자인·컨설팅 등)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freelance & solo office (design, consulting)"
+          }
+        }
+      }
+    },
+    "플랫폼 수수료" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platform fees"
+          }
+        }
+      }
+    },
+    "필요할 때만 더 추가하세요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add more only when you need to."
+          }
+        }
+      }
+    },
+    "하루" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Day"
+          }
+        }
+      }
+    },
+    "하루 금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daily amount"
+          }
+        }
+      }
+    },
+    "하루 금액 × 한 달 영업일 %lld일로 계산합니다. 영업일은 사장님 근무일(주 %lld일) 기준이고, 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calculated as daily amount × %1$lld business days a month. Business days follow your own schedule (%2$lld a week), which you can change under Costs › Staff › Me (owner)."
+          }
+        }
+      }
+    },
+    "하루 매출이나 1년에 한 번 내는 돈처럼 아는 단위가 따로 있으면 '적는 단위'를 바꾸세요. 한 달로 바꿔 계산해 드립니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you know the number per day or per year, like daily sales or a yearly bill, change Enter as. We'll convert it to a monthly amount."
+          }
+        }
+      }
+    },
+    "하자 보수 적립" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warranty repair reserve"
+          }
+        }
+      }
+    },
+    "학원 관리 프로그램" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Academy management software"
+          }
+        }
+      }
+    },
+    "학원·교육" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutoring & education"
+          }
+        }
+      }
+    },
+    "한 달" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Month"
+          }
+        }
+      }
+    },
+    "한 달 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ a month"
+          }
+        }
+      }
+    },
+    "한 달 금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly amount"
+          }
+        }
+      }
+    },
+    "한 달 기준" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per month"
+          }
+        }
+      }
+    },
+    "한 달 기준 · 매출의 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per month · %@ of sales"
+          }
+        }
+      }
+    },
+    "한 달 기준 · 비용의 %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per month · %@ of costs"
+          }
+        }
+      }
+    },
+    "한 달 매출" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly sales"
+          }
+        }
+      }
+    },
+    "한 달 매출 적기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter Monthly Sales"
+          }
+        }
+      }
+    },
+    "한 달 매출(원)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly sales (KRW)"
+          }
+        }
+      }
+    },
+    "한 달 매출을 ${amount}원으로 적기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set monthly sales to ${amount} KRW"
+          }
+        }
+      }
+    },
+    "한 달 매출을 %@으로 적었어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly sales set to %@."
+          }
+        }
+      }
+    },
+    "한 달 매출을 적고, 바뀐 사장님 월급을 알려 줍니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enters a month of sales and tells you your updated pay."
+          }
+        }
+      }
+    },
+    "한 달 매출이 얼마인가요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much were your sales this month?"
+          }
+        }
+      }
+    },
+    "한 달 비용" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly costs"
+          }
+        }
+      }
+    },
+    "한 달 비용 적기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter Monthly Costs"
+          }
+        }
+      }
+    },
+    "한 달 비용(원)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly costs (KRW)"
+          }
+        }
+      }
+    },
+    "한 달 비용을 ${amount}원으로 적기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set monthly costs to ${amount} KRW"
+          }
+        }
+      }
+    },
+    "한 달 비용을 %@으로 적었어요." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly costs set to %@."
+          }
+        }
+      }
+    },
+    "한 달 비용을 적고, 바뀐 사장님 월급을 알려 줍니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enters a month of costs and tells you your updated pay."
+          }
+        }
+      }
+    },
+    "한 달 비용이 얼마인가요?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How much were your costs this month?"
+          }
+        }
+      }
+    },
+    "한 달 사장님 월급" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your monthly pay"
+          }
+        }
+      }
+    },
+    "한 달 약 %lld시간. 위 금액은 사장님이 이미 비용으로 잡아둔 본인 월급이고, 0이어도 시급은 순이익으로 계산됩니다." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About %lld hours a month. The amount above is the pay you already count as a cost for yourself. Even at zero, your hourly pay is calculated from net profit."
+          }
+        }
+      }
+    },
+    "한 달 전체 금액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly total"
+          }
+        }
+      }
+    },
+    "한 달로 치면" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per month"
+          }
+        }
+      }
+    },
+    "한 번에" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One-time"
+          }
+        }
+      }
+    },
+    "한 번에 낸 총액" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total paid at once"
+          }
+        }
+      }
+    },
+    "항목 고치기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit item"
+          }
+        }
+      }
+    },
+    "항목 더 추가하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add more items"
+          }
+        }
+      }
+    },
+    "항목 이름" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Item name"
+          }
+        }
+      }
+    },
+    "항목 추가" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add items"
+          }
+        }
+      }
+    },
+    "헬스·필라테스·요가" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gym, Pilates & yoga"
+          }
+        }
+      }
+    },
+    "호텔·유치원" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Boarding & daycare"
+          }
+        }
+      }
+    },
+    "홀" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine-in"
+          }
+        }
+      }
+    },
+    "회원 관리 프로그램" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Member management software"
+          }
+        }
+      }
+    },
+    "회원권" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memberships"
+          }
+        }
+      }
+    },
+    "회원권·정액권" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Memberships & prepaid passes"
+          }
+        }
+      }
+    },
+    "휴지·소모품" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tissues & supplies"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -16,7 +16,13 @@
 import subprocess, sys, pathlib, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RAW = ROOT / "docs" / "screenshots" / "raw" / "iphone"
+RAW_ROOT = ROOT / "docs" / "screenshots" / "raw"
+
+
+def raw(lang, name):
+    """그 언어로 찍은 아이폰 원본. 한국어는 raw/iphone, 다른 언어는 raw/<언어>/iphone."""
+    return (RAW_ROOT / ("" if lang == "ko" else lang) / "iphone" / name).as_uri()
+
 OUT = ROOT / "docs" / "screenshots" / "creative"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
@@ -32,11 +38,13 @@ SPEC = {
 # 검색 결과: 눈썹글(검색어) · 헤드라인 · 보조 문장. 스크린샷 1장과 같은 이야기다.
 SEARCH = {
     "ko": ("사장님 월급 계산기", "매출 말고<br>내 월급", "매출과 비용을 쪼개면 남는 돈이 보입니다"),
+    "en": ("Small business profit", "Not your sales.<br>Your real pay.", "Break down sales and costs to see what you keep"),
 }
 
 # 헤더: 처음 온 사람에게 한 가지 약속만 한다.
 HEADER = {
     "ko": ("내 장사 점검", "매출은<br>이익이 아닙니다"),
+    "en": ("Shop Check", "Sales are<br>not profit"),
 }
 
 # ⚠️ 바탕 · 글자색은 기존 스크린샷(make_marketing_screenshots.py)과 같다. 다르면 페이지에서
@@ -103,7 +111,7 @@ def search_html(lang):
     # 기기는 안전 영역 오른쪽 몫에 서서, 위아래로 넘쳐 화면 밖까지 이어진다(기기 그림은 잘려도 된다).
     ph_w = 1040
     ph_left = l + col + int(sw * 0.04)
-    img = (RAW / "01-result.png").as_uri()
+    img = raw(lang, "01-result.png")
     return f"""
 <div class="glow" style="left:{ph_left - 300}px;top:500px;width:1700px;height:1700px;background:rgba(23,153,107,.22)"></div>
 <div class="glow" style="left:{l - 700}px;top:{t - 500}px;width:1400px;height:1000px;background:rgba(23,153,107,.08)"></div>
@@ -119,8 +127,8 @@ def header_html(lang):
     W, H, (l, t, r, b) = SPEC["header"]
     eyebrow, headline = HEADER[lang]
     sw, sh = r - l, b - t
-    left_img = (RAW / "02-list.png").as_uri()
-    right_img = (RAW / "01-result.png").as_uri()
+    left_img = raw(lang, "02-list.png")
+    right_img = raw(lang, "01-result.png")
     return f"""
 <div class="glow" style="left:{l - 200}px;top:{t - 400}px;width:{sw + 400}px;height:{sh + 800}px;background:rgba(23,153,107,.14)"></div>
 {phone(left_img, 300, 360, 640, -9)}

@@ -1,27 +1,40 @@
 #!/usr/bin/env python3
 """앱스토어 제출용 스크린샷: 원본 캡처에 헤드라인을 얹는다 (HTML → 헤드리스 Chrome).
 
-원본  docs/screenshots/raw/<iphone|ipad>/NN-….png   (scripts/take_screenshots.sh 가 찍는다)
-제출본 docs/screenshots/marketing/ko/NN-….png        아이폰 1242×2688
-       docs/screenshots/marketing/ko/ipad-NN-….png   아이패드 2064×2752
+사용: make_marketing_screenshots.py [ko|en]   (없으면 ko)
+
+원본  docs/screenshots/raw/<iphone|ipad>/NN-….png      ko (scripts/take_screenshots.sh 가 찍는다)
+      docs/screenshots/raw/en/<iphone|ipad>/NN-….png   en
+제출본 docs/screenshots/marketing/<언어>/NN-….png        아이폰 1242×2688
+       docs/screenshots/marketing/<언어>/ipad-NN-….png   아이패드 2064×2752
 
 헤드라인은 그 장의 화면에 실제로 보이는 것만 말한다.
 """
 import pathlib, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RAW = ROOT / "docs" / "screenshots" / "raw"
-OUT = ROOT / "docs" / "screenshots" / "marketing" / "ko"
+LANG = sys.argv[1] if len(sys.argv) > 1 else "ko"
+RAW = ROOT / "docs" / "screenshots" / "raw" / ("" if LANG == "ko" else LANG)
+OUT = ROOT / "docs" / "screenshots" / "marketing" / LANG
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # (원본 파일, 아이폰 layout, 헤드라인, 서브카피)
-SHOTS = [
+SHOTS_BY_LANG = {}
+SHOTS_BY_LANG["ko"] = [
     ("01-result.png", "hero",   "매출 말고,<br>내 월급이 보입니다", "한 달에 실제로 가져가는 돈"),
     ("02-list.png",   "left",   "내 시급,<br>최저임금보다 높을까", "일한 시간으로 나눈 진짜 시급"),
     ("03-cost.png",   "hero",   "아는 돈과<br>모르는 돈", "설명 안 되는 지출이 새는 곳입니다"),
     ("04-owner.png",  "rotate", "사장님 인건비도<br>비용입니다", "하루 몇 시간, 일주일에 며칠 일하는지"),
     ("05-fee.png",    "dark",   "배달 수수료,<br>얼마나 나갈까", "배달 매출로 예상 수수료를 제안합니다"),
 ]
+SHOTS_BY_LANG["en"] = [
+    ("01-result.png", "hero",   "Not your sales.<br>Your real pay.", "What you actually take home each month"),
+    ("02-list.png",   "left",   "Is your hourly pay<br>above minimum wage?", "Your pay divided by the hours you work"),
+    ("03-cost.png",   "hero",   "Known money,<br>unknown money", "Unexplained spending is where money leaks"),
+    ("04-owner.png",  "rotate", "Your own time<br>is a cost too", "Hours a day, days a week"),
+    ("05-fee.png",    "dark",   "How much goes<br>to delivery fees?", "Suggested fees from your delivery sales"),
+]
+SHOTS = SHOTS_BY_LANG[LANG]
 
 BASE = """
 * { margin:0; padding:0; box-sizing:border-box; }
@@ -64,14 +77,14 @@ IPAD = """
 .device { width:1680px; border-radius:76px; padding:30px; } .device img { border-radius:48px; }
 """
 
-PAGE = """<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>{css}</style></head>
+PAGE = """<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>{css}</style></head>
 <body class="{cls}"><div class="headline">{headline}</div><div class="sub">{sub}</div>
 <div class="wrap"><div class="device"><img src="{img}"></div></div></body></html>"""
 
 
 def render(src, out, W, H, css, cls, headline, sub):
-    html = pathlib.Path(tempfile.gettempdir()) / f"ownerprofit-{out.stem}.html"
-    html.write_text(PAGE.format(css=BASE % {"W": W, "H": H} + css, cls=cls, headline=headline,
+    html = pathlib.Path(tempfile.gettempdir()) / f"ownerprofit-{LANG}-{out.stem}.html"
+    html.write_text(PAGE.format(lang=LANG, css=BASE % {"W": W, "H": H} + css, cls=cls, headline=headline,
                                 sub=sub, img=src.as_uri()), encoding="utf-8")
     subprocess.run([CHROME, "--headless=new", f"--screenshot={out}", f"--window-size={W},{H}",
                     "--force-device-scale-factor=1", "--hide-scrollbars", "--disable-gpu",

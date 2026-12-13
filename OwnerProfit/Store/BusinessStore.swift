@@ -41,20 +41,20 @@ final class BusinessStore {
             industry = .default
             targetMonthlyPay = 3_000_000
             ownerGuessPay = nil
-            revenue = Node(name: "매출", kind: .revenue, key: "매출")
+            revenue = Node(name: L("매출"), kind: .revenue, key: "매출")
             cost = Self.makeDefaultCostTree(for: .default)
         }
     }
 
     static func makeDefaultCostTree(for industry: Industry) -> Node {
-        var root = Node(name: "비용", kind: .cost, key: "비용")
+        var root = Node(name: L("비용"), kind: .cost, key: "비용")
         root.children = Industry.costCategories.map {
             Node(name: industry.label(for: $0), kind: .cost, key: $0)
         }
         if let i = root.children.firstIndex(where: { $0.key == "사람" }) {
             root.children[i].children = [
                 Node(name: industry.label(for: Industry.staffKey), kind: .cost, key: Industry.staffKey),
-                Node(name: "사장님 본인", kind: .cost, isOwner: true),
+                Node(name: L("사장님 본인"), kind: .cost, key: "사장님 본인", isOwner: true),
             ]
         }
         return root
@@ -86,7 +86,7 @@ final class BusinessStore {
     }
 
     func reset() {
-        revenue = Node(name: "매출", kind: .revenue, key: "매출")
+        revenue = Node(name: L("매출"), kind: .revenue, key: "매출")
         cost = Self.makeDefaultCostTree(for: industry)
         ownerGuessPay = nil
         save()
@@ -228,7 +228,7 @@ final class BusinessStore {
                 n.period = period
                 n.periodInput = typed
                 if period == .oneTime, n.spreadYears == nil {
-                    n.spreadYears = AmountPeriod.suggested(for: n.name)?.years ?? AmountPeriod.defaultSpreadYears
+                    n.spreadYears = AmountPeriod.suggested(for: n.role)?.years ?? AmountPeriod.defaultSpreadYears
                 }
             }
         }
@@ -300,7 +300,6 @@ final class BusinessStore {
         return 0.05
     }
 
-    /// `suggested` 가 참이면 제안 목록에서 고른 항목이라 이름을 역할 키로도 남긴다.
     /// 목록 순서대로 이 항목 다음에 오는, 아직 비어 있는 항목.
     func nextEmpty(after id: UUID) -> Node? {
         func flat(_ n: Node) -> [Node] { [n] + n.children.flatMap(flat) }
@@ -309,6 +308,7 @@ final class BusinessStore {
         return (all[(i + 1)...] + all[..<i]).first(where: \.needsInput)
     }
 
+    /// `suggested` 가 참이면 `name` 은 제안 목록의 키다. 키로 남기고 이름은 화면 언어로 붙인다.
     func addChild(to id: UUID, name: String, suggested: Bool = false) {
         update(id) { n in
             if n.isLeaf {
@@ -320,7 +320,7 @@ final class BusinessStore {
                 n.periodInput = nil
                 n.isEstimated = false
             }
-            var child = Node(name: name, kind: n.kind, key: suggested ? name : nil)
+            var child = Node(name: suggested ? L(name) : name, kind: n.kind, key: suggested ? name : nil)
             if let s = AmountPeriod.suggested(for: name) {
                 child.period = s.period
                 child.spreadYears = s.years

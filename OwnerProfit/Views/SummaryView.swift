@@ -76,48 +76,48 @@ struct SummaryView: View {
     private var topAmountSection: some View {
         let unknown = store.revenue.unclassified + store.cost.unclassified
         return Section {
-            MoneyRow(title: "한 달 매출", value: Binding(
+            MoneyRow(title: String(localized: "한 달 매출"), value: Binding(
                 get: { store.topAmount(store.revenue.id) },
                 set: { store.setTopAmount(store.revenue.id, $0) }
             )) { store.refreshEstimates() }
-            MoneyRow(title: "한 달 비용", value: Binding(
+            MoneyRow(title: String(localized: "한 달 비용"), value: Binding(
                 get: { store.topAmount(store.cost.id) },
                 set: { store.setTopAmount(store.cost.id, $0) }
             ))
             if store.cost.estimate != nil {
-                ValueRow("아는 비용", KRW.short(store.cost.childrenSum))
-                ValueRow("모르는 비용", KRW.short(store.cost.unclassified),
+                ValueRow(String(localized: "아는 비용"), KRW.short(store.cost.childrenSum))
+                ValueRow(String(localized: "모르는 비용"), KRW.short(store.cost.unclassified),
                          tint: store.cost.unclassified > 0 ? .orange : .secondary)
             }
         } header: {
             Text("먼저 전체 금액부터")
         } footer: {
             FooterText(unknown > 0
-                ? "전체에서 아직 설명되지 않은 금액이 '모르는 금액'입니다. 목록에서 매출과 비용을 눌러 안을 채우면 줄어듭니다."
-                : "정확히 몰라도 감으로 먼저 적으세요. 그다음 목록에서 매출과 비용을 눌러 안을 쪼갭니다.")
+                ? String(localized: "전체에서 아직 설명되지 않은 금액이 '모르는 금액'입니다. 목록에서 매출과 비용을 눌러 안을 채우면 줄어듭니다.")
+                : String(localized: "정확히 몰라도 감으로 먼저 적으세요. 그다음 목록에서 매출과 비용을 눌러 안을 쪼갭니다."))
         }
     }
 
     private var monthSection: some View {
         Section {
-            ValueRow("매출", KRW.short(store.revenue.total), tint: .green)
-            ValueRow("비용", KRW.short(store.cost.total), tint: .orange)
-            ValueRow("순이익", KRW.short(store.netProfit), tint: store.netProfit < 0 ? .red : nil)
+            ValueRow(String(localized: "매출"), KRW.short(store.revenue.total), tint: .green)
+            ValueRow(String(localized: "비용"), KRW.short(store.cost.total), tint: .orange)
+            ValueRow(String(localized: "순이익"), KRW.short(store.netProfit), tint: store.netProfit < 0 ? .red : nil)
             if let w = store.ownerHourlyWage {
-                ValueRow(store.ownerLaborIsBooked ? "사장님 인건비 (직접 적은 금액)" : "사장님 인건비 (최저임금 기준)",
+                ValueRow(store.ownerLaborIsBooked ? String(localized: "사장님 인건비 (직접 적은 금액)") : String(localized: "사장님 인건비 (최저임금 기준)"),
                          KRW.short(store.ownerLaborCost), tint: .orange)
-                ValueRow("인건비 빼고 남는 돈", KRW.short(store.profitAfterOwnerLabor),
+                ValueRow(String(localized: "인건비 빼고 남는 돈"), KRW.short(store.profitAfterOwnerLabor),
                          tint: store.profitAfterOwnerLabor < 0 ? .red : .green)
-                ValueRow("사장님 시급", KRW.full(w), tint: w < BusinessStore.minimumWage ? .red : nil)
-                ValueRow("최저임금", KRW.full(BusinessStore.minimumWage), tint: .secondary)
+                ValueRow(String(localized: "사장님 시급"), KRW.full(w), tint: w < BusinessStore.minimumWage ? .red : nil)
+                ValueRow(String(localized: "최저임금"), KRW.full(BusinessStore.minimumWage), tint: .secondary)
             }
         } header: {
             Text("이번 달")
         } footer: {
             if store.ownerHourlyWage != nil {
                 FooterText(store.ownerLaborIsBooked
-                    ? "월 \(Int(store.ownerMonthlyHours))시간 기준. 인건비와 근무시간은 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요."
-                    : "사장님이 월 \(Int(store.ownerMonthlyHours))시간 일한 것을 최저임금으로만 쳐도 \(KRW.short(store.ownerLaborAtMinimumWage))입니다. 남는 돈이 이보다 적으면 사장님 노동이 공짜로 들어가고 있는 것입니다. 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요.")
+                    ? String(localized: "월 \(Int(store.ownerMonthlyHours))시간 기준. 인건비와 근무시간은 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요.")
+                    : String(localized: "사장님이 월 \(Int(store.ownerMonthlyHours))시간 일한 것을 최저임금으로만 쳐도 \(KRW.short(store.ownerLaborAtMinimumWage))입니다. 남는 돈이 이보다 적으면 사장님 노동이 공짜로 들어가고 있는 것입니다. 비용 › 사람 › 사장님 본인에서 바꿀 수 있어요."))
             } else {
                 FooterText("사장님 근무시간이 비어 있어 시급을 계산하지 못했어요.")
             }
@@ -128,15 +128,15 @@ struct SummaryView: View {
         @Bindable var store = store
         return Section {
             Picker("업종", selection: $store.industry) {
-                ForEach(Industry.all) { Text($0.name).tag($0) }
+                ForEach(Industry.all) { Text($0.title).tag($0) }
             }
             .onChange(of: store.industry) { _, _ in store.refreshEstimates() }
             FooterText("업종에 따라 매출과 비용 안에 제안되는 항목이 달라집니다. 맞지 않는 제안은 무시하고 직접 추가하거나, 항목 이름을 바꾸거나 지워도 됩니다.")
                 .foregroundStyle(.secondary)
 
-            MoneyRow(title: "원하는 월급", value: $store.targetMonthlyPay) { store.save() }
+            MoneyRow(title: String(localized: "원하는 월급"), value: $store.targetMonthlyPay) { store.save() }
 
-            MoneyRow(title: "지금 가져가는 것 같은 금액", value: Binding(
+            MoneyRow(title: String(localized: "지금 가져가는 것 같은 금액"), value: Binding(
                 get: { store.ownerGuessPay ?? 0 },
                 set: { store.ownerGuessPay = $0 == 0 ? nil : $0 }
             )) { store.save() }
@@ -152,16 +152,16 @@ struct SummaryView: View {
         let calc = store.ownerMonthlyPay
         let gap = guess - calc
         return Section {
-            ValueRow("감으로는", KRW.short(guess))
-            ValueRow("계산하면", KRW.short(calc))
-            ValueRow("차이", KRW.short(gap), tint: abs(gap) > guess * 0.2 ? .red : .green)
+            ValueRow(String(localized: "감으로는"), KRW.short(guess))
+            ValueRow(String(localized: "계산하면"), KRW.short(calc))
+            ValueRow(String(localized: "차이"), KRW.short(gap), tint: abs(gap) > guess * 0.2 ? .red : .green)
         } header: {
             Text("감 vs 계산")
         } footer: {
             FooterText(abs(gap) <= max(guess * 0.2, 100_000)
-                 ? "거의 맞게 알고 계시네요."
-                 : gap > 0 ? "생각보다 \(KRW.short(gap)) 적게 남습니다. 어디서 새는지 비용을 더 쪼개 보세요."
-                           : "생각보다 \(KRW.short(-gap)) 더 남습니다. 빠뜨린 비용이 없는지 확인해 보세요.")
+                 ? String(localized: "거의 맞게 알고 계시네요.")
+                 : gap > 0 ? String(localized: "생각보다 \(KRW.short(gap)) 적게 남습니다. 어디서 새는지 비용을 더 쪼개 보세요.")
+                           : String(localized: "생각보다 \(KRW.short(-gap)) 더 남습니다. 빠뜨린 비용이 없는지 확인해 보세요."))
         }
     }
 
@@ -185,26 +185,26 @@ struct SummaryView: View {
 
     private var warnings: [String] {
         var out: [String] = []
-        if store.revenue.total == 0, let hint = store.industry.revenueHint {
-            out.append("매출이 비어 있습니다. \(hint)")
-        } else if store.revenue.total == 0 { out.append(store.industry.vatExempt ? "매출이 비어 있습니다. 카드단말기 숫자 그대로 넣으세요." : "매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요.") }
+        if store.revenue.total == 0, let hint = store.industry.localizedRevenueHint {
+            out.append(String(localized: "매출이 비어 있습니다. \(hint)"))
+        } else if store.revenue.total == 0 { out.append(store.industry.vatExempt ? String(localized: "매출이 비어 있습니다. 카드단말기 숫자 그대로 넣으세요.") : String(localized: "매출이 비어 있습니다. 카드단말기 숫자 그대로(부가세 포함) 넣으세요.")) }
         if let o = store.ownerNode, o.total == 0 {
-            out.append("사장님 인건비가 0원으로 잡혀 있습니다. 같은 시간을 알바가 했다면 최저임금으로만 쳐도 한 달 \(KRW.short(store.ownerLaborAtMinimumWage))입니다.")
+            out.append(String(localized: "사장님 인건비가 0원으로 잡혀 있습니다. 같은 시간을 알바가 했다면 최저임금으로만 쳐도 한 달 \(KRW.short(store.ownerLaborAtMinimumWage))입니다."))
         }
         if let m = store.cost.children.first(where: { $0.role == "재료" }), m.total == 0 {
-            out.append("\(m.name) 비용을 모르고 계십니다. 월급을 가장 크게 흔드는 숫자예요. 모르면 '모름'을 눌러 업종 평균으로 시작하세요.")
+            out.append(String(localized: "\(m.name) 비용을 모르고 계십니다. 월급을 가장 크게 흔드는 숫자예요. 모르면 '모름'을 눌러 업종 평균으로 시작하세요."))
         }
         if let t = store.cost.children.first(where: { $0.role == "세금" }), t.total == 0, store.revenue.total > 0 {
             out.append(store.industry.vatExempt
-                ? "세금 적립이 0원입니다. 종합소득세는 1년에 한 번 몰아서 나가니 매달 조금씩 떼어 두세요."
-                : "세금 적립이 0원입니다. 부가세 10%는 사장님 돈이 아니라 맡아둔 돈입니다.")
+                ? String(localized: "세금 적립이 0원입니다. 종합소득세는 1년에 한 번 몰아서 나가니 매달 조금씩 떼어 두세요.")
+                : String(localized: "세금 적립이 0원입니다. 부가세 10%는 사장님 돈이 아니라 맡아둔 돈입니다."))
         }
         if store.cost.unclassified > 0 || store.cost.children.contains(where: { $0.unclassified > 0 }) {
-            out.append("모르는 비용이 남아 있습니다. 설명 안 되는 지출이 곧 새는 곳입니다.")
+            out.append(String(localized: "모르는 비용이 남아 있습니다. 설명 안 되는 지출이 곧 새는 곳입니다."))
         }
         if store.deliveryRevenue > 0,
            let fee = store.cost.find(where: { $0.role == "수수료" }), fee.total == 0 {
-            out.append("배달 매출은 있는데 수수료가 0원입니다. 배달 한 건당 대략 25~35%가 빠져나갑니다.")
+            out.append(String(localized: "배달 매출은 있는데 수수료가 0원입니다. 배달 한 건당 대략 25~35%가 빠져나갑니다."))
         }
         return out
     }
@@ -217,12 +217,12 @@ struct SummaryView: View {
         let pay = rev - newCost + (store.ownerNode?.total ?? 0)
         let hourly = store.ownerMonthlyHours > 0 ? pay / store.ownerMonthlyHours : nil
         return Section {
-            SliderRow(title: "단가·매출", value: $revenueDelta, range: -20...30, unit: "%")
-            SliderRow(title: materialNode?.name ?? "재료", value: $materialDelta, range: -30...30, unit: "%")
-            SliderRow(title: "인건비", value: $laborDelta, range: -2_000_000...2_000_000, step: 100_000, unit: "원", money: true)
-            ValueRow("사장님 월급", KRW.short(pay), tint: pay >= store.targetMonthlyPay ? .green : nil)
+            SliderRow(title: String(localized: "단가·매출"), value: $revenueDelta, range: -20...30, unit: "%")
+            SliderRow(title: materialNode?.name ?? L("재료"), value: $materialDelta, range: -30...30, unit: "%")
+            SliderRow(title: String(localized: "인건비"), value: $laborDelta, range: -2_000_000...2_000_000, step: 100_000, unit: KRW.unit, money: true)
+            ValueRow(String(localized: "사장님 월급"), KRW.short(pay), tint: pay >= store.targetMonthlyPay ? .green : nil)
             if let h = hourly {
-                ValueRow("시급", KRW.full(h), tint: h >= BusinessStore.minimumWage ? .green : .red)
+                ValueRow(String(localized: "시급"), KRW.full(h), tint: h >= BusinessStore.minimumWage ? .green : .red)
             }
             if revenueDelta != 0 || materialDelta != 0 || laborDelta != 0 {
                 Button("원래대로") { revenueDelta = 0; materialDelta = 0; laborDelta = 0 }
@@ -244,11 +244,14 @@ struct SummaryView: View {
 
 /// 섹션 아래 설명 글. 본문 크기를 유지하고 잘리지 않게 줄바꿈한다.
 struct FooterText: View {
-    let text: String
-    init(_ text: String) { self.text = text }
+    let text: Text
+    /// 글자 그대로 쓴 문구는 화면 언어로 옮겨 보인다.
+    init(_ key: LocalizedStringKey) { text = Text(key) }
+    /// 이미 옮긴 글(`String(localized:)` · 업종 안내 등).
+    @_disfavoredOverload init(_ string: String) { text = Text(string) }
 
     var body: some View {
-        Text(text)
+        text
             .font(.body)
             .fixedSize(horizontal: false, vertical: true)
     }
@@ -309,7 +312,7 @@ struct SliderRow: View {
 struct MoneyRow: View {
     let title: String
     @Binding var value: Double
-    var unit: String = "원"
+    var unit: String = KRW.unit
     var onCommit: () -> Void = {}
 
     var body: some View {
@@ -326,7 +329,7 @@ struct MoneyRow: View {
             }
             Spacer(minLength: 0)
             MoneyField(value: $value, unit: unit, onCommit: onCommit)
-                .frame(width: unit == "원" ? 150 : 190)
+                .frame(width: unit == KRW.unit ? 150 : 190)
         }
     }
 }
@@ -335,7 +338,7 @@ struct MoneyRow: View {
 struct MoneyField: View {
     @Binding var value: Double
     /// 숫자 뒤에 붙는 단위. 하루·1년·목돈으로 적는 항목은 단위가 달라진다.
-    var unit: String = "원"
+    var unit: String = KRW.unit
     var onCommit: () -> Void = {}
     @State private var text = ""
     @FocusState private var focused: Bool

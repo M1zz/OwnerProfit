@@ -17,6 +17,9 @@
 		A6070B9CF28E71610AA267AE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 59DAA59D477A91E75E0468AF /* Assets.xcassets */; };
 		CF5CFAD1B738AD036D6936C4 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65C5E3560250B72D07F48F62 /* Formatting.swift */; };
 		E1DCA4251CEDF18B489F5AB4 /* Industry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AB89E73F118D509E70F97EB /* Industry.swift */; };
+		D10C0A11B2C3D4E5F6071811 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D10C0A11B2C3D4E5F6071801 /* Localizable.xcstrings */; };
+		D10C0A11B2C3D4E5F6071812 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D10C0A11B2C3D4E5F6071802 /* InfoPlist.xcstrings */; };
+		D10C0A11B2C3D4E5F6071813 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D10C0A11B2C3D4E5F6071803 /* AppShortcuts.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +34,9 @@
 		DF73AB0B0100AD4F4BCFDBB2 /* OwnerProfitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnerProfitApp.swift; sourceTree = "<group>"; };
 		EB598995A799BFBF1F05D543 /* BusinessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusinessStore.swift; sourceTree = "<group>"; };
 		FE930DE1182D979D65C54991 /* OwnerProfit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OwnerProfit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		D10C0A11B2C3D4E5F6071801 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		D10C0A11B2C3D4E5F6071802 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		D10C0A11B2C3D4E5F6071803 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +58,9 @@
 				84CF25C76D64DAA0B536E4A0 /* Store */,
 				38DF21AEF4612506D6BE5CBE /* Views */,
 				59DAA59D477A91E75E0468AF /* Assets.xcassets */,
+				D10C0A11B2C3D4E5F6071801 /* Localizable.xcstrings */,
+				D10C0A11B2C3D4E5F6071802 /* InfoPlist.xcstrings */,
+				D10C0A11B2C3D4E5F6071803 /* AppShortcuts.xcstrings */,
 			);
 			path = OwnerProfit;
 			sourceTree = "<group>";
@@ -161,6 +170,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				A6070B9CF28E71610AA267AE /* Assets.xcassets in Resources */,
+				D10C0A11B2C3D4E5F6071811 /* Localizable.xcstrings in Resources */,
+				D10C0A11B2C3D4E5F6071812 /* InfoPlist.xcstrings in Resources */,
+				D10C0A11B2C3D4E5F6071813 /* AppShortcuts.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -211,6 +223,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -241,6 +254,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};

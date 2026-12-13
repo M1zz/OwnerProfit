@@ -1,5 +1,19 @@
 # 릴리즈 노트
 
+## 2026.50.4
+
+### 앱스토어 (한국어)
+
+영어로도 쓸 수 있어요
+Siri에게 이번 달 월급과 시급을 물어보세요
+한 달 매출과 비용을 말로 적을 수 있어요
+
+### App Store (English)
+
+Shop Check is now available in English
+Ask Siri for this month's pay and wage
+Enter monthly sales and costs with Siri
+
 ## 2026.50.3
 
 ### 앱스토어 (한국어)

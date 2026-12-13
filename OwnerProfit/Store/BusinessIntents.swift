@@ -11,18 +11,19 @@ struct CheckThisMonthIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<Int> & ProvidesDialog {
         let store = BusinessStore.shared
         let pay = store.ownerMonthlyPay
-        return .result(value: Int(pay.rounded()), dialog: "\(Self.summary(store))")
+        return .result(value: Int(pay.rounded()), dialog: IntentDialog(stringLiteral: Self.summary(store)))
     }
 
     @MainActor
     static func summary(_ store: BusinessStore) -> String {
         if store.revenue.total == 0 && store.cost.total == 0 {
-            return "아직 매출과 비용이 비어 있어요. 한 달 매출부터 적어 주세요."
+            return String(localized: "아직 매출과 비용이 비어 있어요. 한 달 매출부터 적어 주세요.")
         }
-        var text = "이번 달 사장님 월급은 \(KRW.short(store.ownerMonthlyPay))이에요."
+        var text = String(localized: "이번 달 사장님 월급은 \(KRW.short(store.ownerMonthlyPay))이에요.")
         if let w = store.ownerHourlyWage {
-            let compare = w < BusinessStore.minimumWage ? "최저임금보다 낮아요" : "최저임금보다 높아요"
-            text += " 시급으로는 \(KRW.full(w)), \(compare)."
+            text += " " + (w < BusinessStore.minimumWage
+                ? String(localized: "시급으로는 \(KRW.full(w)), 최저임금보다 낮아요.")
+                : String(localized: "시급으로는 \(KRW.full(w)), 최저임금보다 높아요."))
         }
         return text
     }
@@ -45,8 +46,8 @@ struct SetMonthlyRevenueIntent: AppIntent {
         let store = BusinessStore.shared
         store.setTopAmount(store.revenue.id, Double(max(amount, 0)))
         store.refreshEstimates()
-        let text = "한 달 매출을 \(KRW.short(Double(amount)))으로 적었어요. " + CheckThisMonthIntent.summary(store)
-        return .result(dialog: "\(text)")
+        let text = String(localized: "한 달 매출을 \(KRW.short(Double(amount)))으로 적었어요.") + " " + CheckThisMonthIntent.summary(store)
+        return .result(dialog: IntentDialog(stringLiteral: text))
     }
 }
 
@@ -66,8 +67,8 @@ struct SetMonthlyCostIntent: AppIntent {
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let store = BusinessStore.shared
         store.setTopAmount(store.cost.id, Double(max(amount, 0)))
-        let text = "한 달 비용을 \(KRW.short(Double(amount)))으로 적었어요. " + CheckThisMonthIntent.summary(store)
-        return .result(dialog: "\(text)")
+        let text = String(localized: "한 달 비용을 \(KRW.short(Double(amount)))으로 적었어요.") + " " + CheckThisMonthIntent.summary(store)
+        return .result(dialog: IntentDialog(stringLiteral: text))
     }
 }
 

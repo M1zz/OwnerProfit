@@ -1,0 +1,94 @@
+{
+  "sourceLanguage" : "ko",
+  "strings" : {
+    "${applicationName} 이번 달 내 시급" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's my hourly pay this month in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} 이번 달 내 월급" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What's my pay this month in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName} 점검 결과 알려 줘" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show my ${applicationName} results"
+          }
+        }
+      }
+    },
+    "${applicationName}에 매출 적기" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log sales in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에 비용 적기" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Log costs in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에 한 달 매출 적어 줘" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter monthly sales in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에 한 달 비용 적어 줘" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter monthly costs in ${applicationName}"
+          }
+        }
+      }
+    },
+    "${applicationName}에서 이번 달 점검" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check this month in ${applicationName}"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

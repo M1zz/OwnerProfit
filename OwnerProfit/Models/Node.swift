@@ -119,29 +119,29 @@ enum AmountPeriod: String, Codable, CaseIterable, Identifiable {
 
     var label: String {
         switch self {
-        case .daily: "하루"
-        case .monthly: "한 달"
-        case .yearly: "1년"
-        case .oneTime: "한 번에"
+        case .daily: String(localized: "하루")
+        case .monthly: String(localized: "한 달")
+        case .yearly: String(localized: "1년")
+        case .oneTime: String(localized: "한 번에")
         }
     }
 
     var inputTitle: String {
         switch self {
-        case .daily: "하루 금액"
-        case .monthly: "한 달 금액"
-        case .yearly: "1년 금액"
-        case .oneTime: "한 번에 낸 총액"
+        case .daily: String(localized: "하루 금액")
+        case .monthly: String(localized: "한 달 금액")
+        case .yearly: String(localized: "1년 금액")
+        case .oneTime: String(localized: "한 번에 낸 총액")
         }
     }
 
     /// 입력칸 뒤에 붙는 단위.
     var unit: String {
         switch self {
-        case .daily: "원/일"
-        case .monthly: "원"
-        case .yearly: "원/년"
-        case .oneTime: "원 목돈"
+        case .daily: String(localized: "원/일")
+        case .monthly: KRW.unit
+        case .yearly: String(localized: "원/년")
+        case .oneTime: String(localized: "원 목돈")
         }
     }
 
@@ -175,10 +175,10 @@ enum FillState {
 
     var label: String {
         switch self {
-        case .empty: "아직 비어 있음"
-        case .estimated: "업종 평균으로 추정"
-        case .filled: "채움"
-        case .partial: "일부만 채움"
+        case .empty: String(localized: "아직 비어 있음")
+        case .estimated: String(localized: "업종 평균으로 추정")
+        case .filled: String(localized: "채움")
+        case .partial: String(localized: "일부만 채움")
         }
     }
 }

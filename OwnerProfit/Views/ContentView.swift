@@ -24,13 +24,14 @@ struct ContentView: View {
     }
 
     #if DEBUG
-    /// 스크린샷용 실행 인자 `-ScreenshotScene 목록` 또는 `-ScreenshotScene <항목 이름>` 으로 처음 화면을 고른다.
+    /// 스크린샷용 실행 인자 `-ScreenshotScene 목록` 또는 `-ScreenshotScene <항목 이름 또는 키>` 으로 처음 화면을 고른다.
+    /// 키(한국어)로도 찾으므로 어느 언어 화면이든 같은 장면 이름으로 찍는다.
     private func applyScreenshotScene() {
         guard let scene = UserDefaults.standard.string(forKey: "ScreenshotScene") else { return }
         if scene == "목록" {
             selection = nil
-        } else if let node = store.revenue.find(where: { $0.name == scene })
-                    ?? store.cost.find(where: { $0.name == scene }) {
+        } else if let node = store.revenue.find(where: { $0.name == scene || $0.role == scene })
+                    ?? store.cost.find(where: { $0.name == scene || $0.role == scene }) {
             selection = .node(node.id)
         }
     }
@@ -195,7 +196,7 @@ struct NodeRow: View {
                         Image(systemName: "calendar")
                             .imageScale(.small)
                             .foregroundStyle(.secondary)
-                            .accessibilityLabel("\(node.effectivePeriod.label) 단위로 적음")
+                            .accessibilityLabel(Text("\(node.effectivePeriod.label) 단위로 적음"))
                     }
                 }
                 if !node.isLeaf, node.unclassified > 0 {
