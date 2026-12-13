@@ -74,6 +74,78 @@ https://m1zz.github.io/OwnerProfit/privacy.html
 
 https://m1zz.github.io/OwnerProfit/
 
+## English (en-US)
+
+### 이름
+
+Shop Check: Owner Pay & Profit
+
+### 부제
+
+See real profit and hourly pay
+
+### 키워드
+
+small business,margin,cost,restaurant,cafe,store,expense,break even,salary,wage,income,net,boss
+
+### 프로모션 텍스트
+
+Big sales, nothing left in the bank? Rough in a month of sales and costs, then break them down. See what you really take home, and your hourly pay next to minimum wage.
+
+### 설명
+
+Sales are not profit. Shop Check breaks down a month of sales and costs to show what you, the owner, actually take home and what that works out to per hour.
+
+You do not need exact numbers. Start with a rough guess and fill in what you know.
+
+This is not a bookkeeping app. It is a once-a-month check on whether your business is doing okay.
+
+Start with rough totals
+Enter a month of sales and a month of costs first. Worry about accuracy later.
+
+Tap to see inside
+Sales split into dine-in, delivery and takeout. Costs split into ingredients, staff, rent, fees, taxes and other. Tap any item to break it down further. Suggested items match your type of business, and you can rename them or add your own.
+
+Known and unknown money
+Any part of a total you have not explained yet shows up separately as unknown. Unexplained spending is where money leaks.
+
+Start without knowing everything
+Not sure about ingredient costs or fees? Fill them with averages for your business type: food service, cafes and desserts, retail and convenience stores, beauty and nails, or tutoring and education. Average-based items are marked with a question mark, and results show a range.
+
+Your pay and hourly wage
+See how much you take home each month from net profit, and your hourly wage based on the hours and days you work, shown next to the minimum wage. It also shows what your own hours would cost at minimum wage, and what is left for the business after that.
+
+Gut feeling versus the math
+Write down what you think you take home, and see how far it is from the calculated amount.
+
+Things to double check
+Get a nudge when your own labor is zero, nothing is set aside for taxes, or delivery sales have no fees.
+
+What if
+Raise prices, cut ingredient costs or change staffing and see your pay and hourly wage move right away.
+
+Delivery fee suggestions
+Split sales into dine-in and delivery to get suggested fees based on delivery sales.
+
+Your numbers stay on this device
+No account, no sign-in. Everything you enter stays on the device and is never sent anywhere.
+
+Works on iPhone and iPad. On iPad, the list and results sit side by side.
+
+The app is in Korean, and averages and the minimum wage follow Korean standards. Business averages are rough starting points, and the calculations are not tax or accounting advice.
+
+### 지원 URL
+
+https://m1zz.github.io/OwnerProfit/support.html
+
+### 개인정보처리방침 URL
+
+https://m1zz.github.io/OwnerProfit/privacy.html
+
+### 마케팅 URL
+
+https://m1zz.github.io/OwnerProfit/
+
 ## 심사 메모
 
 No account or sign-in is required. The app works fully offline and stores everything on the device only.
