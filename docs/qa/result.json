@@ -1,0 +1,263 @@
+{
+  "date": "2026-12-16",
+  "commit": "b3c5cb0",
+  "verdict": "fail",
+  "passed": 20,
+  "failed": 2,
+  "bugs": [
+    {
+      "id": "BUG-1",
+      "title": "숫자 입력 키패드를 닫을 수 없어 화면 아래 절반이 가려진다",
+      "severity": "high",
+      "locale": "ko,en-US",
+      "test": "QAHelpers/dismissKeyboard"
+    },
+    {
+      "id": "BUG-2",
+      "title": "영어 상세 화면 금액 칸이 '10,000,... KRW' 로 잘린다",
+      "severity": "medium",
+      "locale": "en-US",
+      "test": "QALocaleEnTests/test_en_tour"
+    }
+  ],
+  "notChecked": [
+    "원하는 월급·근무시간이 강제 종료 후 남는지(시험 입력 문제)",
+    "Siri 음성으로 묻기·적기, 단축어 앱 안 실행",
+    "iPad 나란히 보기"
+  ],
+  "suspects": [
+    {
+      "id": "SUS-1",
+      "title": "업종 평균 범위가 '400만 원 ~ 400만 원' 으로 양끝이 같다",
+      "severity": "low",
+      "locale": "ko",
+      "test": "QACoreTests/test03_industryAverageFill"
+    },
+    {
+      "id": "SUS-2",
+      "title": "감과 계산 차이 25%(100만)에 '거의 맞게 알고 계시네요'",
+      "severity": "low",
+      "locale": "ko",
+      "test": "QACoreTests/test06_gutVsMath"
+    },
+    {
+      "id": "SUS-3",
+      "title": "아이폰 첫 실행이 목록이 아닌 점검 결과 화면부터 열린다",
+      "severity": "low",
+      "locale": "ko",
+      "test": ""
+    },
+    {
+      "id": "SUS-4",
+      "title": "아무것도 안 적어도 '사람'이 일부만 채움으로 보인다(사장님 본인 0원이 채움)",
+      "severity": "low",
+      "locale": "ko",
+      "test": ""
+    }
+  ],
+  "device": "iPhone 16 Plus (실기기)",
+  "locales": [
+    "ko",
+    "en-US"
+  ],
+  "failures": [
+    {
+      "feature": "숫자 입력",
+      "what": "숫자를 적은 뒤 키보드를 내릴 방법이 없어 결과를 가린다",
+      "test": "QAHelpers/dismissKeyboard",
+      "locale": "ko"
+    },
+    {
+      "feature": "영어 금액 칸",
+      "what": "Sales 상세에서 1,000만 원이 '10,000,... KRW' 로 잘린다",
+      "test": "QALocaleEnTests/test_en_tour",
+      "locale": "en-US"
+    }
+  ],
+  "checks": [
+    {
+      "area": "핵심 기능",
+      "feature": "전체 금액으로 월급과 시급 보기",
+      "what": "매출 1,000만·비용 600만을 적으니 월급 400만 원, 시급 15,385원, 최저임금 10,320원이 보였다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test01_totalsGiveOwnerPayAndHourly"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "아는 금액과 모르는 금액",
+      "what": "비용 안 재료에 200만을 적으니 목록의 모르는 비용이 600만에서 400만으로 줄었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test02_unknownCostShrinksWhenSplit"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "업종 평균으로 채우기",
+      "what": "재료에서 업종 평균을 누르니 350만 원과 '업종 평균으로 추정' 표시, 결과에 범위가 나왔다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test03_industryAverageFill"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "배달 수수료 제안",
+      "what": "매출을 쪼개 배달 400만을 적으니 수수료 화면에 제안이 보였다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test04_deliverySplitSuggestsFee"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "항목 직접 추가",
+      "what": "기타 안에 이름을 직접 적어 더한 항목이 다시 열어도 있었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test05_customItem"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "감과 계산의 차이",
+      "what": "감으로 500만을 적으니 '감 vs 계산' 에 차이 100만 원이 보였다(화면 기록으로 확인)",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test06_gutVsMath"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "짚고 넘어갈 것",
+      "what": "사장님 인건비 0원·세금 적립 0원·재료 모름 경고가 보였다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test07_nudges"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "이러면 어떻게 될까",
+      "what": "단가 슬라이더를 올리니 월급·시급이 바로 바뀌었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test08_whatIf"
+    },
+    {
+      "area": "핵심 기능",
+      "feature": "근무시간과 시급",
+      "what": "하루 근무시간을 늘리니 목록의 시급이 바뀌었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QACoreTests/test09_ownerHoursChangeWage"
+    },
+    {
+      "area": "저장",
+      "feature": "매출·비용·업종 저장",
+      "what": "적고 업종을 카페로 바꾼 뒤 강제 종료하고 다시 켜도 매출·비용·시급·업종이 그대로였다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAPersistTests/test01_numbersAndSettingsSurviveKill"
+    },
+    {
+      "area": "저장",
+      "feature": "원하는 월급·근무시간 저장",
+      "what": "값이 든 칸을 시험이 다시 적다 숫자가 섞여 확인하지 못했다",
+      "result": "skip",
+      "locale": "",
+      "test": "QAPersistTests/test01_numbersAndSettingsSurviveKill"
+    },
+    {
+      "area": "저장",
+      "feature": "항목 추가·삭제 저장",
+      "what": "항목 두 개를 더하고 하나를 지운 뒤 강제 종료해도 남긴 것만 있었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAPersistTests/test02_addedRenamedDeletedItemsSurviveKill"
+    },
+    {
+      "area": "저장",
+      "feature": "모두 지우기",
+      "what": "모두 지우기 후 강제 종료하고 다시 켜도 비어 있었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAPersistTests/test03_resetSurvivesKill"
+    },
+    {
+      "area": "다국어",
+      "feature": "한국어 주요 화면",
+      "what": "목록·결과·상세·쪼개기·사장님 본인·더 보기를 돌며 키 노출·멈춤이 없었다",
+      "result": "pass",
+      "locale": "ko",
+      "test": "QALocaleKoTests/test_ko_tour"
+    },
+    {
+      "area": "다국어",
+      "feature": "영어 주요 화면",
+      "what": "같은 화면을 영어로 돌며 한글 섞임·키 노출·멈춤이 없었다",
+      "result": "pass",
+      "locale": "en-US",
+      "test": "QALocaleEnTests/test_en_tour"
+    },
+    {
+      "area": "다국어",
+      "feature": "영어 금액 칸",
+      "what": "Sales 상세의 Monthly amount 가 '10,000,... KRW' 로 잘렸다",
+      "result": "fail",
+      "locale": "en-US",
+      "test": "QALocaleEnTests/test_en_tour"
+    },
+    {
+      "area": "버튼",
+      "feature": "적는 단위",
+      "what": "적는 단위를 하루로 바꿔 30만을 적으니 한 달 금액으로 바꿔 보였다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAButtonTests/test01_inputUnitConvertsToMonth"
+    },
+    {
+      "area": "버튼",
+      "feature": "다음 빈 항목",
+      "what": "다음 빈 항목을 누르니 그 항목 화면으로 갔고 돌아갈 길이 있었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAButtonTests/test02_nextEmptyItemNavigates"
+    },
+    {
+      "area": "버튼",
+      "feature": "최저임금을 내 인건비로",
+      "what": "'이 금액을 내 인건비로 넣기' 를 누르니 사장님 본인이 268만 원이 됐다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAButtonTests/test03_putMinimumWageAsOwnerPay"
+    },
+    {
+      "area": "버튼",
+      "feature": "Siri와 단축어 화면",
+      "what": "단축어 버튼을 누르니 앱 안에서 화면이 열리고 돌아갈 수 있었다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAButtonTests/test04_shortcutsButtonOpensAndReturns"
+    },
+    {
+      "area": "버튼",
+      "feature": "항목 이름 바꾸기",
+      "what": "자리의 이름을 바꾸니 목록에 바뀐 이름이 보였다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAButtonTests/test05_renameItem"
+    },
+    {
+      "area": "버튼",
+      "feature": "모두 지우기 확인",
+      "what": "처음부터 다시를 누르니 지우기 전에 확인을 묻고 바깥을 누르면 닫혔다",
+      "result": "pass",
+      "locale": "",
+      "test": "QAButtonTests/test06_resetAsksConfirmation"
+    },
+    {
+      "area": "버튼",
+      "feature": "숫자 키보드 닫기",
+      "what": "숫자를 적은 뒤 완료 버튼이 없고 빈 곳 누르기·끌기로도 키보드가 내려가지 않았다",
+      "result": "fail",
+      "locale": "ko",
+      "test": "QAHelpers/dismissKeyboard"
+    }
+  ]
+}
