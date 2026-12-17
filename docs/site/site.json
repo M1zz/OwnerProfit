@@ -1,0 +1,39 @@
+{
+  "name": {
+    "en": "Shop Check",
+    "ko": "내 장사 점검"
+  },
+  "url": "https://m1zz.github.io/OwnerProfit/",
+  "appStoreId": "6843874174",
+  "email": "leeo@kakao.com",
+  "copyright": "Shop Check",
+  "year": 2026,
+  "color": {
+    "light": "#127A55",
+    "dark": "#3CC492",
+    "darkBg": "#0a0d0f"
+  },
+  "shots": [
+    "01-result",
+    "02-list",
+    "03-cost",
+    "04-owner"
+  ],
+  "shotsFrom": "raw",
+  "shotsFallback": "en/iphone",
+  "frame": "phone",
+  "locales": [
+    {
+      "code": "en",
+      "path": "en/",
+      "shots": "en/iphone",
+      "name": "English"
+    },
+    {
+      "code": "ko",
+      "path": "",
+      "shots": "iphone",
+      "name": "한국어"
+    }
+  ]
+}

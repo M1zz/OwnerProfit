@@ -1,0 +1,85 @@
+{
+  "title": "Shop Check: what you, the owner, really take home",
+  "description": "Break a month of sales and costs down and see what you really take home, and what that works out to per hour. Rough numbers are enough.",
+  "hero": {
+    "headline": "Sales are not profit.\nSee what you really earn.",
+    "lead": "Start with a rough month of sales and costs. Shop Check breaks it down into your real monthly pay and your hourly wage, next to the minimum wage.",
+    "cta": "Get it free on the App Store",
+    "note": "Built for shops in Korea: amounts are in won. The App Store version is in Korean for now, and English comes with the next update."
+  },
+  "problem": {
+    "title": "Busy all month, nothing left in the bank?",
+    "text": "Sales look big until ingredients, staff, rent, delivery fees and taxes come out. Shop Check is not a bookkeeping app. It is a once-a-month check on whether your business is doing okay."
+  },
+  "features": [
+    {
+      "title": "Tap a total to see inside",
+      "text": "Sales split into dine-in, delivery and takeout. Costs split into food, staff, rent, fees and taxes. Tap any item to break it down further, and rename it the way you say it in your shop.",
+      "shot": "02-list"
+    },
+    {
+      "title": "Unknown money gets its own line",
+      "text": "Any part of a total you have not explained yet shows up as unknown. Unexplained spending is where money leaks.\nNot sure about a number? Fill it with the average for your type of business and the result shows a range.",
+      "shot": "03-cost"
+    },
+    {
+      "title": "Your own hours count too",
+      "text": "Enter the hours you work and see your hourly wage. You also see what your labor would cost at minimum wage, and what is left for the business after that.",
+      "shot": "04-owner"
+    }
+  ],
+  "steps": {
+    "title": "Three steps to start",
+    "items": [
+      {
+        "title": "Enter rough totals",
+        "text": "One month of sales, one month of costs. Accuracy comes later."
+      },
+      {
+        "title": "Break down what you know",
+        "text": "Tap an item and split it. Leave the rest as unknown."
+      },
+      {
+        "title": "Try a change",
+        "text": "Raise prices or cut food costs and watch your pay move right away."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Do I need exact numbers?",
+        "a": "No. Start with a guess and fill in what you know. Items filled with averages are marked with a question mark."
+      },
+      {
+        "q": "Where do my numbers go?",
+        "a": "Nowhere. There is no account, and everything you enter stays on your device."
+      },
+      {
+        "q": "Is this tax advice?",
+        "a": "No. Averages are rough starting points, and the results are not tax or accounting advice."
+      },
+      {
+        "q": "Does it work on iPad?",
+        "a": "Yes. On iPad, the list and the results sit side by side."
+      }
+    ]
+  },
+  "closing": {
+    "headline": "Check this month\nin a few minutes",
+    "cta": "Get it free on the App Store"
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "languages": "Language",
+    "privacy": "Privacy Policy",
+    "contact": "Questions or ideas? Email {email}.",
+    "links": [
+      [
+        "Support",
+        "support.html"
+      ]
+    ]
+  }
+}

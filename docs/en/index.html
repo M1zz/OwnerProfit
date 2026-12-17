@@ -1,59 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop Check — Owner Pay &amp; Profit</title>
-<meta name="description" content="Rough in a month of sales and costs, then break them down to see what you, the owner, really take home and your hourly pay.">
-<link rel="canonical" href="https://m1zz.github.io/OwnerProfit/en/">
-<link rel="alternate" hreflang="ko" href="https://m1zz.github.io/OwnerProfit/">
-<link rel="alternate" hreflang="en" href="https://m1zz.github.io/OwnerProfit/en/">
-<link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/OwnerProfit/">
-<link rel="stylesheet" href="../site.css">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Shop Check — Owner Pay &amp; Profit">
-<meta property="og:description" content="Rough in a month of sales and costs, then break them down to see what you, the owner, really take home and your hourly pay.">
-<meta property="og:url" content="https://m1zz.github.io/OwnerProfit/en/">
-<meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/90/7b/7f/907b7f0d-8ae5-c3d9-a5b7-704d1f5533b9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="apple-itunes-app" content="app-id=6843874174">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop Check: what you, the owner, really take home</title>
+  <meta name="description" content="Break a month of sales and costs down and see what you really take home, and what that works out to per hour. Rough numbers are enough.">
+  <meta name="theme-color" content="#127A55" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a0d0f" media="(prefers-color-scheme: dark)">
+  <meta name="apple-itunes-app" content="app-id=6843874174">
+  <link rel="canonical" href="https://m1zz.github.io/OwnerProfit/en/">
+  <link rel="alternate" hreflang="en" href="https://m1zz.github.io/OwnerProfit/en/">
+  <link rel="alternate" hreflang="ko" href="https://m1zz.github.io/OwnerProfit/ko/">
+  <link rel="alternate" hreflang="x-default" href="https://m1zz.github.io/OwnerProfit/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shop Check: what you, the owner, really take home">
+  <meta property="og:description" content="Break a month of sales and costs down and see what you really take home, and what that works out to per hour. Rough numbers are enough.">
+  <meta property="og:url" content="https://m1zz.github.io/OwnerProfit/en/">
+  <meta property="og:image" content="https://m1zz.github.io/OwnerProfit/img/en/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../icon.png">
+  <link rel="apple-touch-icon" href="../icon.png">
+  <link rel="stylesheet" href="../sitegen.css">
+  <style>:root{--accent:#127A55}@media (prefers-color-scheme:dark){:root{--accent:#3CC492}}</style>
+  <script>document.documentElement.classList.add("js")</script>
 <!-- seo:app -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "내 장사 점검: 사장님 월급 계산기", "description": "Rough in a month of sales and costs, then break them down to see what you, the owner, really take home and your hourly pay.", "url": "https://m1zz.github.io/OwnerProfit/en/", "inLanguage": "en", "operatingSystem": "iOS", "applicationCategory": "BusinessApplication", "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/90/7b/7f/907b7f0d-8ae5-c3d9-a5b7-704d1f5533b9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg", "downloadUrl": "https://apps.apple.com/us/app/%EB%82%B4-%EC%9E%A5%EC%82%AC-%EC%A0%90%EA%B2%80-%EC%82%AC%EC%9E%A5%EB%8B%98-%EC%9B%94%EA%B8%89-%EA%B3%84%EC%82%B0%EA%B8%B0/id6843874174", "author": {"@type": "Person", "name": "hyunho lee"}, "offers": {"@type": "Offer", "price": 0.0, "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "내 장사 점검: 사장님 월급 계산기", "description": "Break a month of sales and costs down and see what you really take home, and what that works out to per hour. Rough numbers are enough.", "url": "https://m1zz.github.io/OwnerProfit/en/", "inLanguage": "en", "operatingSystem": "iOS", "applicationCategory": "BusinessApplication", "image": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/90/7b/7f/907b7f0d-8ae5-c3d9-a5b7-704d1f5533b9/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg", "downloadUrl": "https://apps.apple.com/us/app/%EB%82%B4-%EC%9E%A5%EC%82%AC-%EC%A0%90%EA%B2%80-%EC%82%AC%EC%9E%A5%EB%8B%98-%EC%9B%94%EA%B8%89-%EA%B3%84%EC%82%B0%EA%B8%B0/id6843874174", "author": {"@type": "Person", "name": "hyunho lee"}, "offers": {"@type": "Offer", "price": 0.0, "priceCurrency": "USD"}}</script>
 <!-- /seo:app -->
 </head>
 <body>
-<div class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar">
+    <a class="brand" href="../en/"><img src="../icon.png" alt="" width="32" height="32">Shop Check</a>
+    <a class="lang-link" href="#languages">Language</a>
+  </header>
 
-  <h1>Shop Check</h1>
-  <p class="sub">See real profit and hourly pay</p>
+  <main id="main">
+    <section class="hero">
+      <div class="copy">
+        <h1>Sales are not profit.<br>See what you really earn.</h1>
+        <p class="lead">Start with a rough month of sales and costs. Shop Check breaks it down into your real monthly pay and your hourly wage, next to the minimum wage.</p>
+        <div class="actions"><a class="cta" href="https://apps.apple.com/app/id6843874174?pt=121139664&ct=web-landing">Get it free on the App Store</a></div>
+        <p class="muted small">Built for shops in Korea: amounts are in won. The App Store version is in Korean for now, and English comes with the next update.</p>
+      </div>
+      <div class="phone"><img src="../img/en/01-result.jpg" alt="Sales are not profit. See what you really earn." width="600" height="1303" decoding="async"></div>
+    </section>
 
-  <p class="card">
-    <strong>Sales are not profit.</strong>
-    Rough in a month of sales and costs, then break them down one by one.
-    You'll see what you actually take home each month, and your hourly pay next to the minimum wage.
-  </p>
 
-  <h2>How it works</h2>
-  <ul>
-    <li>Start with a rough month of sales and costs</li>
-    <li>Break costs down into food costs, staff, rent and utilities, fees and taxes</li>
-    <li>See known and unknown money side by side</li>
-    <li>Fill in what you don't know with averages for your business type</li>
-    <li>Change prices or food costs and watch your pay move right away</li>
-  </ul>
 
-  <h2>Good to know</h2>
-  <p>Amounts are in Korean won (₩). Business averages and the minimum wage follow Korean standards. The calculations are rough self-check figures, not tax or accounting advice.</p>
+    <section class="problem reveal">
+      <h2>Busy all month, nothing left in the bank?</h2>
+      <p>Sales look big until ingredients, staff, rent, delivery fees and taxes come out. Shop Check is not a bookkeeping app. It is a once-a-month check on whether your business is doing okay.</p>
+    </section>
 
-  <h2>Your numbers stay on your device</h2>
-  <p>No account, no server. The numbers you enter never leave this device.</p>
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>Tap a total to see inside</h2>
+        <p>Sales split into dine-in, delivery and takeout. Costs split into food, staff, rent, fees and taxes. Tap any item to break it down further, and rename it the way you say it in your shop.</p>
+      </div>
+      <div class="phone"><img src="../img/en/02-list.jpg" alt="Tap a total to see inside" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>Unknown money gets its own line</h2>
+        <p>Any part of a total you have not explained yet shows up as unknown. Unexplained spending is where money leaks.<br>Not sure about a number? Fill it with the average for your type of business and the result shows a range.</p>
+      </div>
+      <div class="phone"><img src="../img/en/03-cost.jpg" alt="Unknown money gets its own line" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="feature reveal">
+      <div class="copy">
+        <h2>Your own hours count too</h2>
+        <p>Enter the hours you work and see your hourly wage. You also see what your labor would cost at minimum wage, and what is left for the business after that.</p>
+      </div>
+      <div class="phone"><img src="../img/en/04-owner.jpg" alt="Your own hours count too" width="600" height="1303" loading="lazy" decoding="async"></div>
+    </section>
+
+    <section class="reveal">
+      <h2>Three steps to start</h2>
+      <ol class="steps"><li class="card"><span class="n">1</span><h3>Enter rough totals</h3><p>One month of sales, one month of costs. Accuracy comes later.</p></li>
+<li class="card"><span class="n">2</span><h3>Break down what you know</h3><p>Tap an item and split it. Leave the rest as unknown.</p></li>
+<li class="card"><span class="n">3</span><h3>Try a change</h3><p>Raise prices or cut food costs and watch your pay move right away.</p></li></ol>
+    </section>
+
+
+
+
+    <section class="reveal" id="faq">
+      <h2>Questions</h2>
+      <div class="faq"><details><summary>Do I need exact numbers?</summary><p>No. Start with a guess and fill in what you know. Items filled with averages are marked with a question mark.</p></details>
+<details><summary>Where do my numbers go?</summary><p>Nowhere. There is no account, and everything you enter stays on your device.</p></details>
+<details><summary>Is this tax advice?</summary><p>No. Averages are rough starting points, and the results are not tax or accounting advice.</p></details>
+<details><summary>Does it work on iPad?</summary><p>Yes. On iPad, the list and the results sit side by side.</p></details></div>
+      <p class="contact">Questions or ideas? Email <a href="mailto:leeo@kakao.com">leeo@kakao.com</a>.</p>
+    </section>
+
+    <section class="closing reveal">
+      <h2>Check this month<br>in a few minutes</h2>
+      <a class="cta" href="https://apps.apple.com/app/id6843874174?pt=121139664&ct=web-landing">Get it free on the App Store</a>
+    </section>
+  </main>
 
   <footer>
-    <a href="support.html">Support</a>
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="../index.html" hreflang="ko" lang="ko">한국어</a>
+    <nav id="languages" class="langs" aria-label="Language"><a href="../en/" hreflang="en" lang="en" aria-current="page">English</a>
+<a href="../ko/" hreflang="ko" lang="ko">한국어</a></nav>
+    <p><a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a> · <a href="mailto:leeo@kakao.com">leeo@kakao.com</a> · © 2026 Shop Check</p>
   </footer>
 
-</div>
+  <script>
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target) }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+    document.querySelectorAll(".langs a").forEach(a => a.addEventListener("click", () => {
+      try { localStorage.setItem("sitegen-lang", a.hreflang) } catch (e) {}
+    }));
+  </script>
 </body>
 </html>
