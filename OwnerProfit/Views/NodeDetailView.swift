@@ -274,7 +274,6 @@ struct NodeDetailView: View {
             ), unit: child.effectivePeriod.unit) {
                 if child.kind == .revenue { store.refreshEstimates() }
             }
-            .frame(width: child.effectivePeriod == .monthly ? 150 : 190)
         }
     }
 

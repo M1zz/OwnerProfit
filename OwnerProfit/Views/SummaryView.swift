@@ -329,7 +329,6 @@ struct MoneyRow: View {
             }
             Spacer(minLength: 0)
             MoneyField(value: $value, unit: unit, onCommit: onCommit)
-                .frame(width: unit == KRW.unit ? 150 : 190)
         }
     }
 }
@@ -342,6 +341,8 @@ struct MoneyField: View {
     var onCommit: () -> Void = {}
     @State private var text = ""
     @FocusState private var focused: Bool
+    /// 숫자만의 너비. 단위 길이(원 · KRW · KRW/day)와 상관없이 십억 단위까지 다 보이게 글자 크기를 따라 커진다.
+    @ScaledMetric private var amountWidth = 124.0
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {
@@ -350,6 +351,16 @@ struct MoneyField: View {
                 .multilineTextAlignment(.trailing)
                 .monospacedDigit()
                 .focused($focused)
+                .frame(width: min(amountWidth, 150))
+                .toolbar {
+                    // 숫자 키패드에는 닫는 키가 없다. 지금 적는 칸만 '완료' 를 단다.
+                    if focused {
+                        ToolbarItemGroup(placement: .keyboard) {
+                            Spacer()
+                            Button("완료") { focused = false }
+                        }
+                    }
+                }
                 .onAppear { text = KRW.grouped(value) }
                 .onChange(of: value) { _, v in
                     if !focused { text = KRW.grouped(v) }
