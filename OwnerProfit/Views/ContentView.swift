@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var selection: Selection? = .summary
     @State private var columns: NavigationSplitViewVisibility = .all
     @State private var showReset = false
+    @State private var showReminder = false
 
     var body: some View {
         NavigationSplitView(columnVisibility: $columns) {
@@ -70,6 +71,9 @@ struct ContentView: View {
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
+                    Button { showReminder = true } label: {
+                        Label("점검 알림", systemImage: "bell")
+                    }
                     Button(role: .destructive) { showReset = true } label: {
                         Label("처음부터 다시", systemImage: "arrow.counterclockwise")
                     }
@@ -78,6 +82,7 @@ struct ContentView: View {
                 }
             }
         }
+        .sheet(isPresented: $showReminder) { ComebackReminderSheet() }
         .confirmationDialog("입력한 숫자를 모두 지울까요?", isPresented: $showReset, titleVisibility: .visible) {
             Button("모두 지우기", role: .destructive) {
                 store.reset()

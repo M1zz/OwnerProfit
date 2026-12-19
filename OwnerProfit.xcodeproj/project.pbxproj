@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		121F84C43E4E53460DDAD6CE /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9EBD3CB6A358436B5EAD8D /* SummaryView.swift */; };
 		2A24808AF0F98AD687D79474 /* BusinessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB598995A799BFBF1F05D543 /* BusinessStore.swift */; };
+		AD75D9C3E613378279B42E78 /* ComebackReminder.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3604E6E8B39F5729DB6DE23 /* ComebackReminder.swift */; };
 		4A7B2DC29694D0476E6268B4 /* Node.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AF3A80788D83A7E14953BFE /* Node.swift */; };
 		77593201FDD40F7C40B6B030 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68ABBBA3718C0BB762BCA03D /* ContentView.swift */; };
 		81C65AE2E6E8BAAE22A79875 /* OwnerProfitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF73AB0B0100AD4F4BCFDBB2 /* OwnerProfitApp.swift */; };
@@ -51,6 +52,7 @@
 		D10C0A11B2C3D4E5F6071803 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		DF73AB0B0100AD4F4BCFDBB2 /* OwnerProfitApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnerProfitApp.swift; sourceTree = "<group>"; };
 		EB598995A799BFBF1F05D543 /* BusinessStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusinessStore.swift; sourceTree = "<group>"; };
+		A3604E6E8B39F5729DB6DE23 /* ComebackReminder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComebackReminder.swift; sourceTree = "<group>"; };
 		FE930DE1182D979D65C54991 /* OwnerProfit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OwnerProfit.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -149,6 +151,7 @@
 			isa = PBXGroup;
 			children = (
 				EB598995A799BFBF1F05D543 /* BusinessStore.swift */,
+				A3604E6E8B39F5729DB6DE23 /* ComebackReminder.swift */,
 				C1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift */,
 			);
 			path = Store;
@@ -277,6 +280,7 @@
 				4A7B2DC29694D0476E6268B4 /* Node.swift in Sources */,
 				E1DCA4251CEDF18B489F5AB4 /* Industry.swift in Sources */,
 				2A24808AF0F98AD687D79474 /* BusinessStore.swift in Sources */,
+				AD75D9C3E613378279B42E78 /* ComebackReminder.swift in Sources */,
 				B1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift in Sources */,
 				CF5CFAD1B738AD036D6936C4 /* Formatting.swift in Sources */,
 				77593201FDD40F7C40B6B030 /* ContentView.swift in Sources */,

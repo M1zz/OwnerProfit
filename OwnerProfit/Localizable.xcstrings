@@ -4133,6 +4133,176 @@
           }
         }
       }
+    },
+    "시간" : {
+      "comment" : "Reminder time picker label",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "시간"
+          }
+        }
+      }
+    },
+    "알림이 꺼져 있어요. 설정에서 켜 주세요." : {
+      "comment" : "Shown when notification permission was denied; tapping opens the Settings app",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications are off. Turn them on in Settings."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림이 꺼져 있어요. 설정에서 켜 주세요."
+          }
+        }
+      }
+    },
+    "지난달 장사, 점검해 볼까요?" : {
+      "comment" : "Monthly notification title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to check last month"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난달 장사, 점검해 볼까요?"
+          }
+        }
+      }
+    },
+    "지금 장부로는 사장님 몫이 한 달 %@이에요. 지난달 실제 숫자로 맞춰 보세요." : {
+      "comment" : "Notification body; %@ is the owner's monthly take-home",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your books say you take home %@ a month. Update them with last month’s real numbers."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지금 장부로는 사장님 몫이 한 달 %@이에요. 지난달 실제 숫자로 맞춰 보세요."
+          }
+        }
+      }
+    },
+    "지난달 매출과 비용을 적으면 사장님 몫이 얼마인지 바로 보여요." : {
+      "comment" : "Notification body when nothing is entered",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter last month’s sales and costs to see what you really take home."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지난달 매출과 비용을 적으면 사장님 몫이 얼마인지 바로 보여요."
+          }
+        }
+      }
+    },
+    "매달 1일 점검 알림" : {
+      "comment" : "Settings toggle",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Monthly check-in on the 1st"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매달 1일 점검 알림"
+          }
+        }
+      }
+    },
+    "매달 1일, 지난달 숫자를 맞춰 볼 때를 알려 드려요." : {
+      "comment" : "Footer under the toggle",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the 1st of each month, we’ll remind you to update last month’s numbers."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "매달 1일, 지난달 숫자를 맞춰 볼 때를 알려 드려요."
+          }
+        }
+      }
+    },
+    "알림" : {
+      "comment" : "Sheet title",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reminders"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "알림"
+          }
+        }
+      }
+    },
+    "점검 알림" : {
+      "comment" : "Menu item opening reminder settings",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in Reminder"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "점검 알림"
+          }
+        }
+      }
+    },
+    "완료" : {
+      "comment" : "Done button",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
