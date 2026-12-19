@@ -15,6 +15,7 @@ struct OwnerProfitApp: App {
         WindowGroup {
             ContentView()
                 .environment(store)
+                .task { await TipJar.shared.start() }
                 // 알림 본문의 사장님 몫을 지금 장부로 다시 쓴다.
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .background { ComebackReminder.refresh() }
