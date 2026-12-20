@@ -151,14 +151,15 @@ struct SummaryView: View {
         let guess = store.ownerGuessPay ?? 0
         let calc = store.ownerMonthlyPay
         let gap = guess - calc
+        let isClose = abs(gap) <= abs(calc) * 0.1
         return Section {
             ValueRow(String(localized: "감으로는"), KRW.short(guess))
             ValueRow(String(localized: "계산하면"), KRW.short(calc))
-            ValueRow(String(localized: "차이"), KRW.short(gap), tint: abs(gap) > guess * 0.2 ? .red : .green)
+            ValueRow(String(localized: "차이"), KRW.short(gap), tint: isClose ? .green : .red)
         } header: {
             Text("감 vs 계산")
         } footer: {
-            FooterText(abs(gap) <= max(guess * 0.2, 100_000)
+            FooterText(isClose
                  ? String(localized: "거의 맞게 알고 계시네요.")
                  : gap > 0 ? String(localized: "생각보다 \(KRW.short(gap)) 적게 남습니다. 어디서 새는지 비용을 더 쪼개 보세요.")
                            : String(localized: "생각보다 \(KRW.short(-gap)) 더 남습니다. 빠뜨린 비용이 없는지 확인해 보세요."))

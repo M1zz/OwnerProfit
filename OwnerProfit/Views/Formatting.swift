@@ -63,7 +63,9 @@ enum KRW {
         String(format: "%.0f%%", r * 100)
     }
 
+    /// 화면에 같은 금액으로 읽히면 하나만 적는다.
     static func range(_ r: ClosedRange<Double>) -> String {
-        "\(short(r.lowerBound)) ~ \(short(r.upperBound))"
+        let low = short(r.lowerBound), high = short(r.upperBound)
+        return low == high ? low : "\(low) ~ \(high)"
     }
 }
