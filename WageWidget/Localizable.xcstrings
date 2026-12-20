@@ -1,0 +1,36 @@
+{
+  "sourceLanguage": "ko",
+  "strings": {
+    "이번 달": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This month"
+          }
+        }
+      }
+    },
+    "아직 매출과 비용이 비어 있어요. 한 달 매출부터 적어 주세요.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sales and costs are still empty. Start by entering a month of sales."
+          }
+        }
+      }
+    },
+    "이번 달 사장님 월급과 시급을 알려 줍니다.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tells you your pay and hourly pay for this month."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

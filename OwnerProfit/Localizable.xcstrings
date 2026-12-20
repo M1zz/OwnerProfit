@@ -4325,6 +4325,16 @@
           }
         }
       }
+    },
+    "친구에게 소개하기" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tell a Friend"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

@@ -83,6 +83,20 @@ final class BusinessStore {
         if let data = try? JSONEncoder().encode(doc) {
             try? data.write(to: Self.fileURL, options: .atomic)
         }
+        refreshWidget()
+    }
+
+    /// 홈 화면 위젯에 이번 달 시급과 월급을 넘긴다 (→ WidgetRow.swift).
+    func refreshWidget() { WidgetRow.save(widgetRows) }
+
+    /// 매출과 비용이 모두 비어 있으면 빈 줄 — 위젯이 먼저 적어 달라고 말한다.
+    var widgetRows: [WidgetRow] {
+        guard revenue.total > 0 || cost.total > 0 else { return [] }
+        let wage = ownerHourlyWage.map {
+            WidgetRow(id: "wage", title: String(localized: "사장님 시급"),
+                      detail: String(localized: "최저임금") + " " + KRW.full(Self.minimumWage), value: KRW.full($0))
+        }
+        return [wage, WidgetRow(id: "pay", title: String(localized: "사장님 월급"), value: KRW.short(ownerMonthlyPay))].compactMap { $0 }
     }
 
     func reset() {

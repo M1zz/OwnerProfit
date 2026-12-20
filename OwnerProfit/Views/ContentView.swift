@@ -74,6 +74,7 @@ struct ContentView: View {
                     Button { showReminder = true } label: {
                         Label("점검 알림", systemImage: "bell")
                     }
+                    ShareRow()
                     TipMenu()
                     Button(role: .destructive) { showReset = true } label: {
                         Label("처음부터 다시", systemImage: "arrow.counterclockwise")
