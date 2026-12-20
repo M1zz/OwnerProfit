@@ -5,14 +5,18 @@
 ### 앱스토어 (한국어)
 
 영어로도 쓸 수 있어요
+이번 달 시급과 월급을 홈 화면 위젯으로 봐요
 Siri에게 이번 달 월급과 시급을 물어보세요
-한 달 매출과 비용을 말로 적을 수 있어요
+매달 1일에 지난달 점검을 알려 드려요
+큰 금액도 잘리지 않고 다 보여요
 
-### App Store (English)
+### App Store (en)
 
-Shop Check is now available in English
-Ask Siri for this month's pay and wage
-Enter monthly sales and costs with Siri
+Now available in English
+See this month's hourly pay and salary in a widget
+Ask Siri about your pay this month
+A reminder on the 1st to check last month
+Large amounts are no longer cut off
 
 ## 2026.50.3
 
