@@ -9,7 +9,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entered per %@"
+            "value" : "Entered as: %@"
           }
         }
       }
@@ -19,7 +19,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is still empty. It's the number that moves your pay the most. If you're not sure, start with your business type's average."
+            "value" : "You haven't entered %@ yet. It's the number that moves your pay the most. If you're not sure, tap “Not sure, use the average” to start."
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 비용을 모르고 계십니다. 월급을 가장 크게 흔드는 숫자예요. 모르면 '모르겠어요, 업종 평균으로'를 눌러 시작하세요."
           }
         }
       }
@@ -96,7 +102,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Year"
+            "value" : "Yearly"
           }
         }
       }
@@ -127,7 +133,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Payroll insurance"
+            "value" : "Social insurance"
           }
         }
       }
@@ -212,7 +218,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Depreciation (building, interior)"
+            "value" : "Depreciation (building, renovation)"
           }
         }
       }
@@ -223,7 +229,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Depreciation (freezers, interior)"
+            "value" : "Depreciation (freezers, renovation)"
           }
         }
       }
@@ -234,7 +240,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Depreciation (interior, furniture)"
+            "value" : "Depreciation (renovation, furniture)"
           }
         }
       }
@@ -245,7 +251,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Depreciation (interior, equipment)"
+            "value" : "Depreciation (renovation, equipment)"
           }
         }
       }
@@ -699,7 +705,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Groups & private hire"
+            "value" : "Groups & private events"
           }
         }
       }
@@ -710,6 +716,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Is your business really doing okay?"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "사장님 장사, 지금 괜찮은가요?"
           }
         }
       }
@@ -848,7 +860,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sales are empty. %@"
+            "value" : "You haven't entered your sales yet. %@"
           }
         }
       }
@@ -858,7 +870,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sales are empty. Enter the number from your card terminal as is."
+            "value" : "You haven't entered your sales yet. Enter the number from your card terminal as is."
           }
         }
       }
@@ -868,7 +880,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sales are empty. Enter the number from your card terminal as is, including VAT."
+            "value" : "You haven't entered your sales yet. Enter the number from your card terminal as is, including VAT."
           }
         }
       }
@@ -1218,7 +1230,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Head office supplies (franchise)"
+            "value" : "Supplies from franchisor"
           }
         }
       }
@@ -1358,7 +1370,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your working hours are empty, so your hourly pay can't be calculated."
+            "value" : "You haven't entered your working hours, so your hourly pay can't be calculated."
           }
         }
       }
@@ -1451,7 +1463,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Product sourcing & making"
+            "value" : "Product sourcing & production"
           }
         }
       }
@@ -1525,7 +1537,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Splitting this amount into what's inside it shows you where money leaks."
+            "value" : "Optional. List what makes up this amount, and you'll see where money leaks."
           }
         }
       }
@@ -1878,7 +1890,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Known amounts: what's inside"
+            "value" : "Known amounts: what's included"
           }
         }
       }
@@ -1898,7 +1910,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sales and costs are still empty. Start by entering a month of sales."
+            "value" : "You haven't entered any sales or costs yet. Start by entering a month of sales."
           }
         }
       }
@@ -2369,7 +2381,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pay you want"
+            "value" : "Target pay"
           }
         }
       }
@@ -2379,7 +2391,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ of the pay you want"
+            "value" : "%@ of your target pay"
           }
         }
       }
@@ -2516,7 +2528,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Delete This Item"
+            "value" : "Delete this item"
           }
         }
       }
@@ -2606,7 +2618,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Left after your labor"
+            "value" : "Left after your labor cost"
           }
         }
       }
@@ -2650,7 +2662,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Interior & construction"
+            "value" : "Renovation & construction"
           }
         }
       }
@@ -2660,7 +2672,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "One-time spending like interior work or equipment is spread over %1$lld yr (%2$lld months) as a monthly cost. Leave out deposits, since you get them back. If you borrowed for a deposit, enter only the interest under Other › Loan interest."
+            "value" : "One-time spending like renovation or equipment is spread over %1$lld yr (%2$lld months) as a monthly cost. Leave out deposits, since you get them back. If you borrowed for a deposit, enter only the interest under Other › Loan interest."
           }
         }
       }
@@ -2680,7 +2692,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Week"
+            "value" : "Weekly"
           }
         }
       }
@@ -2950,7 +2962,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unknown is the part of a total you haven't explained yet. Tap Sales or Costs in the list and fill in the items to shrink it."
+            "value" : "“Unknown” is the part of a total you haven't explained yet. Tap Sales or Costs in the list and fill in the items to shrink it."
           }
         }
       }
@@ -3034,7 +3046,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Suggestions are for %@. Ignore any that don't fit, and type in anything that's missing."
+            "value" : "Suggestions are based on your business type: %@. Ignore any that don't fit, and type in anything that's missing."
           }
         }
       }
@@ -3361,7 +3373,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter the number from your card terminal or POS as is, including VAT. Split out delivery sales and delivery fees are suggested automatically."
+            "value" : "Enter the number from your card terminal or POS as is, including VAT. Split out delivery sales, and we'll suggest delivery fees automatically."
           }
         }
       }
@@ -3515,7 +3527,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Special lectures"
+            "value" : "Special classes"
           }
         }
       }
@@ -3592,7 +3604,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waste oil & disposal"
+            "value" : "Waste oil & waste disposal"
           }
         }
       }
@@ -3689,7 +3701,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Day"
+            "value" : "Daily"
           }
         }
       }
@@ -3719,7 +3731,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you know the number per day or per year, like daily sales or a yearly bill, change Enter as. We'll convert it to a monthly amount."
+            "value" : "If you know the number per day or per year, like daily sales or a yearly bill, change “Enter as.” We'll convert it to a monthly amount."
           }
         }
       }
@@ -3741,7 +3753,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Academy management software"
+            "value" : "Class management software"
           }
         }
       }
@@ -3762,7 +3774,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Month"
+            "value" : "Monthly"
           }
         }
       }
@@ -4191,13 +4203,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your books say you take home %@ a month. Update them with last month’s real numbers."
+            "value" : "Your books say you take home %@ a month. Update them with last month's real numbers."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지금 장부로는 사장님 몫이 한 달 %@이에요. 지난달 실제 숫자로 맞춰 보세요."
+            "value" : "지금 장부로는 사장님 월급이 한 달 %@이에요. 지난달 실제 숫자로 맞춰 보세요."
           }
         }
       }
@@ -4208,13 +4220,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enter last month’s sales and costs to see what you really take home."
+            "value" : "Enter last month's sales and costs to see what you really take home."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지난달 매출과 비용을 적으면 사장님 몫이 얼마인지 바로 보여요."
+            "value" : "지난달 매출과 비용을 적으면 사장님 월급이 얼마인지 바로 보여요."
           }
         }
       }
@@ -4242,13 +4254,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the 1st of each month, we’ll remind you to update last month’s numbers."
+            "value" : "On the 1st of each month, we'll remind you to update last month's numbers."
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "매달 1일, 지난달 숫자를 맞춰 볼 때를 알려 드려요."
+            "value" : "매달 1일에 지난달 숫자를 맞춰 보시라고 알려 드려요."
           }
         }
       }

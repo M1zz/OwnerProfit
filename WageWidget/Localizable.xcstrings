@@ -16,7 +16,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sales and costs are still empty. Start by entering a month of sales."
+            "value": "You haven't entered any sales or costs yet. Start by entering a month of sales."
           }
         }
       }
