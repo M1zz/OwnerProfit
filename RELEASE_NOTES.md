@@ -1,5 +1,17 @@
 # 릴리즈 노트
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+문구를 더 자연스럽게 다듬었어요
+더 안정적이고 매끄럽게 다듬었어요
+
+### App Store (en)
+
+Wording reads more naturally throughout
+Smoother and more reliable overall
+
 ## 2026.50.4
 
 ### 앱스토어 (한국어)
