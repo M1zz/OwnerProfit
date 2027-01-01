@@ -10,6 +10,7 @@ struct ContentView: View {
     @State private var selection: Selection? = .summary
     @State private var columns: NavigationSplitViewVisibility = .all
     @State private var showReset = false
+    @State private var showSupport = false
     @State private var showReminder = false
 
     var body: some View {
@@ -67,6 +68,7 @@ struct ContentView: View {
         .contentMargins(.top, 8, for: .scrollContent)
         .focusable(false)
         .navigationTitle("내 장사 점검")
+        .sheet(isPresented: $showSupport) { SupportView() }
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -76,6 +78,9 @@ struct ContentView: View {
                     }
                     ShareRow()
                     TipMenu()
+                    Button { showSupport = true } label: {
+                        Label("의견과 지원", systemImage: "envelope")
+                    }
                     Button(role: .destructive) { showReset = true } label: {
                         Label("처음부터 다시", systemImage: "arrow.counterclockwise")
                     }

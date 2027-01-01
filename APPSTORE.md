@@ -56,7 +56,7 @@ DeployBar 가 이 파일을 읽어 App Store Connect 의 스토어 페이지를 
 매출을 홀과 배달로 나누면 배달 매출을 기준으로 예상 수수료를 제안합니다.
 
 숫자는 이 기기 안에만
-계정도 로그인도 없습니다. 입력한 숫자는 기기 안에만 저장되고 어디로도 보내지 않습니다.
+계정도 로그인도 없습니다. 입력한 숫자는 기기 안에만 저장되고 개발자에게 보내지 않습니다.
 
 iPhone과 iPad에서 쓸 수 있습니다. iPad에서는 목록과 결과를 나란히 봅니다.
 
@@ -128,7 +128,7 @@ Delivery fee suggestions
 Split sales into dine-in and delivery to get suggested fees based on delivery sales.
 
 Your numbers stay on this device
-No account, no sign-in. Everything you enter stays on the device and is never sent anywhere.
+No account, no sign-in. The numbers you enter stay on the device and are never sent to the developer.
 
 Works on iPhone and iPad. On iPad, the list and results sit side by side.
 
@@ -148,7 +148,7 @@ https://m1zz.github.io/OwnerProfit/en/
 
 ## 심사 메모
 
-No account or sign-in is required. The app works fully offline and stores everything on the device only.
+No account or sign-in is required. The app works offline and stores the numbers the user enters on the device only.
 The app is available in Korean and English. To try it: on the result screen, enter a monthly revenue and a monthly cost, then open any row in the list to break the amount into smaller items.
 The figures are rough self-check estimates for small business owners, not tax or accounting advice.
 
@@ -160,7 +160,7 @@ Information requested under Guideline 2.1:
 
 3. How to use the main features: No login, no setup and no sample files are needed. Launch the app, pick a business type, enter a monthly revenue and a monthly cost on the result screen, then tap any row to split that amount into smaller items. Items can be added, renamed or deleted. Amounts the owner does not know can be left as unknown and the app fills a rough estimate. The result at the top updates right away.
 
-4. External services: None. The app uses no server, no data provider, no authentication, no payment processor, no analytics, no advertising and no AI service. All calculation happens on the device and the data is saved only in the app's own folder on the device.
+4. External services: Apple CloudKit only: anonymous usage counts, diagnostics and any feedback the user writes are sent to the developer. The sales and costs the user enters are never sent. The app uses no data provider, no authentication, no payment processor other than the App Store, no advertising and no AI service.
 
 5. Regional differences: None. The app works the same in every region. The interface is available in Korean and English, and amounts are shown in Korean won.
 

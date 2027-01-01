@@ -3,10 +3,11 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 56;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1EE0C1700000000000000003 /* LeeoKit in Frameworks */ = {isa = PBXBuildFile; productRef = 1EE0C1700000000000000002 /* LeeoKit */; };
 		121F84C43E4E53460DDAD6CE /* SummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9EBD3CB6A358436B5EAD8D /* SummaryView.swift */; };
 		1D180823801895B4A4F04162 /* ShareRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = B03D43A7B914409FC3A895ED /* ShareRow.swift */; };
 		2A24808AF0F98AD687D79474 /* BusinessStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB598995A799BFBF1F05D543 /* BusinessStore.swift */; };
@@ -15,7 +16,9 @@
 		5220601A6CB015EA9CEFF08F /* WageWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA3423C498FA292F5A8D592A /* WageWidget.swift */; };
 		5CE628D23A19C7AB2BB35B1A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 29C5C6336BD7C16AA784F8BA /* PrivacyInfo.xcprivacy */; };
 		7190000000000000000000A2 /* TipMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7190000000000000000000A1 /* TipMenu.swift */; };
+		1EE0F11E0000000000000010 /* OwnerProfitSpec.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE0F11E0000000000000000 /* OwnerProfitSpec.swift */; };
 		77593201FDD40F7C40B6B030 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68ABBBA3718C0BB762BCA03D /* ContentView.swift */; };
+		1EE0F11E0000000000000011 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EE0F11E0000000000000001 /* SupportView.swift */; };
 		7C82DDCBD4D60BEA103D35E8 /* WageWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 103BB596E3430559982F8282 /* WageWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		81C65AE2E6E8BAAE22A79875 /* OwnerProfitApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF73AB0B0100AD4F4BCFDBB2 /* OwnerProfitApp.swift */; };
 		87AA5D23D09D7862D33EE8AE /* NodeDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9316C56199BF249B4AC0AC35 /* NodeDetailView.swift */; };
@@ -35,6 +38,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		1EE07E570000000000000006 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 42AEFBAE01D2DFD981F7DA7D;
+			remoteInfo = OwnerProfit;
+		};
 		0283797D4B6F7E7A0F7D1A70 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
@@ -66,6 +76,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		1EE07E570000000000000001 /* OwnerProfitTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OwnerProfitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		02872229B8A1E0ABE9A6CFAA /* WageWidget.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = WageWidget.entitlements; sourceTree = "<group>"; };
 		103BB596E3430559982F8282 /* WageWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WageWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		29C5C6336BD7C16AA784F8BA /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
@@ -75,8 +86,10 @@
 		659866D880E8A93EFE9D9B40 /* WidgetRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WidgetRow.swift; sourceTree = "<group>"; };
 		65C5E3560250B72D07F48F62 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
 		68ABBBA3718C0BB762BCA03D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		1EE0F11E0000000000000001 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		70F2400536A7781FBAE8CFAE /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7190000000000000000000A1 /* TipMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipMenu.swift; sourceTree = "<group>"; };
+		1EE0F11E0000000000000000 /* OwnerProfitSpec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OwnerProfitSpec.swift; sourceTree = "<group>"; };
 		8AB89E73F118D509E70F97EB /* Industry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Industry.swift; sourceTree = "<group>"; };
 		91ED120B499FFF586EDD94AE /* OwnerProfit.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = OwnerProfit.entitlements; sourceTree = "<group>"; };
 		9316C56199BF249B4AC0AC35 /* NodeDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NodeDetailView.swift; sourceTree = "<group>"; };
@@ -98,6 +111,11 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		1EE07E570000000000000002 /* OwnerProfitTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = OwnerProfitTests;
+			sourceTree = "<group>";
+		};
 		6ACF31EECF0DD137C0E379C5 /* OwnerProfitUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -108,6 +126,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		1EE07E570000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		41F3595449DCE1F30B170D52 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -120,6 +145,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1EE0C1700000000000000003 /* LeeoKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -164,6 +190,7 @@
 			children = (
 				65C5E3560250B72D07F48F62 /* Formatting.swift */,
 				68ABBBA3718C0BB762BCA03D /* ContentView.swift */,
+				1EE0F11E0000000000000001 /* SupportView.swift */,
 				BD9EBD3CB6A358436B5EAD8D /* SummaryView.swift */,
 				9316C56199BF249B4AC0AC35 /* NodeDetailView.swift */,
 				B03D43A7B914409FC3A895ED /* ShareRow.swift */,
@@ -174,6 +201,7 @@
 		518DA81DB9B99529C0C0AEBE = {
 			isa = PBXGroup;
 			children = (
+				1EE07E570000000000000002 /* OwnerProfitTests */,
 				1129B6A53940C88B539F2B2B /* OwnerProfit */,
 				547D009064F7C3F13BEF3460 /* Products */,
 				2553A8881279F1A485E6B9E4 /* Frameworks */,
@@ -185,6 +213,7 @@
 		547D009064F7C3F13BEF3460 /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				1EE07E570000000000000001 /* OwnerProfitTests.xctest */,
 				FE930DE1182D979D65C54991 /* OwnerProfit.app */,
 				443D99D88DFF3DA7F74C23B0 /* OwnerProfitUITests.xctest */,
 				103BB596E3430559982F8282 /* WageWidget.appex */,
@@ -206,6 +235,7 @@
 				EB598995A799BFBF1F05D543 /* BusinessStore.swift */,
 				A3604E6E8B39F5729DB6DE23 /* ComebackReminder.swift */,
 				7190000000000000000000A1 /* TipMenu.swift */,
+				1EE0F11E0000000000000000 /* OwnerProfitSpec.swift */,
 				C1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift */,
 				659866D880E8A93EFE9D9B40 /* WidgetRow.swift */,
 			);
@@ -237,6 +267,27 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1EE07E570000000000000008 /* OwnerProfitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1EE07E570000000000000009 /* Build configuration list for PBXNativeTarget "OwnerProfitTests" */;
+			buildPhases = (
+				1EE07E570000000000000003 /* Sources */,
+				1EE07E570000000000000004 /* Frameworks */,
+				1EE07E570000000000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1EE07E570000000000000007 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1EE07E570000000000000002 /* OwnerProfitTests */,
+			);
+			name = OwnerProfitTests;
+			productName = OwnerProfitTests;
+			productReference = 1EE07E570000000000000001 /* OwnerProfitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		1B13D13E298F61AED13C36C9 /* OwnerProfitUITests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 75F2EF7E426C7E006EC9B7A6 /* Build configuration list for PBXNativeTarget "OwnerProfitUITests" */;
@@ -273,6 +324,9 @@
 				DC51B4FBEA91228E1C187715 /* PBXTargetDependency */,
 			);
 			name = OwnerProfit;
+			packageProductDependencies = (
+				1EE0C1700000000000000002 /* LeeoKit */,
+			);
 			productName = OwnerProfit;
 			productReference = FE930DE1182D979D65C54991 /* OwnerProfit.app */;
 			productType = "com.apple.product-type.application";
@@ -304,6 +358,9 @@
 				LastSwiftUpdateCheck = 1500;
 				LastUpgradeCheck = 1500;
 				TargetAttributes = {
+					1EE07E570000000000000008 = {
+						TestTargetID = 42AEFBAE01D2DFD981F7DA7D;
+					};
 					42AEFBAE01D2DFD981F7DA7D = {
 						CreatedOnToolsVersion = 15.0;
 					};
@@ -322,6 +379,9 @@
 				Base,
 			);
 			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			packageReferences = (
+				1EE0C1700000000000000001 /* XCRemoteSwiftPackageReference "LeeoKit" */,
+			);
 			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -329,11 +389,19 @@
 				42AEFBAE01D2DFD981F7DA7D /* OwnerProfit */,
 				1B13D13E298F61AED13C36C9 /* OwnerProfitUITests */,
 				5D3C5588EA8B8DB6A546BEEC /* WageWidget */,
+				1EE07E570000000000000008 /* OwnerProfitTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1EE07E570000000000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		55B558C7EF820E6E00E5993B /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -366,6 +434,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		1EE07E570000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		10B10AB58B98C619C7DF9060 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -392,9 +467,11 @@
 				2A24808AF0F98AD687D79474 /* BusinessStore.swift in Sources */,
 				AD75D9C3E613378279B42E78 /* ComebackReminder.swift in Sources */,
 				7190000000000000000000A2 /* TipMenu.swift in Sources */,
+				1EE0F11E0000000000000010 /* OwnerProfitSpec.swift in Sources */,
 				B1A2C3D4E5F60718293A4B5C /* BusinessIntents.swift in Sources */,
 				CF5CFAD1B738AD036D6936C4 /* Formatting.swift in Sources */,
 				77593201FDD40F7C40B6B030 /* ContentView.swift in Sources */,
+				1EE0F11E0000000000000011 /* SupportView.swift in Sources */,
 				121F84C43E4E53460DDAD6CE /* SummaryView.swift in Sources */,
 				87AA5D23D09D7862D33EE8AE /* NodeDetailView.swift in Sources */,
 				504A527D6D3D201FFE4BDDB7 /* WidgetRow.swift in Sources */,
@@ -405,6 +482,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		1EE07E570000000000000007 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 42AEFBAE01D2DFD981F7DA7D /* OwnerProfit */;
+			targetProxy = 1EE07E570000000000000006 /* PBXContainerItemProxy */;
+		};
 		76E330269122A489DB3A13B9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			name = OwnerProfit;
@@ -420,6 +502,40 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		1EE07E570000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.ownerprofit.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OwnerProfit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OwnerProfit";
+			};
+			name = Release;
+		};
+		1EE07E570000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = QGAQ3AY3R3;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.leeo.ownerprofit.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/OwnerProfit.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/OwnerProfit";
+			};
+			name = Debug;
+		};
 		18D220700E9B7262F2B0FDA2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -623,6 +739,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		1EE07E570000000000000009 /* Build configuration list for PBXNativeTarget "OwnerProfitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1EE07E570000000000000010 /* Debug */,
+				1EE07E570000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		09E3A58EC14BDA55A7AAD513 /* Build configuration list for PBXNativeTarget "WageWidget" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -660,6 +785,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		1EE0C1700000000000000001 /* XCRemoteSwiftPackageReference "LeeoKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/M1zz/LeeoKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.9.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		1EE0C1700000000000000002 /* LeeoKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1EE0C1700000000000000001 /* XCRemoteSwiftPackageReference "LeeoKit" */;
+			productName = LeeoKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
 }

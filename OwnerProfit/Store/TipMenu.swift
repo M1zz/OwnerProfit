@@ -2,7 +2,7 @@ import StoreKit
 import SwiftUI
 
 /// 개발자 응원하기(팁). 소모성 상품 셋, 작은 것부터. 아무 기능도 열지 않는다.
-/// App Store 결제만 쓴다 — 서버도 iCloud 도 쓰지 않아 개인정보 안내가 그대로다.
+/// App Store 결제만 쓴다.
 @MainActor
 final class TipJar: ObservableObject {
     static let shared = TipJar()

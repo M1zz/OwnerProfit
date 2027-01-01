@@ -232,7 +232,7 @@ struct SummaryView: View {
             Text("이러면 어떻게 될까")
         } footer: {
             Label {
-                FooterText("모든 숫자는 이 기기 안에만 저장됩니다. 서버로 보내지 않습니다.")
+                FooterText("적은 숫자는 이 기기 안에만 저장됩니다. 개발자에게 보내지 않습니다.")
             } icon: {
                 Image(systemName: "lock.fill")
             }
