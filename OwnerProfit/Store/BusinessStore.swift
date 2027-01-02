@@ -135,8 +135,20 @@ final class BusinessStore {
     /// 사장님 인건비까지 빼고 가게에 남는 돈.
     var profitAfterOwnerLabor: Double { ownerMonthlyPay - ownerLaborCost }
 
-    /// Statutory minimum wage reference (KRW/hour). Update yearly.
-    static let minimumWage: Double = 10_320
+    /// 해마다 고시되는 최저임금 (원/시간). 8월에 다음 해 금액이 고시되면 한 줄 더한다.
+    static let minimumWages: [Int: Double] = [2026: 10_320, 2027: 10_700]
+
+    /// 오늘 적용되는 최저임금.
+    static var minimumWage: Double { minimumWage(on: .now) }
+
+    /// 그날(한국 시각)의 최저임금. 그해 금액이 아직 없으면 가장 최근 금액.
+    static func minimumWage(on date: Date) -> Double {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Seoul") ?? .current
+        let year = calendar.component(.year, from: date)
+        let latest = minimumWages.keys.filter { $0 <= year }.max() ?? minimumWages.keys.min()
+        return latest.flatMap { minimumWages[$0] } ?? 0
+    }
 
     var estimatedCount: Int { revenue.estimatedLeafCount + cost.estimatedLeafCount }
 
