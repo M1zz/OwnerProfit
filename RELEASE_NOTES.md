@@ -1,5 +1,17 @@
 # 릴리즈 노트
 
+## 2026.53.2
+
+### 앱스토어 (한국어)
+
+설정에서 의견을 보내고 답장을 받을 수 있어요
+앞으로 만들 기능을 미리 볼 수 있어요
+
+### App Store (English)
+
+Send feedback and get replies in Settings
+See which features are coming next
+
 ## 2026.53.1
 
 ### 앱스토어 (한국어)
