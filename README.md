@@ -5,7 +5,7 @@
 
 - Xcode 15+, iOS 17+ (SwiftUI, Observation)
 - 서버 없음. 모든 데이터는 Documents/business.json 에만 저장.
-- `BusinessStore.minimumWage` 는 매년 갱신할 것.
+- `BusinessStore.minimumWages` 에 해마다 8월에 고시되는 다음 해 최저임금을 한 줄 더할 것.
 - `Industry.costRatios` 는 거친 기본값. 출처 있는 업종 통계로 교체 권장.
 
 ## 구조

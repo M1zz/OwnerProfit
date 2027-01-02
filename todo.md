@@ -21,7 +21,7 @@
 
 ## 할 일
 - [ ] 한국어 + 영어 String Catalog 적용 (지금은 문자열 하드코딩)
-- [ ] `BusinessStore.minimumWage` 매년 갱신
+- [ ] `BusinessStore.minimumWages` 에 2028년 금액 더하기 (2027년 8월 고시 뒤)
 - [ ] `Industry.costRatios` 를 출처 있는 업종 통계로 교체
 - [ ] 사장님이 업종 자체를 직접 만들기 (지금은 정해진 17개 업종 중 선택)
 - [ ] 업종이 17개로 늘어 고르는 목록이 길다: 묶음(먹는 장사 · 파는 장사 · 서비스 · 온라인)으로 나누거나 검색 검토
