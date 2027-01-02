@@ -9,6 +9,12 @@
             "state" : "translated",
             "value" : "What's my hourly pay this month in ${applicationName}"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 이번 달 내 시급"
+          }
         }
       }
     },
@@ -19,6 +25,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "What's my pay this month in ${applicationName}"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 이번 달 내 월급"
           }
         }
       }
@@ -31,6 +43,12 @@
             "state" : "translated",
             "value" : "Show my ${applicationName} results"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName} 점검 결과 알려 줘"
+          }
         }
       }
     },
@@ -41,6 +59,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Log sales in ${applicationName}"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에 매출 적기"
           }
         }
       }
@@ -53,6 +77,12 @@
             "state" : "translated",
             "value" : "Log costs in ${applicationName}"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에 비용 적기"
+          }
         }
       }
     },
@@ -63,6 +93,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enter monthly sales in ${applicationName}"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에 한 달 매출 적어 줘"
           }
         }
       }
@@ -75,6 +111,12 @@
             "state" : "translated",
             "value" : "Enter monthly costs in ${applicationName}"
           }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에 한 달 비용 적어 줘"
+          }
         }
       }
     },
@@ -85,6 +127,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Check this month in ${applicationName}"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "${applicationName}에서 이번 달 점검"
           }
         }
       }
