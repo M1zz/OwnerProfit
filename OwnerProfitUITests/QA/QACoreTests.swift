@@ -20,7 +20,8 @@ final class QACoreTests: QABase {
         XCTAssertTrue(label("400만 원").waitForExistence(timeout: 3), "월급 400만 원이 보여야 함")
         let wage = label("15,385원"); scrollTo(wage)
         XCTAssertTrue(wage.exists, "시급 15,385원")
-        XCTAssertTrue(label("10,320원").exists, "최저임금이 나란히 보여야 함")
+        let minimum = app.cells.containing(NSPredicate(format: "label == '최저임금'")).firstMatch
+        XCTAssertTrue(minimum.exists && minimum.staticTexts.count >= 2, "최저임금이 나란히 보여야 함 (값이 올해 것인지는 test10)")
         goList()
         XCTAssertTrue(label("시급 15,385원").exists, "목록 위 요약에도 시급")
     }
@@ -142,9 +143,26 @@ final class QACoreTests: QABase {
         label("사장님 본인").tap(); sleep(1)
         let inc = app.steppers.firstMatch.buttons["Increment"]
         XCTAssertTrue(inc.waitForExistence(timeout: 3))
-        inc.tap(); inc.tap(); sleep(1) // 하루 12시간
+        inc.tap(); inc.tap(); sleep(1) // 한 번에 30분씩, 하루 11시간
         goList()
         XCTAssertFalse(label("시급 15,385원").exists, "근무시간을 늘렸는데 시급이 그대로")
         XCTAssertTrue(labelContaining("시급 ").exists)
+    }
+
+    /// 최저임금은 올해 값이어야 한다. 2027년 시급 10,700원(고용노동부 고시) × 260시간 = 278만 원.
+    /// 해가 바뀌면 이 두 값을 새 고시로 고친다.
+    func test10_minimumWageIsThisYears() {
+        continueAfterFailure = true
+        fillTotals()
+        let cell = app.cells.containing(NSPredicate(format: "label == '최저임금'")).firstMatch
+        scrollTo(cell); shot("minimum_wage")
+        let shown = cell.staticTexts.allElementsBoundByIndex.map { $0.label }
+        XCTAssertTrue(shown.contains("10,700원"), "2027년 최저임금은 10,700원인데 화면에는 \(shown)")
+        goList()
+        let owner = label("사장님 본인"); scrollTo(owner); owner.tap(); sleep(1)
+        let pay = app.cells.containing(NSPredicate(format: "label == '최저임금으로 친 내 인건비'")).firstMatch
+        scrollTo(pay); shot("minimum_wage_owner")
+        let payShown = pay.staticTexts.allElementsBoundByIndex.map { $0.label }
+        XCTAssertTrue(payShown.contains("278만 원"), "260시간 × 10,700원 = 278만 원인데 화면에는 \(payShown)")
     }
 }

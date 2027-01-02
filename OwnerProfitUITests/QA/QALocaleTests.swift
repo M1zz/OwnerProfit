@@ -28,6 +28,7 @@ class QALocaleBase: QABase {
         if tfs.count >= 2 {
             enter(tfs.element(boundBy: 0), "10000000")
             enter(tfs.element(boundBy: 1), "6000000")
+            dismissKeyboard()   // 키패드가 떠 있으면 아래 쪽들이 가려져 훑지 못한다
         }
         scrollTop(); scan("result1")
         for i in 2...5 { app.swipeUp(); scan("result\(i)") }

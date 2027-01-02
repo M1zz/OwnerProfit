@@ -34,12 +34,15 @@ final class QAButtonTests: QABase {
         let owner = label("사장님 본인"); scrollTo(owner); owner.tap(); sleep(1)
         let put = app.buttons["이 금액을 내 인건비로 넣기"]
         XCTAssertTrue(put.waitForExistence(timeout: 3))
+        // 화면이 말한 그 금액이 들어가야 한다 (금액이 올해 최저임금인지는 QACoreTests/test10)
+        let offered = app.cells.containing(NSPredicate(format: "label == '최저임금으로 친 내 인건비'")).firstMatch
+            .staticTexts.matching(NSPredicate(format: "label ENDSWITH '만 원'")).firstMatch.label
         put.tap(); sleep(1)
         goList()
         let row = app.cells.containing(NSPredicate(format: "label == '사장님 본인'")).firstMatch
         scrollTo(row)
         let ls = row.staticTexts.allElementsBoundByIndex.map { $0.label }
-        XCTAssertTrue(ls.contains { $0.contains("268만") }, "사장님 본인이 268만 원이 돼야 함: \(ls)")
+        XCTAssertTrue(ls.contains(offered), "사장님 본인이 \(offered) 이 돼야 함: \(ls)")
     }
 
     func test04_shortcutsButtonOpensAndReturns() {
@@ -47,10 +50,19 @@ final class QAButtonTests: QABase {
         let sc = app.buttons["내 장사 점검 단축어"]
         scrollTo(sc)
         XCTAssertTrue(sc.exists)
-        sc.tap(); sleep(2)
-        let state = app.state
-        _ = dumpLabels("SHORTCUTS"); shot("shortcuts")
-        XCTAssertEqual(state, .runningForeground, "단축어 화면이 앱 안에서 열려야 함(바깥으로 나가면 사람이 볼 것)")
+        let before = app.debugDescription.components(separatedBy: "label: ").count
+        sc.tap()
+        // 단축어 화면이 앱 안에 뜨거나 단축어 앱으로 넘어가야 '열렸다'고 본다. 아무 변화가 없으면 실패.
+        let shortcuts = XCUIApplication(bundleIdentifier: "com.apple.shortcuts")
+        let outside = shortcuts.wait(for: .runningForeground, timeout: 10)
+        let s = XCTAttachment(screenshot: XCUIScreen.main.screenshot()); s.name = "shortcuts"; s.lifetime = .keepAlways; add(s)
+        print("=== SHORTCUTS_STATE app=\(app.state.rawValue) shortcuts=\(shortcuts.state.rawValue)\n" + (outside ? shortcuts.debugDescription : app.debugDescription) + "\n=== END SHORTCUTS_STATE")
+        if outside {
+            app.activate()
+            XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), "앱으로 돌아올 수 있어야 함")
+            return
+        }
+        XCTAssertNotEqual(app.debugDescription.components(separatedBy: "label: ").count, before, "단축어 단추를 눌렀는데 아무 화면도 열리지 않음")
         XCTAssertTrue(app.navigationBars.buttons.firstMatch.exists || app.buttons.matching(NSPredicate(format: "label == '닫기' OR label == '완료'")).firstMatch.exists, "돌아갈 길이 있어야 함")
     }
 
@@ -60,8 +72,7 @@ final class QAButtonTests: QABase {
         let nameField = app.cells.containing(NSPredicate(format: "label == '이름'")).textFields.firstMatch
         scrollTo(nameField)
         XCTAssertTrue(nameField.exists, "항목 고치기 › 이름 칸")
-        nameField.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap()
-        if let v = nameField.value as? String { nameField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: v.count + 1)) }
+        clear(nameField)
         nameField.typeText("월세QA\n"); sleep(1)
         _ = dumpLabels("RENAME_DETAIL"); shot("rename_detail")
         goList()

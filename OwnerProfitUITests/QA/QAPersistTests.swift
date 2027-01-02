@@ -25,7 +25,10 @@ final class QAPersistTests: QABase {
         // 근무시간 바꾸기
         goList()
         let owner = label("사장님 본인"); scrollTo(owner); owner.tap(); sleep(1)
-        app.steppers.firstMatch.buttons["Increment"].tap(); sleep(1) // 하루 11시간
+        let hoursDefault = app.steppers.firstMatch.label
+        app.steppers.firstMatch.buttons["Increment"].tap(); sleep(1) // 한 번에 30분씩 는다
+        let hoursSet = app.steppers.firstMatch.label
+        XCTAssertNotEqual(hoursSet, hoursDefault, "+ 를 누르면 근무시간이 늘어야 함")
         goList()
         let wageBefore = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH '시급 '")).firstMatch.label
 
@@ -42,7 +45,8 @@ final class QAPersistTests: QABase {
         XCTAssertEqual(want.value as? String, "5,000,000", "원하는 월급 설정이 남아야 함")
         goList()
         let owner2 = label("사장님 본인"); scrollTo(owner2); owner2.tap(); sleep(1)
-        XCTAssertTrue(app.steppers.firstMatch.label.contains("11"), "근무시간 11시간이 남아야 함: \(app.steppers.firstMatch.label)")
+        print("=== HOURS \(hoursDefault) -> \(hoursSet) -> \(app.steppers.firstMatch.label)")
+        XCTAssertEqual(app.steppers.firstMatch.label, hoursSet, "바꾼 근무시간이 남아야 함")
     }
 
     func test02_addedRenamedDeletedItemsSurviveKill() {

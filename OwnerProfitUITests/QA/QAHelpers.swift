@@ -60,24 +60,34 @@ class QABase: XCTestCase {
         app.cells.containing(NSPredicate(format: "label == %@", text)).textFields.firstMatch
     }
 
-    func enter(_ f: XCUIElement, _ t: String) {
-        scrollTo(f)
-        // 끝을 눌러 커서를 맨 뒤에 둔다
-        f.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap(); usleep(500_000)
-        if let v = f.value as? String, !v.isEmpty, v != f.placeholderValue {
-            f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: v.count + 2))
+    /// 칸을 비운다. 끝을 눌러도 커서가 글자 앞에 설 때가 있어, 남으면 세 번 눌러 모두 고른 뒤 지운다.
+    func clear(_ f: XCUIElement) {
+        func left() -> String {
+            guard let v = f.value as? String, v != f.placeholderValue else { return "" }
+            return v
         }
+        f.coordinate(withNormalizedOffset: CGVector(dx: 0.97, dy: 0.5)).tap(); usleep(500_000)
+        if !left().isEmpty { f.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: left().count + 2)) }
+        if !left().isEmpty {
+            f.tap(withNumberOfTaps: 3, numberOfTouches: 1); usleep(500_000)
+            f.typeText(XCUIKeyboardKey.delete.rawValue)
+        }
+    }
+
+    func enter(_ f: XCUIElement, _ t: String) {
+        // 앞 칸의 키패드가 이 칸을 가릴 수 있어, 사용자처럼 먼저 닫는다
+        dismissKeyboard()
+        scrollTo(f)
+        clear(f)
         // 사람 손 빠르기로 한 글자씩
         for ch in t { f.typeText(String(ch)); usleep(150_000) }
     }
 
     func dismissKeyboard() {
-        // 숫자 키패드에 '완료'가 없어 키보드를 내릴 방법이 화면에 없다(버그로 기록). 시험은 키보드가 떠 있어도 진행한다.
-        if app.keyboards.count > 0 {
-            let done = app.toolbars.buttons.firstMatch
-            if done.exists && done.isHittable { done.tap() }
-            usleep(300_000)
-        }
+        guard app.keyboards.count > 0 else { return }
+        let done = app.buttons[lang == "en" ? "Done" : "완료"].firstMatch
+        if done.exists && done.isHittable { done.tap() }
+        usleep(500_000)
     }
 
     /// 목록에서 결과 화면을 열고 전체 매출·비용을 넣는다
